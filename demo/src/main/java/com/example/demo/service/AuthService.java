@@ -1,0 +1,90 @@
+package com.example.demo.service;
+
+import com.example.demo.dto.request.LoginRequest;
+import com.example.demo.dto.request.RedefinicaoSenhaRequest;
+import com.example.demo.dto.response.UsuarioResponse;
+import com.example.demo.entity.CodigoRecuperacao;
+import com.example.demo.entity.Usuario;
+import com.example.demo.mapper.UsuarioMapper;
+import com.example.demo.repository.CodigoRecuperacaoRepository;
+import com.example.demo.repository.UsuarioRepository;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.Random;
+
+@Service
+public class AuthService {
+
+    private final UsuarioRepository usuarioRepository;
+    private final CodigoRecuperacaoRepository codigoRepository;
+    private final UsuarioMapper usuarioMapper;
+
+    public AuthService(UsuarioRepository usuarioRepository,
+                       CodigoRecuperacaoRepository codigoRepository,
+                       UsuarioMapper usuarioMapper) {
+        this.usuarioRepository = usuarioRepository;
+        this.codigoRepository = codigoRepository;
+        this.usuarioMapper = usuarioMapper;
+    }
+
+    // Login por e-mail ou username
+    public UsuarioResponse login(LoginRequest request) {
+        Usuario usuario = usuarioRepository.findByEmailOrUsername(request.login(), request.login())
+                .orElseThrow(() -> new RuntimeException("Usuário ou senha inválidos!"));
+
+        if (usuario.getDeletadoEm() != null) {
+            throw new RuntimeException("Esta conta foi desativada!");
+        }
+
+        if (!usuario.getSenhaHash().equals(request.senha())) {
+            throw new RuntimeException("Usuário ou senha inválidos!");
+        }
+
+        return usuarioMapper.toResponse(usuario);
+    }
+            //-----------------------------//
+    //  Gerar código de 6 dígitos para recuperação
+    public String gerarCodigoRecuperacao(String email) {
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("E-mail não encontrado!"));
+
+        if (usuario.getDeletadoEm() != null) {
+            throw new RuntimeException("Conta desativada!");
+        }
+
+        // Gera um número aleatório de 6 dígitos (ex: "482910")
+        String codigoGerado = String.format("%06d", new Random().nextInt(999999));
+
+        CodigoRecuperacao registro = new CodigoRecuperacao();
+        registro.setEmail(email);
+        registro.setCodigo(codigoGerado);
+        registro.setExpiraEm(LocalDateTime.now().plusMinutes(15));
+        codigoRepository.save(registro);
+
+        // Imprime no console e devolve para facilitar seus testes no Postman/Front
+        System.out.println(" Código de recuperação para " + email + ": " + codigoGerado);
+        return codigoGerado;
+    }
+
+        //-----------------------------//
+    // Validar código e salvar a nova senha
+    public void redefinirSenha(RedefinicaoSenhaRequest request) {
+        CodigoRecuperacao registro = codigoRepository
+                .findTopByEmailAndCodigoAndUsadoFalseOrderByExpiraEmDesc(request.email(), request.codigo())
+                .orElseThrow(() -> new RuntimeException("Código inválido ou já utilizado!"));
+
+        if (registro.getExpiraEm().isBefore(LocalDateTime.now())) {
+            throw new RuntimeException("Este código expirou! Solicite um novo.");
+        }
+
+        Usuario usuario = usuarioRepository.findByEmail(request.email())
+                .orElseThrow(() -> new RuntimeException("Usuário não encontrado!"));
+
+        usuario.setSenhaHash(request.novaSenha());
+        usuarioRepository.save(usuario);
+
+        registro.setUsado(true);
+        codigoRepository.save(registro);
+    }
+}

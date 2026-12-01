@@ -4,7 +4,7 @@ import com.example.demo.entity.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-
+import java.util.Optional;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -16,6 +16,7 @@ import java.util.UUID;
 public interface UsuarioRepository extends JpaRepository<Usuario, UUID> {
     boolean existsByEmail(String email);
     boolean existsByUsername(String username);
+    Optional<Usuario> findByEmailOrUsername(String email, String username);
     Optional<Usuario> findByEmail(String email);
     List<Usuario> findByDeletadoEmIsNull();
     List<Usuario> findByDeletadoEmIsNullAndOcultoFeedFalseAndIdNot(UUID id);
