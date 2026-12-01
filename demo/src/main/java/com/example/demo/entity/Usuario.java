@@ -13,6 +13,8 @@ import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -39,7 +41,8 @@ public class Usuario {
     @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(name = "senha_hash", nullable = false)
+    @Column(name = "senha_hash", nullable
+            = false)
     private String senhaHash;
 
     @Column(nullable = false, length = 20)
@@ -81,6 +84,14 @@ public class Usuario {
 
     @Column(name = "tema_escuro")
     private Boolean temaEscuro = true;
+
+    @ManyToMany
+    @JoinTable(
+            name = "usuario_interesses",
+            joinColumns = @JoinColumn(name = "usuario_id"),
+            inverseJoinColumns = @JoinColumn(name = "interesse_id")
+    )
+    private Set<Interesses> interesses = new HashSet<>();
 
     @Column(name = "oculto_feed", nullable = false)
     private boolean ocultoFeed;
