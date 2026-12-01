@@ -4,9 +4,17 @@ import com.example.demo.dto.request.UsuarioRequest;
 import com.example.demo.dto.response.UsuarioResponse;
 import com.example.demo.mapper.UsuarioMapper;
 import com.example.demo.entity.Usuario;
+import com.example.demo.repository.InteresseRepository;
 import com.example.demo.repository.UsuarioRepository;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import com.example.demo.dto.response.PerfilFeedResponse;
+import com.example.demo.entity.Interesses;
+import com.example.demo.repository.InteresseRepository;
+import java.time.LocalDate;
+import java.time.Period;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -17,12 +25,15 @@ public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final UsuarioMapper usuarioMapper;
+    private final InteresseRepository interesseRepository;
 
 
     public UsuarioService(UsuarioRepository usuarioRepository,
-                          UsuarioMapper usuarioMapper) {
+                          UsuarioMapper usuarioMapper,
+                          InteresseRepository interesseRepository) {
         this.usuarioRepository = usuarioRepository;
         this.usuarioMapper = usuarioMapper;
+        this.interesseRepository = interesseRepository;
     }
 
     // Cadastrar um usuário novo
@@ -99,6 +110,60 @@ public class UsuarioService {
         }
 
         return usuarioMapper.toResponse(usuarioRepository.save(usuarioExistente));
+    }
+    // Vincular até 5 interesses no perfil do usuário
+    public Set<Interesses> atualizarInteresses(UUID usuarioId, List<UUID> interessesIds) {
+        if (interessesIds.size() > 5) {
+            throw new RuntimeException("Você pode selecionar no máximo 5 interesses!");
+        }
+
+        Usuario usuario = buscarEntidade(usuarioId);
+        List<Interesses> encontrados = interesseRepository.findAllById(interessesIds);
+
+        usuario.setInteresses(new HashSet<>(encontrados));
+        usuarioRepository.save(usuario);
+        return usuario.getInteresses();
+    }
+
+    // Gerar Feed de Recomendação ordenado por interesses em comum
+    public List<PerfilFeedResponse> gerarFeed(UUID usuarioId) {
+        Usuario logado = buscarEntidade(usuarioId);
+
+        // Guarda os IDs dos interesses do usuário logado para comparar rápido
+        Set<UUID> meusIds = logado.getInteresses().stream()
+                .map(Interesses::getId)
+                .collect(Collectors.toSet());
+
+        return usuarioRepository.findByDeletadoEmIsNullAndOcultoFeedFalseAndIdNot(usuarioId).stream()
+                .map(outro -> {
+                    int idade = Period.between(outro.getDtNasc(), LocalDate.now()).getYears();
+
+                    // Compara os interesses do outro usuário com os seus
+                    List<String> emComum = outro.getInteresses().stream()
+                            .filter(i -> meusIds.contains(i.getId()))
+                            .map(Interesses::getNome)
+                            .toList();
+
+                    return new PerfilFeedResponse(
+                            outro.getId(),
+                            outro.getNome(),
+                            outro.getUsername(),
+                            idade,
+                            outro.getBiografia(),
+                            outro.getObjetivo(),
+                            outro.getAvatarUrl(),
+                            outro.getBannerUrl(),
+                            outro.getMusicaTitulo(),
+                            outro.getMusicaArtista(),
+                            outro.getMusicaCapaUrl(),
+                            outro.getInteresses(),
+                            emComum,
+                            emComum.size()
+                    );
+                })
+                // Ordena do maior número de interesses em comum para o menor
+                .sorted((a, b) -> Integer.compare(b.totalEmComum(), a.totalEmComum()))
+                .toList();
     }
 
 }
