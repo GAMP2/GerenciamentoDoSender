@@ -24,6 +24,10 @@ public class Interesses {
     private String nome;
 
     private String icone;
+    public Interesses(String nome, String icone) {
+        this.nome = nome;
+        this.icone = icone;
+    }
 
     public UUID getId() {
         return id;
