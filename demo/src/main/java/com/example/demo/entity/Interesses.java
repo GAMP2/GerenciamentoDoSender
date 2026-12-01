@@ -4,11 +4,15 @@ import jakarta.persistence.*;
 
 import java.util.UUID;
 
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "interesses")
+@AllArgsConstructor
+@NoArgsConstructor
 public class Interesses {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -20,9 +24,6 @@ public class Interesses {
     private String nome;
 
     private String icone;
-
-    public Interesses() {}
-    public Interesses(String nome, String icone){}
 
     public UUID getId() {
         return id;
