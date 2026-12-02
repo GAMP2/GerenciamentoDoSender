@@ -1,4 +1,3 @@
-
 const formulario = document.querySelector('form');
 const senha = document.getElementById('senha');
 const confirmarSenha = document.getElementById('confirmarSenha');
@@ -108,11 +107,51 @@ function validarCampos() {
 
 }
 
+// Botão só fica colorido quando todos os campos estão preenchidos.
+// Erros de conteúdo (senhas diferentes, código errado, telefone
+// inválido) continuam aparecendo ao clicar no botão.
+
+function camposPreenchidos() {
+
+    return Array.from(formulario.elements).every(function (campo) {
+
+        if (!campo.willValidate) return true;
+
+        const v = campo.validity;
+
+        return !(
+            v.valueMissing ||
+            v.typeMismatch ||
+            v.patternMismatch ||
+            v.tooShort ||
+            v.tooLong ||
+            v.badInput
+        );
+
+    });
+
+}
+
+function atualizarBotao() {
+
+    const botaoEnviar = formulario.querySelector('button[type="submit"]');
+
+    if (botaoEnviar) {
+        botaoEnviar.disabled = !camposPreenchidos();
+    }
+
+}
+
 // Envio dos formulários
 
 if (formulario) {
 
-    formulario.addEventListener('input', validarCampos);
+    formulario.addEventListener('input', function () {
+
+        validarCampos();
+        atualizarBotao();
+
+    });
 
     formulario.addEventListener('submit', function (evento) {
 
@@ -133,7 +172,15 @@ if (formulario) {
 
             case 'cadastro':
 
-                window.location.href = 'paracomecar.html';
+                // cadastro → código do e-mail → código do SMS → tela inicial
+                window.location.href = 'cadastro-codigo-email.html';
+
+                break;
+
+            case 'verificacaoCadastro':
+
+                // O destino de cada etapa fica no data-destino do formulário
+                window.location.href = formulario.dataset.destino;
 
                 break;
 
@@ -149,6 +196,7 @@ if (formulario) {
 
             case 'verificacao':
 
+                // Recuperação de senha
                 window.location.href = 'nova-senha.html';
 
                 break;
@@ -163,10 +211,7 @@ if (formulario) {
 
     });
 
-    const botaoEnviar = formulario.querySelector('button[type="submit"]');
-
-    if (botaoEnviar) {
-        botaoEnviar.disabled = false;
-    }
+    validarCampos();
+    atualizarBotao();
 
 }

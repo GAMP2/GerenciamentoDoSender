@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sender - Confirmar e-mail</title>
+
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/style.css">
+
+    <script src="../scripts/autenticacao.js" defer></script>
+</head>
+<body class="tela-fluxo">
+
+    <main class="cartao">
+
+        <a href="cadastro.html" class="voltar">
+            ← Voltar para o cadastro
+        </a>
+
+        <p class="etapa">Cadastro · Etapa 1 de 2</p>
+
+        <h1>Confirme seu e-mail</h1>
+
+        <p class="apoio">
+            Enviamos um código de 6 dígitos para o e-mail que você
+            cadastrou. Digite o código abaixo.
+        </p>
+
+        <!-- Cadastro: depois do código do e-mail vai para o código do SMS -->
+        <form id="verificacaoCadastro" data-destino="codigo-sms_cadastro.html">
+
+            <div class="borda">
+                <input class="campo-codigo"
+                       type="text"
+                       id="codigo"
+                       name="codigo"
+                       inputmode="numeric"
+                       maxlength="6"
+                       pattern="[0-9]{6}"
+                       autocomplete="one-time-code"
+                       placeholder="000000"
+                       aria-label="Código de 6 dígitos"
+                       required>
+            </div>
+
+            <p class="dica">
+                Para testar a demonstração, use o código 123456.
+            </p>
+
+            <button class="botao" type="submit" disabled>
+                Próximo
+            </button>
+
+        </form>
+
+        <div class="links-inferiores">
+
+            <div class="reenvio">
+                <strong>Não recebeu o código?</strong>
+                <span>Reenvio indisponível na demonstração.</span>
+            </div>
+
+            <a class="link" href="mailto:suporte@sender.com">
+                Precisa de ajuda? Suporte
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
