@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sender - Código por e-mail</title>
+    <title>Sender - Redefinir senha (e-mail)</title>
 
     <link rel="stylesheet" href="../styles/global.css">
     <link rel="stylesheet" href="../styles/style.css">
@@ -15,13 +14,21 @@
 
     <main class="cartao">
 
-        <h1>Insira o código</h1>
+        <a href="esqueci-senha.html" class="voltar">
+            ← Escolher outro método
+        </a>
+
+        <p class="etapa">Recuperação de senha · Etapa 1 de 2</p>
+
+        <h1>Redefinir senha</h1>
 
         <p class="apoio">
-            Insira o código de verificação do seu e-mail.
+            Enviamos um código de 6 dígitos para o seu e-mail.
+            Digite o código para criar uma nova senha.
         </p>
 
-        <form id="verificacao" method="post">
+        <!-- Recuperação de senha: depois do código vai para nova-senha.html -->
+        <form id="verificacao">
 
             <div class="borda">
                 <input class="campo-codigo"
@@ -37,6 +44,10 @@
                        required>
             </div>
 
+            <p class="dica">
+                Para testar a demonstração, use o código 123456.
+            </p>
+
             <button class="botao" type="submit" disabled>
                 Próximo
             </button>
@@ -45,17 +56,13 @@
 
         <div class="links-inferiores">
 
-            <p class="reenvio">
+            <div class="reenvio">
                 <strong>Não recebeu o código?</strong>
                 <span>Reenvio indisponível na demonstração.</span>
-            </p>
+            </div>
 
-            <a class="link" href="#">
-                Precisa de ajuda? <u>Suporte</u>
-            </a>
-
-            <a class="link" href="esqueci-senha.html">
-                Usar outro e-mail
+            <a class="link" href="mailto:suporte@sender.com">
+                Precisa de ajuda? Suporte
             </a>
 
         </div>
