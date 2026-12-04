@@ -4,58 +4,494 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sender - Tela inicial</title>
+    <link rel="stylesheet" href="../styles/alta-fidelidade.css">
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap');
+
+/* ===== Cores: tema claro ===== */
+:root {
+    color-scheme: light;
+    --fundo-pagina: #e9e9ee;
+    --fundo: #ffffff;
+    --texto: #000000;
+    --verde: #8fe49b;
+    --texto-verde: #10251a;
+    --turquesa: #08bdbd;
+    --roxo: #9b72d0;
+    --gradiente-inicio: linear-gradient(90deg, #9b72d0, #08bdbd, #8fe49b);
+}
+
+/* ===== Cores: tema escuro ===== */
+:root[data-tema="escuro"] {
+    color-scheme: dark;
+    --fundo-pagina: #09090c;
+    --fundo: #16161c;
+    --texto: #f2f2f5;
+    --verde: #2f6b45;
+    --texto-verde: #eafff0;
+    --turquesa: #08696d;
+    --roxo: #5b3f85;
+    --gradiente-inicio: linear-gradient(90deg, #5b3f85, #08696d, #3f7f55);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.pagina-inicial {
+    margin: 0;
+    background: var(--fundo-pagina);
+    color: var(--texto);
+    font-family: 'Inter', sans-serif;
+}
+
+.pagina-inicial h1,
+.pagina-inicial h2,
+.pagina-inicial h3,
+.pagina-inicial p,
+.pagina-inicial ul {
+    margin: 0;
+    padding: 0;
+}
+
+.pagina-inicial ul {
+    list-style: none;
+}
+
+.pagina-inicial h1,
+.pagina-inicial h2,
+.pagina-inicial h3 {
+    font-family: 'Sora', sans-serif;
+}
+
+.pagina-inicial button {
+    font-family: 'Sora', sans-serif;
+    cursor: pointer;
+}
+
+.app {
+    width: 100%;
+    max-width: 460px;
+    min-height: 100vh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--fundo);
+}
+
+.app main {
+    flex: 1;
+}
+
+/* ===== Cabeçalho ===== */
+.cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    background: var(--gradiente-inicio);
+}
+
+.abas {
+    display: flex;
+    gap: 32px;
+}
+
+.aba {
+    padding: 4px 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.aba.ativa {
+    border-bottom-color: white;
+}
+
+.botao-menu {
+    position: absolute;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    border: none;
+    background: none;
+}
+
+.botao-menu img {
+    width: 100%;
+    height: 100%;
+}
+
+.menu {
+    position: absolute;
+    top: 44px;
+    right: 8px;
+    padding: 6px;
+    border-radius: 10px;
+    background: var(--fundo);
+    box-shadow: 0 4px 16px #00000040;
+}
+
+.menu[hidden] {
+    display: none;
+}
+
+.menu button {
+    padding: 8px 12px;
+    border: none;
+    background: none;
+    color: var(--texto);
+    font-size: 13px;
+}
+
+/* ===== Banner ===== */
+.banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 20px;
+    color: white;
+    text-shadow: 0 1px 4px #000000aa;
+    /* troque pelo nome da sua imagem de fundo */
+    background: linear-gradient(#00000030, #00000060),
+                url("../assets/images/banner.svg") center / cover,
+                #1d2446;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    border: 3px solid var(--verde);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.banner p {
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+.banner h1 {
+    font-size: 22px;
+}
+
+.editar {
+    margin-top: 6px;
+    padding: 2px 14px;
+    border: 1px solid white;
+    border-radius: 20px;
+    background: #00000040;
+    color: white;
+    font-size: 11px;
+}
+
+/* ===== Sobre mim e música ===== */
+.sobre {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 14px;
+    padding: 28px 16px;
+}
+
+.bio h2 {
+    margin-bottom: 14px;
+    font-size: 17px;
+}
+
+.bio p {
+    padding: 16px 14px;
+    border-radius: 6px;
+    background: var(--verde);
+    color: var(--texto-verde);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.musica {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px;
+    border: 3px solid var(--verde);
+    border-radius: 6px;
+    text-align: center;
+}
+
+.musica h3 {
+    margin-bottom: 8px;
+    font-size: 11px;
+}
+
+.musica img {
+    width: 100%;
+    max-width: 90px;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.musica strong {
+    margin-top: 6px;
+    font-size: 11px;
+}
+
+.musica span {
+    font-size: 10px;
+}
+
+/* ===== Destaques ===== */
+.destaques {
+    padding: 24px 16px;
+    background: var(--turquesa);
+    color: white;
+}
+
+.destaques ul {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.destaques li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.destaques img,
+.adicionar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+}
+
+.destaques img {
+    border: 3px solid var(--roxo);
+    object-fit: cover;
+}
+
+.adicionar {
+    border: 2px solid white;
+    background: none;
+    color: white;
+    font-size: 34px;
+    font-weight: 400;
+}
+
+/* ===== Interesses em comum ===== */
+.em-comum {
+    margin: 28px 14px;
+    padding: 24px 12px;
+    border-radius: 8px;
+    background: var(--roxo);
+    color: white;
+    text-align: center;
+}
+
+.em-comum > img {
+    max-width: 80%;
+    height: auto;
+}
+
+.pagina-inicial .em-comum h2 {
+    max-width: 280px;
+    margin: 16px auto;
+    font-size: 14px;
+}
+
+.pagina-inicial .tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.tags li {
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: var(--verde);
+    color: var(--texto-verde);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ===== Rodapé ===== */
+.rodape {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 56px;
+    border-radius: 20px 20px 0 0;
+    background: var(--gradiente-inicio);
+}
+
+.rodape img {
+    display: block;
+    width: 26px;
+    height: 26px;
+}
+
+.rodape .mini-avatar {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* ===== Acessibilidade ===== */
+.pagina-inicial button:focus-visible,
+.pagina-inicial a:focus-visible {
+    outline: 2px solid var(--texto);
+    outline-offset: 2px;
+}
+
+/* ===== Desktop (telas a partir de 900px) ===== */
+@media (min-width: 900px) {
+    .app { max-width: none; padding-left: 80px; }
+    .cabecalho { height: 60px; }
+    .aba { font-size: 15px; }
+    .menu { top: 52px; }
+
+    /* o rodapé vira uma barra lateral */
+    .rodape {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 20;
+        width: 80px;
+        height: auto;
+        flex-direction: column;
+        justify-content: center;
+        gap: 36px;
+        border-radius: 0;
+        background: linear-gradient(180deg, var(--roxo), var(--turquesa), var(--verde));
+    }
+
+    .app main {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr;
+        align-content: start;
+        gap: 24px;
+    }
+
+    .banner { grid-column: 1 / -1; padding: 48px 16px 32px; border-radius: 16px; }
+    .avatar { width: 112px; height: 112px; }
+    .banner h1 { font-size: 30px; }
+
+    .sobre {
+        grid-column: 1;
+        grid-row: 2;
+        grid-template-columns: minmax(0, 1fr) 180px;
+        padding: 0;
+    }
+    .bio h2 { font-size: 22px; }
+    .bio p { font-size: 15px; }
+    .musica h3 { font-size: 13px; }
+    .musica img { max-width: 130px; }
+    .musica strong { font-size: 13px; }
+    .musica span { font-size: 12px; }
+
+    .destaques { grid-column: 1; grid-row: 3; align-self: start; border-radius: 16px; }
+    .destaques img, .adicionar { width: 90px; height: 90px; }
+
+    .em-comum {
+        grid-column: 2;
+        grid-row: 2 / span 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        border-radius: 16px;
+    }
+}
+</style>
+    <!-- Sem "defer": o tema é aplicado antes de a tela aparecer -->
+    <script src="../scripts/tema.js"></script>
 </head>
-<body>
-    <!-- Header -->
-    <head class="Amizade">
-        <button>FriendShip</button>
-        <button>FindLove</button>
-        <img src="../assets/images/tres-pontos.svg" alt="tres pontinhos para configuração">   
-    </head>
-    <!-- Banner -->
-    <div class="banner">
-        <p>@sophya3</p>
-        <h1>Sophya</h1>
-        <button>Editar</button>
-    </div>
+<body class="pagina-inicial">
+    <div class="app">
 
-    <!-- Sobre usuário -->
-    <div class="bios">
-        <div class="descricoes sobre mim">
-            <h1><strong>Um pouco sobre mim:</strong></h1>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum dignissimos veritatis rerum reiciendis corrupti vero. Consectetur architecto aut magnam, temporibus, consequatur,
-               delectus quia commodi minus libero voluptates fugit assumenda quos?</p></div>
+        <header class="cabecalho">
+            <nav class="abas">
+                <a class="aba ativa" href="tela-inicial.html" aria-current="page">FriendShip</a>
+                <a class="aba" href="tela-romance.html">FindLove</a>
+            </nav>
+            <button type="button" id="botao-menu" class="botao-menu" aria-label="Configurações" aria-expanded="false" aria-controls="menu">
+                <img src="../assets/images/tres-pontos.svg" alt="">
+            </button>
+            <div id="menu" class="menu" hidden>
+                <button type="button" id="botao-tema">🌙 Modo escuro</button>
+            </div>
+        </header>
 
-        <div class="musicas">
-            <h2><strong>Musica do momento</strong></h2>
-            <img src="../assets/images/Rectangle 13.svg" alt="Imagem do album"></div>
-            <h3><strong>Bring me to live</strong></h3>
-            <h4><strong>Evanescence</strong></h4>
+        <main>
+            <section class="banner">
+                <img class="avatar" src="../assets/images/Imagem_garota.svg" alt="Foto de Sophya">
+                <p>@sophya3</p>
+                <h1>Sophya</h1>
+                <button type="button" class="editar">Editar</button>
+            </section>
 
-        <div class="amizades">
-            <ul>
-                <li>me</li>
-                <li>games</li>
-                <li>friends</li>
-            </ul>
-        </div>    
+            <section class="sobre">
+                <div class="bio">
+                    <h2>Um pouco sobre mim:</h2>
+                    <p>Estudante de Desenvolvimento de Sistemas focada em criar soluções digitais que facilitem a vida das pessoas.</p>
+                </div>
 
-        <div class="Interesses em comum">
-            <img src="../assets/images/Group 33.svg" alt="setas correlacionando dois personagnes">
-            <h1>Bruna compartilha 3 interesses em comum com você:</h1>
-            <ul>
-                <li>📖 Leitura</li>
-                <li>🏃 Esportes</li>
-                <li>💻 Programação</li>
-            </ul>
-        </div>
+                <div class="musica">
+                    <h3>Música do momento:</h3>
+                    <img src="../assets/images/Rectangle 13.svg" alt="Capa do álbum">
+                    <strong>Bring Me To Life</strong>
+                    <span>Evanescence</span>
+                </div>
+            </section>
 
-        <footer>
-            <img src="../assets/images/icone_config.svg" alt="Imagem para configuração">
-            <img src="../assets/icone_friends.svg" alt="Imagem para amigos">
+            <section class="destaques">
+                <ul>
+                    <li><span class="af-highlight-icon" aria-hidden="true">🎮</span><span>Games</span></li>
+                    <li><span class="af-highlight-icon" aria-hidden="true">✨</span><span>Me</span></li>
+                    <li><span class="af-highlight-icon" aria-hidden="true">👥</span><span>Friends</span></li>
+                    <li><button type="button" class="adicionar" aria-label="Adicionar destaque">+</button></li>
+                </ul>
+            </section>
+
+            <section class="em-comum">
+                <img src="../assets/images/Group 33.svg" alt="Setas ligando os perfis de Sophya e Bruna">
+                <h2>Bruna compartilha 3 interesses em comum com você:</h2>
+                <ul class="tags">
+                    <li>📖 Leitura</li>
+                    <li>🏃 Esportes</li>
+                    <li>🎮 Jogos</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="rodape">
+            <a href="editar-perfil.html" aria-label="Configurações"><img src="../assets/images/icone_config.svg" alt=""></a>
+            <a href="busca-amigos.html" aria-label="Amigos"><img src="../assets/images/icone_friends.svg" alt=""></a>
+            <a href="tela-inicial.html" aria-label="Início">⌂</a>
+            <a href="esperando-match.html" aria-label="Conversas">▤</a>
+            <a href="editar-perfil.html" aria-label="Meu perfil"><img class="mini-avatar" src="../assets/images/Imagem_garota.svg" alt=""></a>
         </footer>
-        
-
-</div>
+    </div>
 </body>
 </html>

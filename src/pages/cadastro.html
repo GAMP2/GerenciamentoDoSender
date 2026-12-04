@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -26,7 +25,8 @@
 
             <h1>Cadastre-se!</h1>
 
-            <form id="cadastro" method="post">
+            <!-- Criar conta → tela de validação de e-mail -->
+            <form id="cadastro" data-destino="codigo-email_cadastro.html">
 
                 <div class="borda">
                     <input type="email"
@@ -42,8 +42,8 @@
                     <input type="tel"
                            id="telefone"
                            name="telefone"
-                           placeholder="Telefone"
-                           aria-label="Telefone"
+                           placeholder="Telefone com DDD"
+                           aria-label="Telefone com DDD"
                            autocomplete="tel"
                            required>
                 </div>
@@ -92,9 +92,10 @@
                     Use pelo menos 8 caracteres.
                 </p>
 
-                <a class="botao" href="codigo-email.html">
-                 Criar conta
-                 </a>
+                <button type="submit" class="botao" disabled>
+                    Criar conta
+                </button>
+
             </form>
 
         </section>

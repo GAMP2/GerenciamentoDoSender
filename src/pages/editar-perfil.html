@@ -1,38 +1,27 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-br" data-tema="claro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sender - Editar Perfil</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sender — Editar perfil</title>
+  <link rel="stylesheet" href="../styles/alta-fidelidade.css">
+  <script src="../scripts/tema.js"></script>
 </head>
-<body>
-    <header class="topo pagina de edicao de perfil">   
-         <h1>Editar Perfil</h1>
-    </header>
-    <section class="corpo da pagina de edicao de perfil">
-        <h2>Sophya</h2>
-        <p>@sophya3</p>
-        <img src="../assets/images/Imagem_garota.svg" alt="Imagem foto de perfil ">
-        <button><img src="../assets/images/caneta-roxa (1).svg" alt="Imagem caneta roxa de edição para foto de perfil"></button>
-        <img src="../assets/images/banner.svg" alt="Imagem do banner de fundo">
-        <button><img src="../assets/images/caneta-roxa (1).svg" alt="Imagem caneta roxa de edição para banner"></button>
-        <button><img src="../assets/images/caneta-cinza.svg" alt="Imagem caneta de edição da descrição"></button>
-        <title><Strong>Descrição</Strong></title>
-        <p>Estudante de Desenvolvimento de Sistemas focada em criar soluções digitais.</p>
-        <p>77/101</p>
-        <title><Strong>Música do momento</Strong></title>
-        <h3>Capa do Album</h3>
-        <h3>Artista</h3>
-        <p><Strong>Evanescence</Strong></p>
-        <h3>Música do momento</h3>
-        <p><Strong>Bring Me To Life</Strong></p>
-        <img src="../assets/images/caneta-cinza.svg" alt="Caneta de edição da foto do album">
-        <img src="../assets/images/caneta-cinza.svg" alt="Caneta de edição de descrição do">
-    </section>
-    <footer>
-        <h2>Salvar</h2>
-    </footer>
-
-
+<body class="af-page">
+  <div class="af-app">
+    <header class="af-topbar"><a class="af-pill" href="tela-inicial.html" style="position:absolute;left:12px;top:8px;margin:0;padding:6px 12px">← Voltar</a><h1 style="margin:0;font:600 15px Sora,sans-serif">Editar perfil</h1></header>
+    <main>
+      <form class="af-form" action="tela-inicial.html">
+        <div class="af-identity"><img src="../assets/images/Imagem_garota.svg" alt="Foto de Sophya"><div><h2>Sophya</h2><p>@sophya3</p></div></div>
+        <section class="af-field"><label>Foto de perfil</label><div class="af-image-row"><img src="../assets/images/Imagem_garota.svg" alt="Prévia da foto de perfil"><button type="button" class="af-pill" style="border-color:var(--af-purple);color:var(--af-purple);background:transparent">Alterar foto</button></div></section>
+        <section class="af-field"><label for="banner">Banner do perfil</label><div class="af-image-row"><img id="banner" src="../assets/images/banner.svg" alt="Prévia do banner"><button type="button" class="af-pill" style="border-color:var(--af-purple);color:var(--af-purple);background:transparent">Alterar banner</button></div></section>
+        <section class="af-field"><label for="bio">Descrição</label><textarea id="bio" name="bio" maxlength="101">Estudante de Desenvolvimento de Sistemas focada em criar soluções digitais.</textarea><span class="af-counter"><span id="contador">74</span>/101</span></section>
+        <section class="af-field"><label for="artista">Artista</label><input id="artista" name="artista" value="Evanescence"></section>
+        <section class="af-field"><label for="musica">Música do momento</label><div class="af-image-row"><img src="../assets/images/Rectangle 13.svg" alt="Capa atual do álbum"><button type="button" class="af-pill" style="border-color:var(--af-purple);color:var(--af-purple);background:transparent">Alterar capa</button></div><input id="musica" name="musica" value="Bring Me To Life" aria-label="Nome da música"></section>
+        <button class="af-save" type="submit">Salvar alterações</button>
+      </form>
+    </main>
+    <nav class="af-nav" aria-label="Navegação principal"><a href="tela-inicial.html" aria-label="Amizades">♧</a><a href="busca-amigos.html" aria-label="Buscar">⌕</a><a href="match.html" aria-label="Conexões">♡</a><a href="esperando-match.html" aria-label="Conversas">▤</a><a href="editar-perfil.html" aria-label="Meu perfil"><img class="nav-avatar" src="../assets/images/Imagem_garota.svg" alt=""></a></nav>
+  </div>
+  <script>const bio=document.querySelector('#bio');const contador=document.querySelector('#contador');function atualizarContador(){contador.textContent=bio.value.length}bio.addEventListener('input',atualizarContador);atualizarContador();</script>
 </body>
 </html>
