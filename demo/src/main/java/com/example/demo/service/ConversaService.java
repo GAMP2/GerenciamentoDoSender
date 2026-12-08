@@ -2,6 +2,7 @@ package com.example.demo.service;
 
 import com.example.demo.dto.request.ConversaRequest;
 import com.example.demo.dto.response.ConversaResponse;
+import com.example.demo.entity.enums.StatusConexao;
 import com.example.demo.mapper.ConversaMapper;
 import com.example.demo.entity.Conexao;
 import com.example.demo.entity.Conversa;
@@ -56,6 +57,10 @@ public class ConversaService {
 
         Conexao conexao = conexaoRepository.buscarEntreUsuarios(u1, u2)
                 .orElseThrow(() -> new RuntimeException("Conexão entre os usuários não encontrada."));
+
+        if (conexao.getStatus() != StatusConexao.ATIVA) {
+            throw new IllegalStateException("Vocês precisam aceitar a conexão antes de iniciar uma conversa.");
+        }
 
         Conversa conversa = conversaRepository.findByConexao(conexao)
                 .orElseGet(() -> conversaRepository.save(new Conversa(conexao)));

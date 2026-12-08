@@ -65,4 +65,17 @@ public class UsuarioController {
     public ResponseEntity<List<PerfilFeedResponse>> feed(@PathVariable UUID id) {
         return ResponseEntity.ok(usuarioService.gerarFeed(id));
     }
+    //Buscar pelo userName
+    @GetMapping("/buscar")
+    public ResponseEntity<List<UsuarioResponse>> buscarPorUsername(@RequestParam String username) {
+        return ResponseEntity.ok(usuarioService.buscarPorUsername(username));
+    }
+    //Saber o status do usuario no momento (Digitando, online)
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<Void> atualizarStatus(@PathVariable UUID id,
+                                                @RequestParam(required = false) Boolean online,
+                                                @RequestParam(required = false) UUID digitandoParaId) {
+        usuarioService.atualizarStatus(id, online, digitandoParaId);
+        return ResponseEntity.noContent().build();
+    }
 }

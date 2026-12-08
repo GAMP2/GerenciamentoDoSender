@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -19,4 +20,14 @@ public interface ConexaoRepository extends JpaRepository<Conexao, UUID> {
 
     @Query("SELECT c FROM Conexao c WHERE (c.usuarioA = :u1 AND c.usuarioB = :u2) OR (c.usuarioA = :u2 AND c.usuarioB = :u1)")
     Optional<Conexao> buscarEntreUsuarios(@Param("u1") Usuario u1, @Param("u2") Usuario u2);
+
+    // Lista conexões ativas (amigos ou matches) do usuário
+    @Query("SELECT c FROM Conexao c WHERE (c.usuarioA.id = :usuarioId OR c.usuarioB.id = :usuarioId) AND c.status = :status")
+    List<Conexao> listarPorUsuarioEStatus(@Param("usuarioId") UUID usuarioId, @Param("status") StatusConexao status);
+
+    // Solicitações pendentes recebidas (usuarioB é quem recebe)
+    List<Conexao> findByUsuarioBIdAndStatus(UUID usuarioBId, StatusConexao status);
+
+    // Solicitações pendentes enviadas (usuarioA é quem solicitou)
+    List<Conexao> findByUsuarioAIdAndStatus(UUID usuarioAId, StatusConexao status);
 }

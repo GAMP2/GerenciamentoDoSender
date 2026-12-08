@@ -20,4 +20,5 @@ public interface UsuarioRepository extends JpaRepository<Usuario, UUID> {
     Optional<Usuario> findByEmail(String email);
     List<Usuario> findByDeletadoEmIsNull();
     List<Usuario> findByDeletadoEmIsNullAndOcultoFeedFalseAndIdNot(UUID id);
+    List<Usuario> findByUsernameContainingIgnoreCaseAndDeletadoEmIsNull(String username);
 }

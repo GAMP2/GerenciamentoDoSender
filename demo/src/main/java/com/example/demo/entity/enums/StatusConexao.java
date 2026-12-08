@@ -2,5 +2,6 @@ package com.example.demo.entity.enums;
 
 public enum StatusConexao {
     ATIVA,
-    ENCERRADA
-}
+    ENCERRADA,
+    RECUSADA,
+    PENDENTE}

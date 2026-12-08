@@ -109,5 +109,11 @@ public class Usuario {
     @Column(name = "deletado_em")
     private LocalDateTime deletadoEm;
 
+    private boolean online = false;
 
+    private LocalDateTime ultimoAcesso;
+
+    @JdbcTypeCode(SqlTypes.CHAR)
+    @Column(length = 36)
+    private UUID digitandoParaId;
 }

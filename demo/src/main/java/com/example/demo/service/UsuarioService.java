@@ -166,4 +166,30 @@ public class UsuarioService {
                 .toList();
     }
 
+    // NECESSÁRIO O USO DE JAVASCRIPT
+    // Pesquisa usuários pelo @username (removendo o '@' caso o front envie)
+    public List<UsuarioResponse> buscarPorUsername(String username) {
+        String termoLimpo = username.startsWith("@") ? username.substring(1) : username;
+
+        return usuarioRepository.findByUsernameContainingIgnoreCaseAndDeletadoEmIsNull(termoLimpo)
+                .stream()
+                .map(usuarioMapper::toResponse)
+                .toList();
+    }
+
+    // Atualiza status online, "visto por último" e indicador de digitação
+    public void atualizarStatus(UUID id, Boolean online, UUID digitandoParaId) {
+        Usuario usuario = usuarioRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Usuário não encontrado!"));
+
+        if (online != null) {
+            usuario.setOnline(online);
+        }
+
+        usuario.setUltimoAcesso(LocalDateTime.now());
+        usuario.setDigitandoParaId(digitandoParaId);
+
+        usuarioRepository.save(usuario);
+    }
+
 }
