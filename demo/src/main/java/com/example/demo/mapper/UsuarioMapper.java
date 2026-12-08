@@ -61,7 +61,11 @@ public class UsuarioMapper {
                 usuario.getMusicaTitulo(),
                 usuario.getMusicaArtista(),
                 usuario.getMusicaCapaUrl(),
-                usuario.getTemaEscuro()
+                usuario.getTemaEscuro(),
+                usuario.getPerfilPrivado(),
+                usuario.getMostrarOnline(),
+                usuario.getConfirmacaoLeitura(),
+                usuario.getNotificacoesAtivas()
         );
     }
 }

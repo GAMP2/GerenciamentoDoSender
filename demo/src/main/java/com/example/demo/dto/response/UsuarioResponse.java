@@ -29,5 +29,9 @@ public record UsuarioResponse(
         String musicaTitulo,
         String musicaArtista,
         String musicaCapaUrl,
-        Boolean temaEscuro
+        Boolean temaEscuro,
+        Boolean perfilPrivado,
+        Boolean mostrarOnline,
+        Boolean confirmacaoLeitura,
+        Boolean notificacoesAtivas
 ) {}

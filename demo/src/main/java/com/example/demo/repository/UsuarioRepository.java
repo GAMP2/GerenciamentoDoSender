@@ -6,7 +6,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 //Ao dar o extends JpaRepository,
@@ -21,4 +20,6 @@ public interface UsuarioRepository extends JpaRepository<Usuario, UUID> {
     List<Usuario> findByDeletadoEmIsNull();
     List<Usuario> findByDeletadoEmIsNullAndOcultoFeedFalseAndIdNot(UUID id);
     List<Usuario> findByUsernameContainingIgnoreCaseAndDeletadoEmIsNull(String username);
+    boolean existsByTelefoneAndIdNot(String telefone, UUID id);
+    boolean existsByUsernameAndIdNot(String username, UUID id);
 }

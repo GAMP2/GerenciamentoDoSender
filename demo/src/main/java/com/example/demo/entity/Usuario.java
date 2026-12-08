@@ -116,4 +116,17 @@ public class Usuario {
     @JdbcTypeCode(SqlTypes.CHAR)
     @Column(length = 36)
     private UUID digitandoParaId;
+
+    @Column(nullable = false)
+    private Boolean perfilPrivado = false;
+
+    @Column(nullable = false)
+    private Boolean mostrarOnline = true;
+
+    @Column(nullable = false)
+    private Boolean confirmacaoLeitura = true;
+
+    @Column(nullable = false)
+    private Boolean notificacoesAtivas = true;
+
 }
