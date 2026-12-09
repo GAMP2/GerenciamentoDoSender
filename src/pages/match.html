@@ -1,34 +1,67 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sender - Match</title>
+    <title>Sender - Descobrir amigos</title>
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/perfil.css">
+    <link rel="stylesheet" href="../styles/descobrir.css">
+    <script src="../scripts/tema.js"></script>
+    <script src="../scripts/descobrir.js" defer></script>
 </head>
-<body>
-    <header class="configuracoes">
-        <button>FriendShip</button>
-        <button>FindLove</button>
-        <img src="../assets/images/tres-pontos.svg" alt="tres pontinhos para configuração">   
-     </header>   
-     <section class="Sobre seu match">
-        <img src="../assets/images/imagem-amigo.svg" alt="Imagem do seu match">
-        <title class="informações match">Lucas</title>
-        <title class="informações match">17</title>
-        <img src="../assets/images/simbolo-correto.svg" alt="simbolo-correto">
-
-        <p>Estudante de Mecânica de Precisão, interessado em desenvolver habilidades técnicas e criar soluções precisas por meio da mecânica.</p>
-        <img src="../assets/images/atualizacao.svg" alt="Simbolo de atualização">
-        <img src="../assets/images/Imagem-aceita.png" alt="Imagem de convite para match">
-        <img src="../assets/images/imagem-recusa.png" alt="Imagem de recusa de match">
-
-    <footer>
-        <img src="../assets/images/icone_config.svg" alt="Icone de configuração">
-        <img src="../assets/images/icone_friends.svg" alt="icone de amizade">
-        <img src="../assets/images/imagem-casa.svg" alt="Imagem para inicio">
-        <img src="../assets/images/Imagem-comentario.svg" alt="Imagem de redirecionamento para conversas">
-        <img src="../assets/images/Imagem_garota.svg" alt="Imagem de perfil">
-    </footer>
-     </section> 
+<body class="pagina-perfil pagina-descobrir" data-modo="friendship">
+    <aside class="navegacao-perfil" aria-label="Navegação principal">
+        <a class="marca-perfil" href="tela-inicial.html">Sender</a>
+        <div class="linha-identidade" aria-hidden="true"></div>
+        <button type="button" class="modo-perfil" data-modo="friendship" aria-pressed="true">Friendship</button>
+        <button type="button" class="modo-perfil" data-modo="findlove" aria-pressed="false">FindLove</button>
+        <nav>
+            <a class="item-navegacao" href="match.html" aria-current="page"><img src="../assets/images/perfil-descobrir.svg" alt=""><span>Descobrir</span></a>
+            <a class="item-navegacao" href="busca-amigos.html"><img src="../assets/images/perfil-solicitacoes.svg" alt=""><span>Solicitações</span></a>
+            <a class="item-navegacao" href="mensagens.html"><img src="../assets/images/perfil-conversas.svg" alt=""><span>Conversas</span></a>
+            <a class="item-navegacao" href="tela-inicial.html"><img class="foto-menu" src="../assets/images/perfil-descobrir.svg" alt=""><span>Meu perfil</span></a>
+            <button class="item-navegacao" type="button" id="configuracoes-descoberta"><img src="../assets/images/perfil-configuracoes.svg" alt=""><span>Configurações</span></button>
+        </nav>
+    </aside>
+    <main class="conteudo-perfil conteudo-descobrir">
+        <h1>Descobrir amigos</h1>
+        <p class="status-perfil" id="mensagem-descoberta" role="status"></p>
+        <section class="moldura-descoberta" aria-label="Descoberta de perfis" aria-busy="false" data-estado="erro">
+            <article class="cartao-descoberta" hidden aria-labelledby="nome-descoberta">
+                <div class="fotografia-descoberta">
+                    <img id="foto-descoberta" alt="Foto do perfil" hidden>
+                    <span class="foto-ausente">Sem foto</span>
+                </div>
+                <div class="confirmacao-descoberta" hidden aria-hidden="true">
+                    <p>Convite enviado</p>
+                    <div class="retrato-confirmacao"><img id="foto-confirmacao" alt="" hidden><span class="foto-ausente">Sem foto</span></div>
+                    <div class="mao-confirmacao">
+                        <img src="../assets/images/descobrir-mao-fundo.png" alt="">
+                        <img src="../assets/images/descobrir-mao-meio.png" alt="">
+                        <img src="../assets/images/descobrir-mao-frente.png" alt="">
+                    </div>
+                </div>
+                <div class="informacoes-descoberta">
+                    <div class="faixa-descoberta" aria-hidden="true"></div>
+                    <h2 id="nome-descoberta"></h2>
+                    <section class="sobre-descoberta"><h3>Sobre mim</h3><p id="bio-descoberta"></p></section>
+                    <section class="interesses-descoberta"><h3>Interesses</h3><ul id="interesses-descoberta"></ul></section>
+                    <button type="button" id="ver-perfil-descoberta">Ver perfil</button>
+                    <p class="solicitacao-descoberta" id="solicitacao-descoberta" role="status"></p>
+                    <div class="acoes-descoberta">
+                        <button type="button" id="anterior-descoberta"><span class="icone-acao"><img src="../assets/images/descobrir-anterior.svg" alt=""></span><span>Anterior</span></button>
+                        <button type="button" id="adicionar-descoberta"><span class="icone-acao icone-central"><img id="icone-adicionar-descoberta" src="../assets/images/descobrir-adicionar.svg" alt=""><img class="coracao-descoberta" src="../assets/images/descobrir-curtir.svg" alt="" hidden></span><span id="rotulo-adicionar-descoberta">Adicionar</span></button>
+                        <button type="button" id="proximo-descoberta"><span class="icone-acao"><img src="../assets/images/descobrir-proximo.svg" alt=""></span><span>Próximo</span></button>
+                    </div>
+                </div>
+            </article>
+            <div class="estado-descoberta" id="estado-descoberta">
+                <img src="../assets/images/descobrir-vazio.svg" id="icone-vazio-descoberta" alt="" hidden>
+                <p id="texto-estado-descoberta">Não foi possível carregar os perfis.</p>
+                <button type="button" id="recarregar-descoberta">Tentar novamente</button>
+            </div>
+        </section>
+    </main>
 </body>
 </html>

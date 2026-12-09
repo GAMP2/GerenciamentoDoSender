@@ -1,4 +1,44 @@
 
+@font-face {
+    font-family: "Damion";
+    src: url("../assets/fonts/damion-regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("../assets/fonts/inter-regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("../assets/fonts/inter-medium.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Sora";
+    src: url("../assets/fonts/sora-regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Sora";
+    src: url("../assets/fonts/sora-semibold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
 :root {
     /* Cores de amizade */
     --color-amgcolor100: #90E39A;
@@ -30,6 +70,27 @@
     --font-title: "Sora", sans-serif;
     --font-body: "Inter", sans-serif;
     --font-button: "Roboto Mono", monospace;
+    --font-marca: "Damion", cursive;
+
+    --gradiente-autenticacao: linear-gradient(
+        90deg,
+        #90E39A 0%,
+        #19C2B9 20%,
+        #9B72CF 40.385%,
+        #81001F 60.096%,
+        #E32E73 80%,
+        #FCA311 100%
+    );
+
+    --gradiente-campo: linear-gradient(
+        90deg,
+        #90E39A 0%,
+        #08BDBD 20.192%,
+        #9B72CF 40%,
+        #81001F 59.615%,
+        #E32E73 80%,
+        #FCA311 100%
+    );
 
     /* Gradiente principal */
     --gradiente: linear-gradient(

@@ -1,89 +1,51 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sender - Para começar</title>
-
-    <link rel="stylesheet" href="../styles/global.css">
-    <link rel="stylesheet" href="../styles/style.css">
-</head>
-<body class="autenticacao">
-
-    <main class="tela onboarding">
-
-        <header class="topo"></header>
-
-        <section class="corpo">
-
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sender - Para começar</title>
+        <link rel="stylesheet" href="../styles/global.css">
+        <link rel="stylesheet" href="../styles/autenticacao.css">
+        <script src="../scripts/tema.js"></script>
+        <script src="../scripts/autenticacao.js" defer></script>
+    </head>
+    <body class="autenticacao pagina-autenticacao pagina-onboarding">
+        <aside class="marca-login" aria-label="Sender — Novas conexões começam aqui">
+            <p class="nome-marca" aria-hidden="true">Sender</p>
+            <p class="slogan-marca" aria-hidden="true">Novas conexões começam aqui</p>
+        </aside>
+        <main class="tela painel-autenticacao">
             <h1>Para começar...</h1>
-
-            <p class="apoio">
-                Essas informações você poderá mudar a qualquer momento após o cadastro.
-            </p>
-
-            <form id="dadosPerfil" method="post">
-
-                <label class="rotulo" for="nickname">
-                    Digite seu nickname
-                </label>
-
-                <div class="borda">
-                    <input type="text"
-                           id="nickname"
-                           name="nickname"
-                           placeholder="Nickname"
-                           required>
+            <p class="apoio">Essas informações você poderá mudar a qualquer momento após o cadastro.</p>
+            <form id="dadosPerfil" method="post" data-destino="faltapouco.html">
+                <div class="grupo-campo">
+                    <label class="rotulo" for="nickname">Digite seu nickname</label>
+                    <div class="borda">
+                        <input type="text" id="nickname" name="nickname" placeholder="Nickname"  autocomplete="nickname" required>
+                    </div>
                 </div>
-
-                <label class="rotulo" for="nomeUsuario">
-                    Como deseja ser chamado?
-                </label>
-
-                <div class="borda">
-                    <input type="text"
-                           id="nomeUsuario"
-                           name="nomeUsuario"
-                           placeholder="Nome de usuário"
-                           required>
+                <div class="grupo-campo">
+                    <label class="rotulo" for="nomeUsuario">Como deseja ser chamado?</label>
+                    <div class="borda">
+                        <input type="text" id="nomeUsuario" name="nomeUsuario" placeholder="Nome de usuário"  required>
+                    </div>
                 </div>
-
-                <label class="rotulo" for="genero">
-                    Qual gênero você se identifica?
-                </label>
-
-                <div class="borda">
-                    <select name="genero" id="genero" required>
-                        <option value="">Selecione</option>
-                        <option value="masculino">Masculino</option>
-                        <option value="feminino">Feminino</option>
-                        <option value="outro">Outro</option>
-                        <option value="naoInformar">Prefiro não informar</option>
-                    </select>
+                <div class="grupo-campo">
+                    <label class="rotulo" for="genero">Qual gênero você se identifica?</label>
+                    <div class="borda">
+                        <select id="genero" name="genero" required>
+                            <option value="">Gênero</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="feminino">Feminino</option>
+                            <option value="outro">Outro</option>
+                            <option value="naoInformar">Prefiro não informar</option>
+                        </select>
+                    </div>
                 </div>
-
-                <button class="botao" type="submit">
-                    Continuar...
-                </button>
-
+                <button type="submit" class="botao" disabled>Continuar...</button>
+                <p class="erro-validacao" id="erro-validacao" aria-live="polite"></p>
             </form>
-
-        </section>
-
-    </main>
-
-    <script>
-
-        document.getElementById('dadosPerfil').addEventListener('submit', function (evento) {
-
-            evento.preventDefault();
-
-            window.location.href = 'faltapouco.html';
-
-        });
-
-    </script>
-
-</body>
+            <p class="aviso" role="status" aria-live="polite"></p>
+        </main>
+    </body>
 </html>

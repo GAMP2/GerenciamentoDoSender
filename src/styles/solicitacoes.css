@@ -1,0 +1,79 @@
+.pagina-solicitacoes { --avatar-solicitacao: #e7ddf5; --borda-acao: #dddddd; --fundo-acao: #ffffff; --pendente-solicitacao: #dedee4; --texto-pendente: #3d3d46; }
+:root[data-tema="escuro"] .pagina-solicitacoes { --borda-acao: #414141; --fundo-acao: #0b0b0b; --pendente-solicitacao: #3a3a40; --texto-pendente: #e5e5e9; }
+.conteudo-solicitacoes { padding-top: 40px; gap: 24px; }
+.conteudo-solicitacoes h1 { font: 600 30px/38px var(--font-title); }
+.descricao-solicitacoes { font-size: 16px; line-height: 19px; color: var(--texto-secundario); }
+.abas-solicitacoes { display: flex; gap: 12px; flex-wrap: wrap; }
+.pagina-solicitacoes .abas-solicitacoes button { width: 180px; min-height: 48px; border: 0; background: var(--cartao-perfil); font-size: 16px; line-height: 20px; }
+.pagina-solicitacoes .abas-solicitacoes [aria-selected="true"] { background: var(--cor-primaria); color: #ffffff; }
+.conteudo-solicitacoes h2 { font: 600 20px/25px var(--font-title); }
+.lista-solicitacoes { display: flex; flex-direction: column; gap: 24px; margin-top: 24px; }
+.lista-solicitacoes:empty { display: none; }
+.cartao-solicitacao { display: flex; align-items: center; gap: 20px; min-height: 112px; padding: 24px; border-radius: 12px; background: var(--cartao-perfil); }
+.avatar-solicitacao { flex: 0 0 64px; width: 64px; height: 64px; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; border-radius: 50%; background: var(--avatar-solicitacao); color: #7655a3; font: 600 25px/32px var(--font-title); }
+.avatar-solicitacao img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.avatar-solicitacao:has(img:not([hidden])) span { display: none; }
+.identidade-solicitacao { flex: 0 1 504px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.identidade-solicitacao h3 { font: 600 20px/25px var(--font-title); overflow-wrap: anywhere; }
+.identidade-solicitacao p { color: var(--texto-secundario); font-size: 15px; line-height: 18px; overflow-wrap: anywhere; }
+.acoes-solicitacao { display: flex; gap: 20px; flex-wrap: wrap; }
+.pagina-solicitacoes .acoes-solicitacao :is(button, a) { display: grid; place-items: center; width: 124px; min-height: 42px; padding: 10px; border: 1px solid var(--borda-acao); border-radius: 8px; background: var(--fundo-acao); color: var(--texto-perfil); text-align: center; text-decoration: none; font: 600 14px/20px var(--font-title); }
+.pagina-solicitacoes .acoes-solicitacao .primario { width: 132px; background: var(--cor-primaria); color: #ffffff; border-color: transparent; }
+.pagina-solicitacoes .acoes-solicitacao .cancelar-convite { width: 220px; }
+.estado-solicitacoes { min-height: 240px; margin-top: 24px; padding: 68px 24px 38px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 16px; background: var(--cartao-perfil); border-radius: 12px; text-align: center; }
+.estado-solicitacoes h3 { font: 600 23px/29px var(--font-title); }
+.estado-solicitacoes p { font: 400 16px/20px var(--font-body); color: var(--texto-secundario); }
+.estado-solicitacoes h3 + p { margin-top: -8px; }
+.icone-vazio-solicitacoes { flex-shrink: 0; width: 32px; height: 32px; background: #777777; mask: url("../assets/images/descobrir-vazio.svg") center / 27px 27px no-repeat; }
+.ajuda-busca { margin-top: 12px; color: var(--texto-secundario); font-size: 15px; line-height: 18px; }
+#formulario-busca { position: relative; margin-top: 20px; }
+.rotulo-busca { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.linha-busca { display: flex; align-items: center; gap: 16px; }
+.linha-busca input { flex: 1; min-width: 0; height: 52px; padding: 14px 20px; background: var(--cartao-perfil); color: var(--texto-perfil); border: 1.5px solid transparent; border-radius: 10px; font-size: 16px; line-height: 21px; }
+.linha-busca input::placeholder { color: var(--texto-secundario); opacity: 1; }
+.linha-busca input[aria-invalid="true"] { border-color: #d14343; }
+.pagina-solicitacoes .linha-busca button { width: 190px; min-height: 44px; border-radius: 10px; }
+.estado-busca { margin-top: 32px; min-height: 220px; padding: 42px 24px; border-radius: 14px; justify-content: center; }
+.estado-busca h3 { font-size: 24px; line-height: 30px; }
+.estado-busca p { font-size: 15px; line-height: 18px; margin-top: 0; }
+#resultado-busca:not(:empty) { margin-top: 32px; }
+#resultado-busca .cartao-solicitacao { padding: 24px 20px; border-radius: 14px; }
+#resultado-busca .identidade-solicitacao { flex: 1; }
+#resultado-busca .acoes-solicitacao { gap: 12px; }
+.pagina-solicitacoes #resultado-busca .acoes-solicitacao a { width: 154px; background: transparent; border-color: transparent; }
+.pagina-solicitacoes #resultado-busca .acoes-solicitacao .primario, .estado-amizade { width: 270px; min-height: 44px; border-radius: 10px; }
+.estado-amizade { display: grid; place-items: center; padding: 10px; background: var(--pendente-solicitacao); color: var(--texto-pendente); font: 600 14px/20px var(--font-title); text-align: center; }
+.barra-busca { height: 3px; position: absolute; bottom: -8px; left: 0; right: 0; overflow: hidden; background: var(--borda-perfil); }
+.barra-busca::after { content: ""; display: block; width: 35%; height: 100%; background: var(--cor-primaria); animation: carregar-solicitacoes 900ms ease-in-out infinite alternate; }
+.cartao-solicitacao.aceita { animation: aceitar-solicitacao 250ms ease both; }
+.cartao-solicitacao.removida { animation: retirar-solicitacao 200ms ease both; }
+#resultado-busca.transicao-resultado { animation: resultado-solicitacao 200ms ease; }
+.pagina-solicitacoes[data-modo="findlove"] .abas-solicitacoes button:disabled { opacity: 1; }
+.pagina-solicitacoes[data-modo="findlove"] .item-navegacao[aria-current="page"] img { display: none; }
+.pagina-solicitacoes[data-modo="findlove"] .item-navegacao[aria-current="page"]::before { content: ""; width: 22px; height: 22px; background: #ffffff; mask: url("../assets/images/descobrir-curtir.svg") center / contain no-repeat; }
+@keyframes carregar-solicitacoes { from { transform: translateX(0); } to { transform: translateX(185%); } }
+@keyframes aceitar-solicitacao { from { opacity: 1; } to { opacity: 0; transform: translateY(-8px); } }
+@keyframes retirar-solicitacao { from { opacity: 1; } to { opacity: 0; transform: translateX(12px); } }
+@keyframes resultado-solicitacao { from { opacity: .4; } to { opacity: 1; } }
+@media (max-width: 1100px) {
+    .cartao-solicitacao { flex-wrap: wrap; }
+    .acoes-solicitacao { margin-left: 84px; }
+    .identidade-solicitacao { flex: 1; }
+    #resultado-busca .acoes-solicitacao { width: 100%; }
+}
+@media (max-width: 700px) {
+    .abas-solicitacoes { gap: 8px; }
+    .pagina-solicitacoes .abas-solicitacoes button { flex: 1 1 140px; width: auto; padding: 10px; }
+    .linha-busca { flex-wrap: wrap; }
+    .linha-busca input { flex-basis: 100%; }
+    .pagina-solicitacoes .linha-busca button { width: 100%; }
+    .cartao-solicitacao { padding: 20px 16px; gap: 16px; }
+    .acoes-solicitacao { margin-left: 0; width: 100%; gap: 12px; }
+    .pagina-solicitacoes .acoes-solicitacao :is(a, button), .pagina-solicitacoes #resultado-busca .acoes-solicitacao :is(a, button), .estado-amizade { flex: 1 1 120px; width: auto; }
+    .estado-solicitacoes { padding: 32px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pagina-solicitacoes .cartao-solicitacao,
+    .pagina-solicitacoes #resultado-busca,
+    .pagina-solicitacoes .barra-busca::after { animation: none; }
+}

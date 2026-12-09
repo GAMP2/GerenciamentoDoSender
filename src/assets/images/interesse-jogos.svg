@@ -1,0 +1,29 @@
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="22" height="22" fill="#F5F5F5"/>
+<g id="Cadastro &#226;&#128;&#162; Interesses">
+<rect width="1440" height="900" transform="translate(-1110.1 -444.125)" fill="#D9D9D9"/>
+<rect width="1440" height="900" transform="translate(-1110.1 -444.125)" fill="url(#paint0_linear_2003_74)"/>
+<g id="Formul&#195;&#161;rio">
+<rect x="-480.1" y="-333.125" width="740" height="678" rx="50" fill="white"/>
+<g id="Interesses &#226;&#128;&#148; linha 1">
+<g id="Jogos">
+<g id="Group 46">
+<g id="glyphs-poly:books">
+<path id="Vector" d="M11.7812 20.8438C15.1516 20.8438 18.1821 18.9995 19.7644 16.0279L12.6875 11.7812L19.7644 7.53456C18.1821 4.56297 15.1516 2.71875 11.7812 2.71875C6.78419 2.71875 2.71875 6.78419 2.71875 11.7812C2.71875 16.7783 6.78419 20.8438 11.7812 20.8438ZM11.3281 6.34375C11.6888 6.34387 12.0346 6.48725 12.2895 6.74235C12.5445 6.99746 12.6876 7.34338 12.6875 7.70403C12.6874 8.06468 12.544 8.41051 12.2889 8.66544C12.0338 8.92037 11.6879 9.06353 11.3272 9.06341C10.9666 9.06329 10.6207 8.9199 10.3658 8.6648C10.1109 8.4097 9.96772 8.06377 9.96784 7.70312C9.96796 7.34248 10.1113 6.99665 10.3664 6.74171C10.6216 6.48678 10.9675 6.34363 11.3281 6.34375Z" fill="#FAFF6D"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_2003_74" x1="0" y1="450" x2="1440" y2="450" gradientUnits="userSpaceOnUse">
+<stop stop-color="#90E39A"/>
+<stop offset="0.2" stop-color="#19C2B9"/>
+<stop offset="0.403846" stop-color="#9B72CF"/>
+<stop offset="0.600962" stop-color="#81001F"/>
+<stop offset="0.8" stop-color="#E32E73"/>
+<stop offset="1" stop-color="#FCA311"/>
+</linearGradient>
+</defs>
+</svg>

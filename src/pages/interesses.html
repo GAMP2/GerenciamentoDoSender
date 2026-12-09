@@ -1,77 +1,126 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sender - Interesses</title>
-
-    <link rel="stylesheet" href="../styles/global.css">
-    <link rel="stylesheet" href="../styles/style.css">
-</head>
-<body class="autenticacao">
-
-    <main class="tela onboarding">
-
-        <header class="topo"></header>
-
-        <section class="corpo">
-
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sender - Interesses</title>
+        <link rel="stylesheet" href="../styles/global.css">
+        <link rel="stylesheet" href="../styles/autenticacao.css">
+        <script src="../scripts/tema.js"></script>
+        <script src="../scripts/autenticacao.js" defer></script>
+        <script src="../scripts/interesses.js" defer></script>
+    </head>
+    <body class="autenticacao pagina-autenticacao pagina-onboarding pagina-interesses">
+        <aside class="marca-login" aria-label="Sender — Novas conexões começam aqui">
+            <p class="nome-marca" aria-hidden="true">Sender</p>
+            <p class="slogan-marca" aria-hidden="true">Novas conexões começam aqui</p>
+        </aside>
+        <main class="tela painel-autenticacao">
             <h1>Quais são seus interesses?</h1>
-
-            <p class="apoio">
-                Escolha aqueles que te definem, queremos saber mais sobre você!
-            </p>
-
-            <label class="rotulo" for="pesquisa">
-                Pesquise seus interesses
-            </label>
-
-            <div class="borda">
-                <input type="search"
-                       id="pesquisa"
-                       placeholder="Pesquisar interesses...">
-            </div>
-
-            <p class="rotulo">
-                Escolha no máximo cinco.
-            </p>
-
-            <div class="interesses">
-
-                <button class="interesse" type="button">📖 Leitura</button>
-                <button class="interesse" type="button">🏃 Esportes</button>
-                <button class="interesse" type="button">🎵 Música</button>
-                <button class="interesse" type="button">🎮 Jogos</button>
-                <button class="interesse" type="button">💻 Programação</button>
-                <button class="interesse" type="button">🎨 Arte</button>
-                <button class="interesse" type="button">💃 Dança</button>
-                <button class="interesse" type="button">🎬 Filmes</button>
-                <button class="interesse" type="button">✍️ Escrita</button>
-                <button class="interesse" type="button">👾 Anime</button>
-                <button class="interesse" type="button">🍕 Gastronomia</button>
-                <button class="interesse" type="button">📷 Fotografia</button>
-                <button class="interesse" type="button">🐾 Animais</button>
-
-            </div>
-
-            <p class="dica" id="contador">
-                0 de 5 selecionados
-            </p>
-
-            <a class="voltar" href="faltapouco.html">
-                ← Voltar para a etapa anterior.
-            </a>
-
-            <a class="botao" href="bemvindo.html">
-                Preparar feed...
-            </a>
-
-        </section>
-
-    </main>
-
-    <script src="../scripts/interesses.js"></script>
-
-</body>
+            <p class="apoio">Escolha aqueles que te definem, queremos saber mais sobre você! Escolha no máximo cinco.</p>
+            <form id="interessesPerfil" method="post" data-destino="bemvindo.html">
+                <div class="grupo-campo">
+                    <label class="rotulo" for="pesquisa">Pesquise seus interesses</label>
+                    <div class="borda">
+                        <input type="search" id="pesquisa" name="pesquisa" placeholder="Interesses"  >
+                    </div>
+                </div>
+                <p class="rotulo limite-interesses" id="limite-interesses">Escolha no máximo cinco.</p>
+                <div class="interesses" role="group" aria-labelledby="limite-interesses">
+                    <div class="linha-interesses">
+                        <button class="interesse interesse-leitura" type="button" data-interesse="leitura" aria-pressed="false">
+                            <span class="icone-interesse">
+                                <img src="../assets/images/interesse-leitura.svg" alt="">
+                            </span>
+                            <span>Leitura</span>
+                        </button>
+                        <button class="interesse interesse-esportes" type="button" data-interesse="esportes" aria-pressed="false">
+                            <span class="icone-interesse">
+                                <img src="../assets/images/interesse-esportes.svg" alt="">
+                            </span>
+                            <span>Esportes</span>
+                        </button>
+                        <button class="interesse interesse-musica" type="button" data-interesse="musica" aria-pressed="false">
+                            <span class="icone-interesse">
+                                <img src="../assets/images/interesse-musica.svg" alt="">
+                            </span>
+                            <span>Música</span>
+                        </button>
+                        <button class="interesse interesse-jogos" type="button" data-interesse="jogos" aria-pressed="false">
+                            <span class="icone-interesse">
+                                <img src="../assets/images/interesse-jogos.svg" alt="">
+                            </span>
+                            <span>Jogos</span>
+                        </button>
+                    </div>
+                    <div class="linha-interesses">
+                        <button class="interesse interesse-programacao" type="button" data-interesse="programacao" aria-pressed="false">
+                            <span class="icone-interesse">
+                                <img src="../assets/images/interesse-programacao.svg" alt="">
+                            </span>
+                            <span>Programação</span>
+                        </button>
+                        <button class="interesse interesse-arte" type="button" data-interesse="arte" aria-pressed="false">
+                            <span class="icone-interesse">
+                                <img src="../assets/images/interesse-arte.svg" alt="">
+                            </span>
+                            <span>Arte</span>
+                        </button>
+                        <button class="interesse interesse-danca" type="button" data-interesse="danca" aria-pressed="false">
+                            <span class="icone-interesse">
+                                <img src="../assets/images/interesse-danca.svg" alt="">
+                            </span>
+                            <span>Dança</span>
+                        </button>
+                    </div>
+                    <div class="linha-interesses">
+                        <button class="interesse interesse-filmes" type="button" data-interesse="filmes" aria-pressed="false">
+                            <span class="icone-interesse">
+                                <img src="../assets/images/interesse-filmes.svg" alt="">
+                            </span>
+                            <span>Filmes</span>
+                        </button>
+                        <button class="interesse interesse-escrita" type="button" data-interesse="escrita" aria-pressed="false">
+                            <span class="icone-interesse">
+                                <img src="../assets/images/interesse-escrita.svg" alt="">
+                            </span>
+                            <span>Escrita</span>
+                        </button>
+                        <button class="interesse interesse-anime" type="button" data-interesse="anime" aria-pressed="false">
+                            <span class="icone-interesse">
+                                <img src="../assets/images/interesse-anime.svg" alt="">
+                            </span>
+                            <span>Anime</span>
+                        </button>
+                    </div>
+                    <div class="linha-interesses">
+                        <button class="interesse interesse-gastronomia" type="button" data-interesse="gastronomia" aria-pressed="false">
+                            <span class="icone-interesse">
+                                <img src="../assets/images/interesse-gastronomia.svg" alt="">
+                            </span>
+                            <span>Gastronomia</span>
+                        </button>
+                        <button class="interesse interesse-fotografia" type="button" data-interesse="fotografia" aria-pressed="false">
+                            <span class="icone-interesse">
+                                <img src="../assets/images/interesse-fotografia.svg" alt="">
+                            </span>
+                            <span>Fotografia</span>
+                        </button>
+                        <button class="interesse interesse-animais" type="button" data-interesse="animais" aria-pressed="false">
+                            <span class="icone-interesse">
+                                <img src="../assets/images/interesse-animais.svg" alt="">
+                            </span>
+                            <span>Animais</span>
+                        </button>
+                    </div>
+                </div>
+                <p id="contador" class="texto-acessivel" role="status">0 de 5 selecionados</p>
+                <p id="sem-interesses" class="apoio" hidden>Nenhum interesse encontrado.</p>
+                <a href="faltapouco.html">← Voltar à etapa anterior</a>
+                <button type="submit" class="botao">Preparar feed...</button>
+                <p class="erro-validacao" id="erro-validacao" aria-live="polite"></p>
+            </form>
+            <p class="aviso" role="status" aria-live="polite"></p>
+        </main>
+    </body>
 </html>
