@@ -251,3 +251,6 @@
 .identidade-edicao { min-height: 74px; }
 
 #visualizacao-perfil[hidden] { display: none; }
+
+/* Mantém os chips verdes da referência; o contorno identifica os UUIDs compartilhados. */
+[data-visitante="true"] .chips-perfil li[data-em-comum="true"] { box-shadow: inset 0 0 0 2px #ffffff; }

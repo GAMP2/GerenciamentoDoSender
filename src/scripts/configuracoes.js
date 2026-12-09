@@ -293,9 +293,36 @@ function abrirSuporteConfiguracoes(chave, titulo) {
     } catch { avisarConfiguracoes('Não foi possível abrir este conteúdo. Tente novamente.'); }
 }
 
-// Adaptar após acordo de contratos. Não há endpoints ou sucesso local de servidor.
-function solicitarAcaoConfiguracoes(acao, dados, contexto) {
-    falharAcaoConfiguracoes(contexto, 'Não foi possível concluir. Tente novamente.');
+// Neste incremento, somente a identidade da sessão e a saída usam o servidor.
+async function solicitarAcaoConfiguracoes(acao, dados, contexto) {
+    try {
+        if (acao === 'carregar') {
+            const sessao = await api.consultarSessao();
+            carregarConfiguracoes({
+                usuarioId: sessao.id, foto: sessao.avatarUrl,
+                conta: { email: sessao.email, verificado: sessao.verificado }
+            }, contexto);
+        } else if (acao === 'sair') {
+            const sessao = await api.consultarSessao();
+            if (!contextoAtualConfiguracoes(contexto)) return;
+            if (sessao.id !== contexto.usuarioId) {
+                limparDadosConfiguracoes();
+                pedirConfiguracoes();
+                return;
+            }
+            await api.sair();
+            // Estas flags traduzem exclusivamente a resposta 204 real do endpoint.
+            confirmarAcaoConfiguracoes(contexto, { usuarioId: sessao.id, confirmado: true, sessaoEncerrada: true });
+        } else falharAcaoConfiguracoes(contexto, 'Esta ação ainda não está disponível.');
+    } catch (erro) {
+        if (!modoFuncionalConfiguracoes(contexto.geracao)) return;
+        if (erro.status === 401) {
+            limparDadosConfiguracoes();
+            location.replace('../../index.html');
+            return;
+        }
+        falharAcaoConfiguracoes(contexto, erro.message);
+    }
 }
 
 function pedirConfiguracoes() {
@@ -455,4 +482,9 @@ modalConfiguracoes.addEventListener('cancel', function (evento) { evento.prevent
 mediaTemaConfiguracoes.addEventListener('change', function () { if (temaLocalConfiguracoes === 'sistema') aplicarTema(mediaTemaConfiguracoes.matches ? 'escuro' : 'claro'); });
 window.addEventListener('storage', function (evento) { if (evento.key === 'tema' || evento.key === null) { temaLocalConfiguracoes = lerTemaLocalConfiguracoes(); aplicarTema(temaInicial()); renderizarConfiguracoes(); } });
 window.addEventListener('pagehide', limparDadosConfiguracoes);
+window.addEventListener('pageshow', function (evento) {
+    if (evento.persisted) pedirConfiguracoes();
+});
 renderizarConfiguracoes();
+
+pedirConfiguracoes();

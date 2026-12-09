@@ -3,6 +3,7 @@ const visitantePerfil = new URLSearchParams(location.search).get('perfil') === '
 const modalPerfil = document.getElementById('modal-perfil');
 const catalogoInteresses = ['Leitura', 'Esportes', 'Música', 'Jogos', 'Programação', 'Arte', 'Dança', 'Filmes', 'Escrita', 'Anime', 'Gastronomia', 'Fotografia', 'Animais'];
 let dadosPerfil = null;
+let pedidoPerfil = 0;
 let perfilComparado = null;
 let rascunhoPerfil = {
     nome: '',
@@ -63,10 +64,82 @@ function mostrarEstadoPerfil(estado, mensagem) {
     mostrarMensagemPerfil(mensagem);
 }
 
-// Ponto de integração: dados contém os campos/URLs e arquivos contém os File originais.
-// Não enviar URLs blob como upload. O contrato da API e o envio dos arquivos ainda serão definidos.
-function solicitarAcaoPerfil(acao, dados, arquivos = null) {
-    mostrarEstadoPerfil('erro', 'Não foi possível concluir. Tente novamente.');
+function adaptarDadosPerfil(resposta) {
+    return {
+        id: resposta.id, nome: resposta.nome, usuario: resposta.username,
+        bio: resposta.biografia || '', foto: resposta.avatarUrl || '', banner: resposta.bannerUrl || '',
+        capa: resposta.musicaCapaUrl || '', musica: resposta.musicaTitulo || '', artista: resposta.musicaArtista || '',
+        interesses: resposta.interesses.map(function (interesse) { return interesse.nome; }),
+        interessesReais: resposta.interesses, interessesEmComum: resposta.interessesEmComum,
+        destaques: resposta.destaques.map(function (destaque) {
+            return { id: destaque.id, nome: destaque.titulo, imagem: destaque.capaUrl, midia: destaque.midiaUrl };
+        }),
+        amizade: resposta.amizade
+    };
+}
+
+function possuiEdicaoNaoTextualPerfil(dados, arquivos) {
+    if (arquivos.foto || arquivos.banner || arquivos.capa || arquivos.destaques.some(Boolean)) return true;
+    for (const campo of ['foto', 'banner', 'interesses', 'destaques']) {
+        if (JSON.stringify(dados[campo]) !== JSON.stringify(dadosPerfil[campo])) return true;
+    }
+    // Remover a música também remove sua capa no servidor.
+    return dados.capa !== dadosPerfil.capa && Boolean(dados.musica.trim() || dados.artista.trim());
+}
+
+async function solicitarAcaoPerfil(acao, dados, arquivos = null) {
+    if (document.body.dataset.modo === 'findlove') return;
+    if (!['carregar', 'salvar'].includes(acao)) {
+        mostrarEstadoPerfil('erro', 'Esta ação ainda não está disponível.');
+        return;
+    }
+    if (acao === 'salvar' && possuiEdicaoNaoTextualPerfil(dados, arquivos)) {
+        mostrarMensagemPerfil('Salve apenas os textos. Desfaça as alterações de imagens, interesses e destaques.');
+        return;
+    }
+    const pedido = ++pedidoPerfil;
+    mostrarEstadoPerfil('carregando', acao === 'salvar' ? 'Salvando perfil…' : 'Carregando perfil…');
+    try {
+        let resposta;
+        let comparado = null;
+        if (acao === 'salvar') {
+            resposta = await api.salvarPerfil(dadosPerfil.id, {
+                nome: dados.nome.trim(), username: dados.usuario.trim(), biografia: dados.bio.trim(),
+                musicaTitulo: dados.musica.trim(), musicaArtista: dados.artista.trim()
+            });
+        } else {
+            resposta = await api.consultarPerfil(dados.visitante ? dados.id : null);
+            if (dados.visitante && resposta.proprio) {
+                if (pedido === pedidoPerfil && document.body.dataset.modo !== 'findlove') location.replace('tela-inicial.html');
+                return;
+            }
+            if (dados.visitante) {
+                const sessao = await api.consultarSessao();
+                comparado = { id: sessao.id, nome: sessao.nome, foto: sessao.avatarUrl };
+            }
+        }
+        if (pedido !== pedidoPerfil || document.body.dataset.modo === 'findlove') return;
+        mostrarEstadoPerfil('pronto', '');
+        const perfil = adaptarDadosPerfil(resposta);
+        if (emEdicaoPerfil) {
+            carregarEdicaoPerfil(perfil);
+            document.getElementById('formulario-perfil').hidden = false;
+            if (acao === 'salvar') mostrarMensagemPerfil('Perfil salvo.');
+            else if (location.hash === '#destaques') abrirModalPerfil('gerenciar');
+        } else renderizarPerfil(perfil, comparado);
+    } catch (erro) {
+        if (pedido !== pedidoPerfil || document.body.dataset.modo === 'findlove') return;
+        if (erro.status === 401) {
+            dadosPerfil = null;
+            versaoInicialPerfil = emEdicaoPerfil ? JSON.stringify(coletarEdicaoPerfil()) : '';
+            document.getElementById('visualizacao-perfil')?.setAttribute('hidden', '');
+            document.getElementById('formulario-perfil')?.setAttribute('hidden', '');
+            location.replace('../../index.html');
+            return;
+        }
+        mostrarEstadoPerfil('erro', erro.message);
+        document.getElementById('recarregar-perfil').hidden = acao === 'salvar';
+    }
 }
 
 function coletarContextoPerfil() {
@@ -142,6 +215,7 @@ function montarNavegacaoPerfil() {
 function alternarModoPerfil(modo) {
     if (!['friendship', 'findlove'].includes(modo)) return;
     if (modalPerfil.open) fecharModalPerfil();
+    ++pedidoPerfil;
     document.body.dataset.modo = modo;
     document.querySelector('.conteudo-perfil').setAttribute('aria-busy', 'false');
     document.getElementById('recarregar-perfil').hidden = modo === 'findlove' || Boolean(dadosPerfil);
@@ -163,8 +237,7 @@ function alternarModoPerfil(modo) {
         document.querySelectorAll('#formulario-perfil input, #formulario-perfil textarea, #formulario-perfil button, .acoes-cabecalho button').forEach(function (campo) {
             campo.disabled = false;
         });
-        if (emEdicaoPerfil) carregarEdicaoPerfil(dadosPerfil);
-        else renderizarPerfil(dadosPerfil, perfilComparado);
+        pedirLeituraPerfil();
     }
 }
 
@@ -270,6 +343,7 @@ function renderizarPerfil(dados, comparado) {
     perfilComparado = comparado;
     document.body.dataset.visitante = String(visitantePerfil);
     document.querySelector('h1').textContent = visitantePerfil ? 'Perfil de visitante' : 'Meu perfil';
+    document.title = visitantePerfil ? 'Sender - Perfil de visitante' : 'Sender - Meu perfil';
     const visualizacao = document.getElementById('visualizacao-perfil');
     if (!visualizacao) return;
     visualizacao.hidden = !dados;
@@ -279,7 +353,11 @@ function renderizarPerfil(dados, comparado) {
     }
     document.querySelector('.status-perfil').textContent = '';
     ['nome', 'usuario', 'bio', 'musica', 'artista'].forEach(function (chave) {
-        document.querySelector('[data-texto="' + chave + '"]').textContent = dados[chave] || (chave === 'bio' ? 'Nenhuma descrição informada.' : chave === 'musica' ? 'Nenhuma música informada.' : '');
+        let texto = dados[chave] || '';
+        if (chave === 'usuario' && texto) texto = '@' + texto;
+        if (chave === 'bio' && !texto) texto = 'Nenhuma descrição informada.';
+        if (chave === 'musica' && !texto) texto = 'Nenhuma música informada.';
+        document.querySelector('[data-texto="' + chave + '"]').textContent = texto;
     });
     ['foto', 'banner', 'capa'].forEach(function (chave) {
         definirImagemPerfil(document.querySelector('[data-imagem="' + chave + '"]'), dados[chave]);
@@ -297,14 +375,24 @@ function renderizarPerfil(dados, comparado) {
         adicionar.setAttribute('aria-label', 'Adicionar destaque');
         document.querySelector('[data-lista="destaques"]').appendChild(adicionar);
     }
-    const comuns = (dados.interesses || []).filter(function (interesse) {
-        return comparado?.interesses?.includes(interesse);
+    document.getElementById('pessoa-em-comum').hidden = true;
+    document.getElementById('titulo-interesses').textContent = visitantePerfil ? 'Interesses de ' + dados.nome + '!' : 'Interesses';
+    document.getElementById('texto-em-comum').textContent = '';
+    const listaInteresses = document.querySelector('[data-lista="interesses"]');
+    listaInteresses.replaceChildren();
+    // O servidor compara os UUIDs; aqui apenas apresentamos a classificação recebida.
+    dados.interessesReais.forEach(function (interesse) {
+        const item = criarElementoPerfil('li', '', interesse.nome);
+        item.dataset.interesseId = interesse.id;
+        const emComum = visitantePerfil && dados.interessesEmComum.includes(interesse.id);
+        item.dataset.emComum = String(emComum);
+        if (emComum) {
+            item.title = 'Interesse em comum';
+            item.setAttribute('aria-label', interesse.nome + ' — interesse em comum');
+        }
+        listaInteresses.appendChild(item);
     });
-    document.getElementById('pessoa-em-comum').hidden = visitantePerfil || !comparado;
-    document.getElementById('titulo-interesses').textContent = visitantePerfil ? 'Interesses de ' + dados.nome + '!' : comparado ? 'Interesses em comum' : 'Interesses';
-    document.getElementById('texto-em-comum').textContent = comparado ? comparado.nome + ' compartilha ' + comuns.length + ' interesses em comum com você:' : '';
-    definirImagemPerfil(document.querySelector('[data-imagem="comparacao"]'), comparado?.foto);
-    preencherChipsPerfil(document.querySelector('[data-lista="interesses"]'), visitantePerfil || !comparado ? dados.interesses || [] : comuns, comparado && !visitantePerfil ? 'Nenhum interesse em comum' : 'Nenhum interesse informado');
+    if (!dados.interessesReais.length) listaInteresses.appendChild(criarElementoPerfil('li', '', 'Nenhum interesse informado'));
     if (document.body.dataset.modo === 'findlove') {
         document.querySelectorAll('#visualizacao-perfil button, #visualizacao-perfil a').forEach(function (elemento) {
             elemento.inert = true;
@@ -315,7 +403,7 @@ function renderizarPerfil(dados, comparado) {
 
 function coletarEdicaoPerfil() {
     const dados = structuredClone(rascunhoPerfil);
-    [['nickname', 'nome'], ['nomeUsuario', 'usuario'], ['bio', 'bio'], ['musica', 'musica'], ['artista', 'artista']].forEach(function ([id, chave]) {
+    [['nickname', 'usuario'], ['nomeUsuario', 'nome'], ['bio', 'bio'], ['musica', 'musica'], ['artista', 'artista']].forEach(function ([id, chave]) {
         dados[chave] = document.getElementById(id).value;
     });
     return dados;
@@ -373,7 +461,7 @@ function carregarEdicaoPerfil(dados) {
         })
     };
     definirImagemPerfil(document.querySelector('.foto-menu'), dados?.foto || '../assets/images/perfil-descobrir.svg');
-    [['nickname', 'nome'], ['nomeUsuario', 'usuario'], ['bio', 'bio'], ['musica', 'musica'], ['artista', 'artista']].forEach(function ([id, chave]) {
+    [['nickname', 'usuario'], ['nomeUsuario', 'nome'], ['bio', 'bio'], ['musica', 'musica'], ['artista', 'artista']].forEach(function ([id, chave]) {
         document.getElementById(id).value = rascunhoPerfil[chave] || '';
     });
     atualizarPreviaEdicaoPerfil();
@@ -748,10 +836,21 @@ document.addEventListener('keydown', function (evento) {
 document.addEventListener('click', function (evento) {
     if (!evento.target.closest('#menu-perfil, #acoes-perfil')) fecharMenuPerfil();
 });
-if (emEdicaoPerfil && location.hash === '#destaques') abrirModalPerfil('gerenciar');
+
 window.addEventListener('pagehide', function () {
     imagensLocaisPerfil.forEach(function (url) {
         URL.revokeObjectURL(url);
     });
     imagensLocaisPerfil.clear();
 });
+
+window.addEventListener('pageshow', function (evento) {
+    if (evento.persisted) pedirLeituraPerfil();
+});
+window.addEventListener('pagehide', function () {
+    ++pedidoPerfil;
+    document.querySelector('.conteudo-perfil').setAttribute('aria-busy', 'false');
+    document.getElementById('visualizacao-perfil')?.setAttribute('hidden', '');
+    document.getElementById('formulario-perfil')?.setAttribute('hidden', '');
+});
+pedirLeituraPerfil();

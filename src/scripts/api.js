@@ -97,7 +97,18 @@ async function concluirCadastroApi(interesses) {
     return requisitarApi('/usuarios', 'POST');
 }
 
+function consultarPerfilApi(id) {
+    if (id) return requisitarApi('/usuarios/' + encodeURIComponent(id));
+    return requisitarApi('/usuarios/perfil');
+}
+
+function salvarPerfilApi(id, dados) {
+    return requisitarApi('/usuarios/' + encodeURIComponent(id), 'PATCH', dados);
+}
+
 const api = {
+    consultarPerfil: consultarPerfilApi,
+    salvarPerfil: salvarPerfilApi,
     entrar: entrarApi,
     consultarSessao: consultarSessaoApi,
     sair: sairApi,

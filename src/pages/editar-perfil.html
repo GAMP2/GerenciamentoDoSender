@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../styles/perfil.css">
     <script src="../scripts/tema.js"></script>
     <script src="../scripts/interesses.js" defer></script>
+    <script src="../scripts/api.js" defer></script>
     <script src="../scripts/perfil.js" defer></script>
 </head>
 <body class="pagina-perfil pagina-edicao">
@@ -41,11 +42,11 @@
                     <div class="identidade-edicao">
                         <div class="campo-perfil">
                             <label for="nickname">Nickname</label>
-                            <input id="nickname" name="nickname" autocomplete="nickname" required>
+                            <input id="nickname" name="nickname" autocomplete="username" minlength="3" maxlength="50" required>
                         </div>
                         <div class="campo-perfil">
-                            <label for="nomeUsuario">Nome de usuário</label>
-                            <input id="nomeUsuario" name="nomeUsuario" autocomplete="username" required>
+                            <label for="nomeUsuario">Nome de exibição</label>
+                            <input id="nomeUsuario" name="nomeUsuario" autocomplete="nickname" maxlength="150" required>
                         </div>
                     </div>
                     <div class="campo-perfil">
@@ -66,11 +67,11 @@
                         <div>
                             <div class="campo-perfil">
                                 <label for="artista">Artista</label>
-                                <input id="artista" name="artista">
+                                <input id="artista" name="artista" maxlength="150">
                             </div>
                             <div class="campo-perfil">
                                 <label for="musica">Música</label>
-                                <input id="musica" name="musica">
+                                <input id="musica" name="musica" maxlength="150">
                             </div>
                         </div>
                     </div>
