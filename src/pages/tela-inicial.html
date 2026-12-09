@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sender - Meu perfil</title>
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/perfil.css">
+    <script src="../scripts/tema.js"></script>
+    <script src="../scripts/interesses.js" defer></script>
+    <script src="../scripts/api.js" defer></script>
+    <script src="../scripts/perfil.js" defer></script>
+</head>
+<body class="pagina-perfil">
+    <aside class="navegacao-perfil" aria-label="Navegação principal"></aside>
+    <main class="conteudo-perfil">
+        <header class="cabecalho-perfil">
+            <h1>Meu perfil</h1>
+        </header>
+        <p class="status-perfil" role="status"></p>
+        <div id="visualizacao-perfil" hidden>
+            <section class="banner-perfil" aria-label="Identidade do perfil">
+                <img class="imagem-banner" data-imagem="banner" alt="Banner do perfil" hidden>
+                <div class="identidade-perfil">
+                    <div class="foto-perfil">
+                        <img data-imagem="foto" alt="Foto do perfil" hidden>
+                        <span class="foto-ausente">Sem foto</span>
+                    </div>
+                    <div class="nome-perfil">
+                        <h2 data-texto="nome"></h2>
+                        <p data-texto="usuario"></p>
+                    </div>
+                    <div class="acoes-perfil" id="acoes-perfil"></div>
+                </div>
+                <div id="menu-perfil" class="menu-perfil" hidden></div>
+            </section>
+            <div class="linha-sobre">
+                <section class="cartao-perfil biografia-perfil">
+                    <h2>Um pouco sobre mim:</h2>
+                    <p class="texto-biografia" data-texto="bio"></p>
+                </section>
+                <section class="cartao-perfil musica-perfil">
+                    <h2>Música do momento:</h2>
+                    <div class="faixa-perfil">
+                        <div class="capa-faixa">
+                            <img data-imagem="capa" alt="Capa do álbum" hidden>
+                            <span class="imagem-ausente">Sem capa</span>
+                        </div>
+                        <div>
+                            <h3 data-texto="musica"></h3>
+                            <p data-texto="artista"></p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div class="linha-inferior">
+                <section class="cartao-perfil destaques-perfil">
+                    <h2>Destaques</h2>
+                    <div class="lista-destaques" data-lista="destaques"></div>
+                </section>
+                <section class="cartao-perfil interesses-perfil">
+                    <h2 id="titulo-interesses">Interesses em comum</h2>
+                    <div class="pessoa-em-comum" id="pessoa-em-comum">
+                        <img data-imagem="comparacao" alt="Foto do perfil comparado" hidden>
+                        <p id="texto-em-comum"></p>
+                    </div>
+                    <ul class="chips-perfil" data-lista="interesses"></ul>
+                </section>
+            </div>
+        </div>
+    </main>
+    <dialog id="modal-perfil" aria-labelledby="titulo-modal">
+        <h2 id="titulo-modal"></h2>
+        <div class="linha-identidade" aria-hidden="true"></div>
+        <p id="descricao-modal"></p>
+        <div id="conteudo-modal"></div>
+        <p class="mensagem-modal" role="status"></p>
+        <footer class="acoes-modal"></footer>
+    </dialog>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sender - Solicitações</title>
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/perfil.css">
+    <link rel="stylesheet" href="../styles/solicitacoes.css">
+    <script src="../scripts/tema.js"></script>
+    <script src="../scripts/solicitacoes.js" defer></script>
+</head>
+<body class="pagina-perfil pagina-solicitacoes" data-modo="friendship">
+    <aside class="navegacao-perfil" aria-label="Navegação principal">
+        <a class="marca-perfil" href="tela-inicial.html">Sender</a>
+        <div class="linha-identidade" aria-hidden="true"></div>
+        <button type="button" class="modo-perfil" data-modo="friendship" aria-pressed="true">Friendship</button>
+        <button type="button" class="modo-perfil" data-modo="findlove" aria-pressed="false">FindLove</button>
+        <nav>
+            <a class="item-navegacao" href="match.html"><img src="../assets/images/perfil-descobrir.svg" alt=""><span>Descobrir</span></a>
+            <a class="item-navegacao" href="busca-amigos.html" aria-current="page"><img src="../assets/images/perfil-solicitacoes.svg" alt=""><span>Solicitações</span></a>
+            <a class="item-navegacao" href="mensagens.html"><img src="../assets/images/perfil-conversas.svg" alt=""><span>Conversas</span></a>
+            <a class="item-navegacao" href="tela-inicial.html"><img class="foto-menu" src="../assets/images/perfil-descobrir.svg" alt=""><span>Meu perfil</span></a>
+            <button class="item-navegacao" type="button" id="configuracoes-solicitacoes"><img src="../assets/images/perfil-configuracoes.svg" alt=""><span>Configurações</span></button>
+        </nav>
+    </aside>
+    <main class="conteudo-perfil conteudo-solicitacoes">
+        <h1>Solicitações</h1>
+        <p class="descricao-solicitacoes">Gerencie seus convites de amizade.</p>
+        <div class="abas-solicitacoes" role="tablist" aria-label="Solicitações">
+            <button type="button" role="tab" id="aba-recebidas" aria-controls="painel-lista" aria-selected="true" data-aba="recebidas">Recebidas</button>
+            <button type="button" role="tab" id="aba-enviadas" aria-controls="painel-lista" aria-selected="false" tabindex="-1" data-aba="enviadas">Enviadas</button>
+            <button type="button" role="tab" id="aba-buscar" aria-controls="painel-busca" aria-selected="false" tabindex="-1" data-aba="buscar">Buscar usuário</button>
+        </div>
+        <p class="status-perfil" id="mensagem-solicitacoes" role="status"></p>
+        <section id="painel-lista" role="tabpanel" aria-labelledby="aba-recebidas" tabindex="0">
+            <h2 id="titulo-lista">Convites recebidos</h2>
+            <div class="lista-solicitacoes" id="lista-solicitacoes"></div>
+            <div class="estado-solicitacoes" id="estado-lista" role="status">
+                <span class="icone-vazio-solicitacoes" aria-hidden="true" hidden></span>
+                <h3 id="titulo-estado-lista">Não foi possível carregar as solicitações.</h3>
+                <p id="descricao-estado-lista"></p>
+                <button type="button" id="recarregar-solicitacoes">Tentar novamente</button>
+            </div>
+        </section>
+        <section id="painel-busca" role="tabpanel" aria-labelledby="aba-buscar" tabindex="0" hidden>
+            <h2>Buscar usuário</h2>
+            <p class="ajuda-busca">Pesquise pelo nome de usuário.</p>
+            <form id="formulario-busca" novalidate>
+                <label class="rotulo-busca" for="usuario-busca">Nome de usuário</label>
+                <div class="linha-busca">
+                    <input id="usuario-busca" name="usuario" type="text" placeholder="Digite o @ do usuário" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="descricao-estado-busca">
+                    <button class="primario" type="submit">Buscar</button>
+                </div>
+                <div class="barra-busca" aria-hidden="true" hidden></div>
+            </form>
+            <div id="resultado-busca"></div>
+            <div class="estado-solicitacoes estado-busca" id="estado-busca" role="status">
+                <span class="icone-vazio-solicitacoes" aria-hidden="true" hidden></span>
+                <h3 id="titulo-estado-busca">Encontre um usuário</h3>
+                <p id="descricao-estado-busca">Digite um @ para visualizar o resultado.</p>
+            </div>
+        </section>
+    </main>
+    <dialog id="modal-perfil" aria-labelledby="titulo-modal" aria-describedby="descricao-modal">
+        <h2 id="titulo-modal"></h2>
+        <div class="linha-identidade" aria-hidden="true"></div>
+        <p id="descricao-modal"></p>
+        <p class="mensagem-modal" role="status"></p>
+        <footer class="acoes-modal">
+            <button type="button" id="voltar-confirmacao">Voltar</button>
+            <button type="button" id="confirmar-solicitacao" class="perigoso">Confirmar</button>
+        </footer>
+    </dialog>
+</body>
+</html>

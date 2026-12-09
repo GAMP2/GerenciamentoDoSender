@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sender - Bem-vindo</title>
+        <link rel="stylesheet" href="../styles/global.css">
+        <link rel="stylesheet" href="../styles/autenticacao.css">
+        <script src="../scripts/tema.js"></script>
+        <script src="../scripts/api.js" defer></script>
+        <script src="../scripts/autenticacao.js" defer></script>
+    </head>
+    <body class="autenticacao pagina-autenticacao pagina-onboarding pagina-carregamento">
+        <aside class="marca-login" aria-label="Sender — Novas conexões começam aqui">
+            <p class="nome-marca" aria-hidden="true">Sender</p>
+            <p class="slogan-marca" aria-hidden="true">Novas conexões começam aqui</p>
+        </aside>
+        <main class="tela painel-autenticacao">
+            <h1>Bem-Vindo ao Sender!</h1>
+            <p class="apoio" id="estado-feed">Conclua seu cadastro para ver suas recomendações.</p>
+            <progress class="carregamento" id="progresso-feed" max="100" aria-label="Preparação do feed" hidden></progress>
+            <a href="../../index.html">← Voltar ao início</a>
+            <p class="aviso" role="status" aria-live="polite"></p>
+        </main>
+    </body>
+</html>

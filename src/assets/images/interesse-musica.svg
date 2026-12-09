@@ -1,0 +1,33 @@
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="22" height="22" fill="#F5F5F5"/>
+<g id="Cadastro &#226;&#128;&#162; Interesses">
+<rect width="1440" height="900" transform="translate(-983.55 -444.125)" fill="#D9D9D9"/>
+<rect width="1440" height="900" transform="translate(-983.55 -444.125)" fill="url(#paint0_linear_2003_74)"/>
+<g id="Formul&#195;&#161;rio">
+<rect x="-353.55" y="-333.125" width="740" height="678" rx="50" fill="white"/>
+<g id="Interesses &#226;&#128;&#148; linha 1">
+<g id="M&#195;&#186;sica">
+<g id="Group 50">
+<g id="bi:music-note-beamed">
+<g id="Group">
+<path id="Vector" d="M8.15625 17.6719C8.15625 19.174 6.63375 20.3906 4.75781 20.3906C2.88188 20.3906 1.35938 19.174 1.35938 17.6719C1.35938 16.1698 2.88188 14.9531 4.75781 14.9531C6.63375 14.9531 8.15625 16.1711 8.15625 17.6719ZM20.3906 14.9531C20.3906 16.4552 18.8681 17.6719 16.9922 17.6719C15.1163 17.6719 13.5938 16.4552 13.5938 14.9531C13.5938 13.451 15.1163 12.2344 16.9922 12.2344C18.8681 12.2344 20.3906 13.451 20.3906 14.9531Z" fill="black"/>
+<path id="Vector_2" d="M19.0312 14.9531V2.71875H20.3906V14.9531H19.0312ZM8.15625 4.07812V17.6719H6.79688V4.07812H8.15625Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+<path id="Vector_3" d="M6.79688 3.94885C6.79687 3.61185 6.92204 3.28686 7.14811 3.03694C7.37417 2.78701 7.685 2.62997 8.02031 2.59627L18.8953 1.50877C19.0843 1.48977 19.2753 1.5106 19.4557 1.56993C19.6362 1.62925 19.8023 1.72575 19.9432 1.85319C20.084 1.98064 20.1967 2.1362 20.2737 2.30985C20.3508 2.48349 20.3906 2.67136 20.3906 2.86135V4.07799L6.79688 5.43736V3.94885Z" fill="black"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_2003_74" x1="0" y1="450" x2="1440" y2="450" gradientUnits="userSpaceOnUse">
+<stop stop-color="#90E39A"/>
+<stop offset="0.2" stop-color="#19C2B9"/>
+<stop offset="0.403846" stop-color="#9B72CF"/>
+<stop offset="0.600962" stop-color="#81001F"/>
+<stop offset="0.8" stop-color="#E32E73"/>
+<stop offset="1" stop-color="#FCA311"/>
+</linearGradient>
+</defs>
+</svg>

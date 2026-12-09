@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sender - Conversas</title>
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/perfil.css">
+    <link rel="stylesheet" href="../styles/conversas.css">
+    <script src="../scripts/tema.js"></script>
+    <script src="../scripts/conversas.js" defer></script>
+</head>
+<body class="pagina-perfil pagina-conversas" data-modo="friendship">
+    <aside class="navegacao-perfil" aria-label="Navegação principal">
+        <a class="marca-perfil" href="tela-inicial.html">Sender</a>
+        <div class="linha-identidade" aria-hidden="true"></div>
+        <button type="button" class="modo-perfil" data-modo="friendship" aria-pressed="true">Friendship</button>
+        <button type="button" class="modo-perfil" data-modo="findlove" aria-pressed="false">FindLove</button>
+        <nav>
+            <a class="item-navegacao" href="match.html"><img src="../assets/images/perfil-descobrir.svg" alt=""><span>Descobrir</span></a>
+            <a class="item-navegacao" href="busca-amigos.html"><img src="../assets/images/perfil-solicitacoes.svg" alt=""><span>Solicitações</span></a>
+            <a class="item-navegacao" href="mensagens.html" aria-current="page"><img src="../assets/images/perfil-conversas.svg" alt=""><span>Conversas</span></a>
+            <a class="item-navegacao" href="tela-inicial.html"><img class="foto-menu" src="../assets/images/perfil-descobrir.svg" alt=""><span>Meu perfil</span></a>
+            <button class="item-navegacao" type="button" id="configuracoes-conversas"><img src="../assets/images/perfil-configuracoes.svg" alt=""><span>Configurações</span></button>
+        </nav>
+    </aside>
+    <main class="conteudo-perfil conteudo-conversas">
+        <h1>Conversas</h1>
+        <p class="status-perfil" id="aviso-conversas" role="status"></p>
+        <div class="moldura-conversas">
+            <div class="area-conversas">
+                <section class="painel-contatos" aria-labelledby="titulo-contatos">
+                    <h2 id="titulo-contatos">Conversas</h2>
+                    <label class="busca-contatos"><span class="icone-chat icone-busca" aria-hidden="true"></span><input id="pesquisa-contatos" type="search" placeholder="Buscar por..." aria-label="Pesquisar conversas" autocomplete="off"></label>
+                    <div class="estado-contatos" id="estado-contatos" role="status"><span class="icone-chat icone-vazio" aria-hidden="true"></span><h3>Não foi possível carregar as conversas.</h3><p></p><button type="button" id="recarregar-contatos">Tentar novamente</button></div>
+                    <ul id="lista-contatos" aria-label="Conversas disponíveis"></ul>
+                </section>
+                <section class="painel-conversa" aria-label="Conversa">
+                    <div class="introducao-conversa" id="introducao-conversa"><h2>Suas conversas</h2><p>Nenhuma conversa selecionada.</p></div>
+                    <div class="conversa-aberta" id="conversa-aberta" hidden>
+                        <header class="cabecalho-conversa">
+                            <a id="perfil-contato" class="identidade-contato" href="tela-inicial.html"><span id="avatar-cabecalho"></span><span><strong id="nome-contato"></strong><span id="presenca-contato"></span></span></a>
+                            <button type="button" id="opcoes-conversa" class="botao-icone" aria-label="Opções da conversa" aria-expanded="false" aria-controls="menu-conversa"><span class="icone-chat icone-menu" aria-hidden="true"></span></button>
+                        </header>
+                        <div class="menu-chat" id="menu-conversa" hidden></div>
+                        <div class="historico-conversa" id="historico-conversa" tabindex="0" aria-label="Histórico de mensagens">
+                            <div id="estado-mensagens" class="estado-mensagens" role="status"><span class="icone-chat icone-vazio" aria-hidden="true"></span><h3></h3><p></p><button type="button" id="recarregar-mensagens">Tentar novamente</button></div>
+                            <div id="lista-mensagens"></div>
+                        </div>
+                        <p class="digitando-conversa" id="digitando-conversa" role="status" hidden><span>Digitando</span><span class="pontos-digitacao" aria-hidden="true"><i></i><i></i><i></i></span></p>
+                        <div class="rascunho-anexo" id="rascunho-anexo" hidden><button type="button" id="rever-anexo">Imagem selecionada</button><button type="button" id="remover-anexo">Remover imagem</button></div>
+                        <form id="formulario-mensagem" class="compositor-conversa">
+                            <label class="rotulo-chat" for="texto-mensagem">Mensagem</label>
+                            <div class="campo-compositor"><textarea id="texto-mensagem" name="mensagem" placeholder="Mensagem" rows="1"></textarea><button type="button" id="selecionar-imagem" class="botao-icone" aria-label="Selecionar imagem"><span class="icone-chat icone-camera" aria-hidden="true"></span></button><button type="submit" id="enviar-texto" class="primario" hidden>Enviar</button></div>
+                            <input type="file" id="arquivo-conversa" accept="image/jpeg,image/png,image/webp" hidden>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <dialog id="modal-perfil" aria-labelledby="titulo-modal" aria-describedby="descricao-modal">
+        <h2 id="titulo-modal"></h2><div class="linha-identidade" aria-hidden="true"></div><p id="descricao-modal"></p><div id="conteudo-modal"></div><p class="mensagem-modal" role="status"></p><footer class="acoes-modal"></footer>
+    </dialog>
+</body>
+</html>
