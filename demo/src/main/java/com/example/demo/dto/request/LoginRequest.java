@@ -1,3 +1,8 @@
 package com.example.demo.dto.request;
 
-public record LoginRequest(String login, String senha) {}
+import jakarta.validation.constraints.NotBlank;
+
+public record LoginRequest(
+        @NotBlank String login,
+        @NotBlank String senha
+) {}
