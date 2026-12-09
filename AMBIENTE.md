@@ -2,7 +2,7 @@
 
 ## Escopo desta etapa
 
-Front consolidado em 86505c4; back original de madu em 4059624ccc21d1cf04829811fa05be551d4bb6d4, atualizado/conferido em 09/12/2026. Proveniência em demo/ORIGEM.md. Trabalhar em pedro/integracao e preservar as branches originais. Nenhum controller/service/entidade/DTO/mapper ou método funcional foi alterado. api.js e HttpSession ainda não implementados.
+Front consolidado em 86505c4; back original de madu em 4059624ccc21d1cf04829811fa05be551d4bb6d4, atualizado/conferido em 09/12/2026. Proveniência em demo/ORIGEM.md. Trabalhar em pedro/integracao e preservar as branches originais. A preparação preservou os fontes originais; o incremento de login/HttpSession/api.js descrito ao final evolui diretamente essa base.
 
 ## Ferramentas
 
@@ -50,7 +50,7 @@ JDK 25.0.4.1, Node 26.13.1 e Maven Wrapper 3.9.16 verificados. Extensões Java/S
 
 **Avisos existentes:** pom declara H2 duas vezes e o teste emite aviso de agente da dependência de testes; não impediram build/contexto. Preservados para revisão pontual futura, sem refatoração nesta etapa. Não houve integração funcional, seed, criação de contas da aplicação ou chamada de endpoints de negócio.
 
-Próxima etapa depende de aprovação: api.js e HttpSession, depois cadastro/onboarding e e-mail real via SMTP/JavaMailSender. SMS e Suporte adiados; FindLove estático. Preservar o visual aprovado e deixar uma revisão de polimento para o final.
+Login, api.js e HttpSession foram autorizados e implementados no incremento descrito abaixo. Cadastro/onboarding/recuperação e e-mail real via SMTP/JavaMailSender aguardam nova aprovação. SMS e Suporte adiados; FindLove estático. Preservar o visual aprovado e deixar uma revisão de polimento para o final.
 
 ## Primeiro incremento funcional — login e sessão
 

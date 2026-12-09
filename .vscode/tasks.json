@@ -210,10 +210,7 @@
             "dependsOn": [
                 "Sender: MySQL local"
             ],
-            "group": {
-                "kind": "test",
-                "isDefault": true
-            }
+            "group": "test"
         },
         {
             "label": "Sender: iniciar completo",
@@ -239,7 +236,10 @@
                 "Sender: Spring Boot"
             ],
             "problemMatcher": [],
-            "group": "test"
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            }
         }
     ]
 }
