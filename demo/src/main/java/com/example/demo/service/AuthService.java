@@ -49,10 +49,7 @@ public class AuthService {
 
         return usuarioMapper.toResponse(usuario);
     }
-<<<<<<< HEAD
 
-    // Gerar código de 6 dígitos para recuperação e enviar por e-mail via Brevo
-=======
             //-----------------------------//
     public UsuarioResponse consultarSessao(UUID usuarioId) {
         Usuario usuario = usuarioRepository.findById(usuarioId)
@@ -63,8 +60,6 @@ public class AuthService {
         return usuarioMapper.toResponse(usuario);
     }
 
-    //  Gerar código de 6 dígitos para recuperação
->>>>>>> f166326d722521cc8dce9b26224b045c7068e662
     public String gerarCodigoRecuperacao(String email) {
         Usuario usuario = usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("E-mail não encontrado!"));
