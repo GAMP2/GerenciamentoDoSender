@@ -35,6 +35,12 @@ public class Usuario {
     @Column(nullable = false, length = 150)
     private String nome;
 
+    @Column(name = "nome_completo", length = 150)
+    private String nomeCompleto;
+
+    @Column(length = 20)
+    private String genero;
+
     @Column(nullable = false, length = 50, unique = true)
     private String username;
 
@@ -45,14 +51,14 @@ public class Usuario {
             = false)
     private String senhaHash;
 
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 20, unique = true)
     private String telefone;
 
     @Column(name = "data_nascimento", nullable = false)
     private LocalDate dtNasc;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = true)
     private Papel papel;
 
     @Column(columnDefinition = "TEXT")

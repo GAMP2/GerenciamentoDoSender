@@ -9,9 +9,12 @@ import com.example.demo.mapper.UsuarioMapper;
 import com.example.demo.repository.CodigoRecuperacaoRepository;
 import com.example.demo.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.Random;
+import java.util.UUID;
 
 @Service
 public class AuthService {
@@ -31,19 +34,28 @@ public class AuthService {
     // Login por e-mail ou username
     public UsuarioResponse login(LoginRequest request) {
         Usuario usuario = usuarioRepository.findByEmailOrUsername(request.login(), request.login())
-                .orElseThrow(() -> new RuntimeException("Usuário ou senha inválidos!"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuário ou senha inválidos!"));
 
         if (usuario.getDeletadoEm() != null) {
-            throw new RuntimeException("Esta conta foi desativada!");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuário ou senha inválidos!");
         }
 
         if (!usuario.getSenhaHash().equals(request.senha())) {
-            throw new RuntimeException("Usuário ou senha inválidos!");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuário ou senha inválidos!");
         }
 
         return usuarioMapper.toResponse(usuario);
     }
             //-----------------------------//
+    public UsuarioResponse consultarSessao(UUID usuarioId) {
+        Usuario usuario = usuarioRepository.findById(usuarioId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Entre na sua conta para continuar."));
+        if (usuario.getDeletadoEm() != null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Entre na sua conta para continuar.");
+        }
+        return usuarioMapper.toResponse(usuario);
+    }
+
     //  Gerar código de 6 dígitos para recuperação
     public String gerarCodigoRecuperacao(String email) {
         Usuario usuario = usuarioRepository.findByEmail(email)

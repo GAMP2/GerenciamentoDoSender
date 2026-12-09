@@ -10,6 +10,7 @@ import java.time.LocalDate;
 public record UsuarioRequest(
 
         @NotBlank(message = "O nome não pode estar em branco")
+        @Size(max = 150, message = "O nome deve ter no máximo 150 caracteres")
         String nome,
 
         @NotBlank(message = "O username é obrigatório")
@@ -22,14 +23,11 @@ public record UsuarioRequest(
 
         @NotBlank(message = "A senha é obrigatória")
         @Size(min = 8, max = 20, message = "A senha deve ter entre 8 e 20 caracteres")
-        @Pattern(
-                regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).*$",
-                message = "A senha deve conter pelo menos uma letra maiúscula, uma minúscula, um número e um caractere especial"
-        )
         String senha,
 
         @NotBlank(message = "O telefone é obrigatório")
         @Size(max = 20, message = "O telefone deve ter no máximo 20 caracteres")
+        @Pattern(regexp = "^(\\(\\d{2}\\)|\\d{2})\\s?\\d{4,5}-?\\d{4}$", message = "Digite um telefone válido com DDD")
         String telefone,
 
         @NotNull(message = "A data de nascimento é obrigatória")
@@ -37,7 +35,6 @@ public record UsuarioRequest(
         @JsonFormat(pattern = "yyyy-MM-dd")
         LocalDate dtNasc,
 
-        @NotNull(message = "O papel é obrigatório")
         Papel papel,
 
         @Size(max = 101, message = "A biografia deve ter no máximo 101 caracteres")
@@ -46,10 +43,10 @@ public record UsuarioRequest(
         Objetivo objetivo,
 
         @Min(value = 16, message = "A preferência mínima de idade não pode ser menor que 16 anos")
-        int preferenciaMin,
+        Integer preferenciaMin,
 
         @Min(value = 16, message = "A preferência máxima de idade não pode ser menor que 16 anos")
-        int preferenciaMax,
+        Integer preferenciaMax,
 
         String avatarUrl,
 
@@ -61,5 +58,13 @@ public record UsuarioRequest(
 
         String musicaCapaUrl,
 
-        Boolean temaEscuro
+        Boolean temaEscuro,
+
+        @NotBlank(message = "Informe seu nome completo")
+        @Size(max = 150, message = "O nome completo deve ter no máximo 150 caracteres")
+        String nomeCompleto,
+
+        @NotBlank(message = "Selecione seu gênero")
+        @Pattern(regexp = "masculino|feminino|outro|naoInformar", message = "Selecione uma opção de gênero válida")
+        String genero
 ) {}

@@ -1,6 +1,7 @@
 package com.example.demo.mapper;
 
 import com.example.demo.dto.request.UsuarioRequest;
+import com.example.demo.dto.request.AtualizarPerfilRequest;
 import com.example.demo.dto.response.UsuarioResponse;
 import com.example.demo.entity.Usuario;
 import org.springframework.stereotype.Component;
@@ -16,6 +17,8 @@ public class UsuarioMapper {
     public Usuario toEntity(UsuarioRequest request) {
         Usuario usuario = new Usuario();
         usuario.setNome(request.nome());
+        usuario.setNomeCompleto(request.nomeCompleto());
+        usuario.setGenero(request.genero());
         usuario.setUsername(request.username());
         usuario.setEmail(request.email());
         usuario.setTelefone(request.telefone());
@@ -33,6 +36,21 @@ public class UsuarioMapper {
         if (request.temaEscuro() != null) {
             usuario.setTemaEscuro(request.temaEscuro());
         }
+        return usuario;
+    }
+
+    public Usuario toEntity(AtualizarPerfilRequest request) {
+        Usuario usuario = new Usuario();
+        usuario.setNome(request.nome());
+        usuario.setUsername(request.username());
+        usuario.setBiografia(request.biografia());
+        usuario.setMusicaTitulo(request.musicaTitulo());
+        usuario.setMusicaArtista(request.musicaArtista());
+        // Os valores padrão de uma nova entidade não são alterações solicitadas.
+        usuario.setPerfilPrivado(null);
+        usuario.setMostrarOnline(null);
+        usuario.setConfirmacaoLeitura(null);
+        usuario.setNotificacoesAtivas(null);
         return usuario;
     }
 
