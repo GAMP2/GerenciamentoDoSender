@@ -240,6 +240,22 @@
                 "kind": "test",
                 "isDefault": true
             }
+        },
+        {
+            "label": "Sender: testar cadastro sem SMTP",
+            "type": "process",
+            "command": "node",
+            "args": [
+                "${workspaceFolder}/scripts/testar-cadastro.cjs"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": [
+                "Sender: Spring Boot"
+            ],
+            "problemMatcher": [],
+            "group": "test"
         }
     ]
 }

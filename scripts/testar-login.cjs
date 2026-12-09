@@ -1,8 +1,7 @@
 // Testes HTTP reais: Spring Boot/MySQL locais devem estar iniciados.
-// As duas contas sao cadastradas pelo endpoint original; nao ha mocks ou seed SQL.
+// Reutiliza duas contas ja cadastradas de verdade. Nunca ignora a verificacao de e-mail.
 const fs = require('node:fs');
 const path = require('node:path');
-const { randomUUID } = require('node:crypto');
 const base = 'http://127.0.0.1:8080';
 const origem = 'http://127.0.0.1:4173';
 let verificacoes = 0;
@@ -30,29 +29,12 @@ async function requisitar(caminho, opcoes = {}, cliente) {
     return { status: resposta.status, dados: dados, texto: texto, cabecalhos: resposta.headers };
 }
 
-async function criarConta(letra, execucao) {
-    const conta = {
-        nome: 'Conta Teste Login ' + letra,
-        username: 'login_' + letra.toLowerCase() + '_' + execucao,
-        email: 'login.' + letra.toLowerCase() + '.' + execucao + '@example.test',
-        senha: 'Teste!1' + execucao,
-        telefone: letra === 'A' ? '11900000001' : '11900000002',
-        dtNasc: '2000-01-01',
-        papel: 'ALUNO',
-        objetivo: 'AMIZADE',
-        preferenciaMin: 18,
-        preferenciaMax: 30
-    };
-    const resposta = await requisitar('/usuarios', { metodo: 'POST', dados: conta });
-    confirmar(resposta.status === 201 && typeof resposta.dados?.id === 'string', 'Cadastro real da conta ficticia falhou.');
-    conta.id = resposta.dados.id;
-    return conta;
-}
-
 async function executar() {
-    const execucao = randomUUID().slice(0, 8);
-    const contaA = await criarConta('A', execucao);
-    const contaB = await criarConta('B', execucao);
+    const arquivo = path.resolve(__dirname, '../.local/contas-login.json');
+    if (!fs.existsSync(arquivo)) throw new Error('Cadastre duas contas pelo fluxo real com verificacao de e-mail antes de executar este teste.');
+    const contas = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
+    const contaA = contas.a;
+    const contaB = contas.b;
     const clienteA = { cookie: '' };
     const clienteB = { cookie: '' };
     let resposta = await requisitar('/auth/sessao');
@@ -111,11 +93,8 @@ async function executar() {
     await requisitar('/auth/logout', { metodo: 'POST' }, clienteB);
     resposta = await requisitar('/auth/sessao', {}, clienteB);
     confirmar(resposta.status === 401, 'Sessao permaneceu valida no final.');
-    const local = path.resolve(__dirname, '../.local');
-    fs.mkdirSync(local, { recursive: true });
-    fs.writeFileSync(path.join(local, 'contas-login.json'), JSON.stringify({ a: contaA, b: contaB }, null, 4));
-    console.log('Login real aprovado: ' + verificacoes + ' verificacoes HTTP; duas contas cadastradas pela API.');
-    console.log('Credenciais ficticias para verificacao do formulario salvas somente em .local/contas-login.json.');
+    console.log('Login real aprovado: ' + verificacoes + ' verificacoes HTTP; duas contas reais previamente cadastradas.');
+    console.log('Dados de acesso lidos somente do arquivo privado de contas reais.');
 }
 
 executar().catch(function (erro) {

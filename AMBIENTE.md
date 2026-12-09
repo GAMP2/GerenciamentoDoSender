@@ -50,7 +50,7 @@ JDK 25.0.4.1, Node 26.13.1 e Maven Wrapper 3.9.16 verificados. Extensões Java/S
 
 **Avisos existentes:** pom declara H2 duas vezes e o teste emite aviso de agente da dependência de testes; não impediram build/contexto. Preservados para revisão pontual futura, sem refatoração nesta etapa. Não houve integração funcional, seed, criação de contas da aplicação ou chamada de endpoints de negócio.
 
-Login, api.js e HttpSession foram autorizados e implementados no incremento descrito abaixo. Cadastro/onboarding/recuperação e e-mail real via SMTP/JavaMailSender aguardam nova aprovação. SMS e Suporte adiados; FindLove estático. Preservar o visual aprovado e deixar uma revisão de polimento para o final.
+Login, api.js e HttpSession foram autorizados e implementados no incremento descrito abaixo. Cadastro/onboarding foram autorizados no incremento abaixo; a conclusão segue bloqueada por SMTP. Recuperação, perfil e demais módulos aguardam nova aprovação. SMS e Suporte adiados; FindLove estático. Preservar o visual aprovado e deixar uma revisão de polimento para o final.
 
 ## Primeiro incremento funcional — login e sessão
 
@@ -62,6 +62,37 @@ CORS com credenciais aceita somente http://127.0.0.1:4173 e http://localhost:417
 
 api.js centraliza fetch, credentials: include, JSON/FormData, resposta vazia e erros HTTP/rede/timeout. O login usa o formulário existente e consulta a sessão antes de avançar. Não usa localStorage para autenticar. Demais páginas ainda não foram ligadas a api.js: o perfil após login mostra seu erro real de leitura; logout na API está pronto, mas a integração do modal de Configurações fica para o módulo correspondente. As rotas antigas de outros módulos ainda precisam receber autorização nas próximas etapas; este incremento não comprova proteção global do back-end. Cadastro/onboarding/recuperação não foram integrados.
 
-**Testes reais:** tarefa Sender: testar login real (ou node scripts/testar-login.cjs, com MySQL/Spring ativos). Cada execução cadastra duas novas contas fictícias pelo POST /usuarios original, preservando seu contrato; as contas persistem no banco local. O script não limpa dados nem faz seed SQL. Dados de acesso ficam apenas em .local/contas-login.json ignorado. Não há mocks ou respostas inventadas.
+**Testes reais:** tarefa Sender: testar login real (ou node scripts/testar-login.cjs, com MySQL/Spring ativos). Na versão atual, exige duas contas fictícias previamente cadastradas de verdade; as contas persistem no banco local. O script não limpa dados nem faz seed SQL. Dados de acesso ficam apenas em .local/contas-login.json ignorado. Não há mocks ou respostas inventadas.
 
 Resultado em 09/12/2026: 57 verificações HTTP aprovadas, incluindo login por e-mail/username, credenciais inválidas, sessão/logout anônimos, campos vazios, CORS/preflight, bloqueio de POST sem cabeçalho, cookie, 204, troca de conta, invalidação do cookie antigo e isolamento entre duas contas/sessões. No navegador, formulário inválido mostrou erro recuperável; login válido e consulta da sessão confirmados em 127.0.0.1 e login válido em localhost. Esses testes usaram Spring Boot/MySQL reais e não dependem de contextLoads. Build e sintaxe JS aprovados.
+
+## Cadastro e onboarding — 09/12/2026
+
+Implementação conectada aos componentes/DTOs originais da Madu; conclusão positiva ainda bloqueada pela ausência de SMTP. Sem Mailpit alternativo, código retornado pela API, confirmação manual de banco ou bypass de teste. JavaMailSender foi acrescentado com spring-boot-starter-mail (dependência necessária ao requisito). Host SMTP continua local 127.0.0.1:1025, sem iniciar serviço ou contornar o bloqueio. Remetente opcional por SENDER_MAIL_FROM; credenciais SMTP futuras somente em configuração externa. Timeouts de conexão/leitura/escrita: 3 segundos.
+
+| Operação | Contrato |
+|---|---|
+| POST /usuarios/cadastro | UsuarioRequest parcial: email, telefone, senha; cria rascunho na HttpSession e envia código por SMTP. Falha SMTP retorna 503, sem confirmar envio ou criar conta |
+| GET /usuarios/cadastro | Estado real do rascunho e etapa pendente; nunca retorna senha ou código |
+| POST /usuarios/cadastro/reenviar | Envia novo código; só altera o código pendente depois de aceitação pelo SMTP |
+| POST /usuarios/cadastro/verificar | {codigo}; só confirma o e-mail diante do código realmente enviado pela sessão correspondente |
+| POST /usuarios/cadastro/perfil | UsuarioRequest parcial: nome, username, genero; valida e guarda na sessão |
+| POST /usuarios/cadastro/pessoais | UsuarioRequest parcial: nomeCompleto, dtNasc; valida e guarda na sessão |
+| POST /usuarios/cadastro/interesses | Array de UUIDs reais do catálogo, no máximo cinco, sem repetições/IDs inexistentes |
+| POST /usuarios | Agora conclui somente o rascunho completo e com e-mail confirmado; o corpo do cliente não comprova verificação. Retorna 201/UsuarioResponse e cria sessão autenticada somente após commit |
+
+POSTs exigem X-Sender-Request: 1 e origens locais permitidas. A criação antiga por JSON completo sem rascunho verificado está fechada. As etapas podem validar/guardar dados na sessão enquanto o envio está bloqueado, mas isso não muda o estado de verificação nem autoriza a conclusão/navegação. A transação final utiliza salvar/UsuarioMapper/UsuarioRepository e a relação original de interesses; não deve haver usuário parcial se uma validação falhar. Esse caminho positivo transacional ainda depende de teste real com SMTP.
+
+Mapeamento: nickname → username; nomeUsuario (como deseja ser chamado) → nome de exibição; nomeCompleto e genero persistidos em campos próprios. Gênero aceita somente as opções existentes (masculino, feminino, outro, naoInformar), sem atribuição automática. Papel, objetivo e preferências de idade ficam sem valor porque não são coletados. Campos e enums existentes foram mantidos. Senha segue o formulário: 8 a 20 caracteres, sem obrigar a composição adicional do DTO antigo. Telefones são normalizados para dígitos; e-mail para minúsculas. Nome/username/telefone/e-mail e data são validados no servidor; duplicidades retornam 409.
+
+O rascunho e a senha permanecem somente na memória da HttpSession (persistência de sessão desativada); são removidos ao concluir ou substituídos ao reiniciar. A API não expõe senha/código. O código de seis dígitos vale 15 minutos, é consumido ao confirmar, admite cinco tentativas e reenvio após 60 segundos. Esses limites/fluxos positivos não foram testados com uma mensagem recebida, pois SMTP está indisponível. Não liberar confirmação por console/reflexão/SQL para testar.
+
+**Banco local existente:** JPA adicionou nome_completo/genero, mas não removeu o NOT NULL antigo de papel nem criou a unicidade de telefone. Foram aplicados uma vez, em sender_integracao e sender_testes locais, somente os ajustes equivalentes às anotações atuais: ALTER TABLE usuarios MODIFY papel ENUM('ALUNO','FUNCIONARIO') NULL; ALTER TABLE usuarios ADD CONSTRAINT uk_usuarios_telefone UNIQUE (telefone). Nenhum registro foi excluído/reatribuído; os valores/UUIDs existentes foram preservados. Banco novo é gerado pelas entidades JPA atuais; não depende de SQL externo. Não aplicar comandos contra Aiven.
+
+O catálogo real vazio foi populado pelo endpoint /interesses/seed original da Madu: 13 itens persistidos com UUIDs gerados pelo banco/JPA. O front liga esses UUIDs aos componentes/ícones existentes; não envia nomes como IDs. Nenhum fixture/playground/adaptador de interface foi criado.
+
+**Evidências:** 73 verificações HTTP reais na primeira execução (incluindo população do catálogo), 71 na execução final com catálogo já existente, de cadastro (validações, duplicidades de e-mail/telefone/username, recuperação dos dados do rascunho, isolamento, catálogo/UUIDs e recusa de criação sem verificação); 53 verificações de regressão do login com contas reais anteriores. SQL de leitura confirmou zero contas criadas para os e-mails pendentes e 13 interesses. Navegador: confirmação de senha, coleta, erro de envio/reenvio, restauração sem senha e redirecionamento de interesses/bem-vindo para a verificação. CSS, assets, FindLove, perfil e demais módulos preservados.
+
+Tarefa **Sender: testar cadastro sem SMTP** ou node scripts/testar-cadastro.cjs exige Spring/MySQL reais. O roteiro verifica o erro SMTP real 503; se SMTP estiver funcionando, exige um novo roteiro com recebimento real, não deve fingir falha/sucesso. Duplicidades usam contas já existentes de .local/contas-login.json; se ausentes, o roteiro registra esses casos como bloqueados e continua o restante. Não cria contas por atalho.
+
+**Bloqueados:** envio/recebimento positivo de e-mail, confirmação com código recebido, expiração/consumo/reenvio positivo, navegação completa após confirmação e persistência final atômica de usuário/interesses/autologin. Código preparado, mas não homologado nesses caminhos. Recuperação de senha, SMS, Suporte e perfil fora deste incremento.
