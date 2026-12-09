@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
 import jakarta.mail.MessagingException;
+import org.springframework.mail.SimpleMailMessage;
 import jakarta.mail.internet.MimeMessage;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -50,5 +51,14 @@ public class EmailService {
         } catch (MessagingException e) {
             throw new RuntimeException("Falha ao enviar o e-mail de verificação: " + e.getMessage());
         }
+    }
+    // Cadastro usa o mesmo remetente e JavaMailSender do serviço original.
+    public void enviarCodigoCadastro(String destinatario, String codigo) {
+        SimpleMailMessage mensagem = new SimpleMailMessage();
+        mensagem.setFrom(remetente);
+        mensagem.setTo(destinatario);
+        mensagem.setSubject("Confirme seu e-mail no Sender");
+        mensagem.setText("Seu código de confirmação é " + codigo + ". Ele é válido por 15 minutos.");
+        mailSender.send(mensagem);
     }
 }

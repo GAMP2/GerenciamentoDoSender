@@ -15,6 +15,8 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.LocalDateTime;
 import java.util.Random;
 import java.util.UUID;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 
 @Service
 public class AuthService {
@@ -58,6 +60,24 @@ public class AuthService {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Entre na sua conta para continuar.");
         }
         return usuarioMapper.toResponse(usuario);
+    }
+
+    public UUID identificarUsuario(HttpServletRequest requisicao) {
+        HttpSession sessao = requisicao.getSession(false);
+        if (sessao == null || !(sessao.getAttribute("usuarioId") instanceof UUID)) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Entre na sua conta para continuar.");
+        }
+        UUID id = (UUID) sessao.getAttribute("usuarioId");
+        consultarSessao(id);
+        return id;
+    }
+
+    public UUID conferirUsuario(UUID informado, HttpServletRequest requisicao) {
+        UUID id = identificarUsuario(requisicao);
+        if (informado != null && !id.equals(informado)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Esta ação não está disponível.");
+        }
+        return id;
     }
 
     public String gerarCodigoRecuperacao(String email) {

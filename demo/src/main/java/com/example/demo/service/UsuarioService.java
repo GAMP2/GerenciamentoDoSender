@@ -13,11 +13,8 @@ import java.util.ArrayList;
 import com.example.demo.dto.request.CadastroTemporario;
 import jakarta.validation.Validator;
 import jakarta.validation.ConstraintViolation;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.mail.MailException;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import java.security.SecureRandom;
@@ -49,10 +46,7 @@ public class UsuarioService {
     private final ConexaoRepository conexaoRepository;
     private final DestaquePerfilRepository destaquePerfilRepository;
     private final Validator validator;
-    private final JavaMailSender mailSender;
-
-    @Value("${sender.mail.remetente:noreply@sender.local}")
-    private String remetente;
+    private final EmailService emailService;
 
     public UsuarioService(UsuarioRepository usuarioRepository,
                           UsuarioMapper usuarioMapper,
@@ -61,7 +55,7 @@ public class UsuarioService {
                           ConexaoRepository conexaoRepository,
                           DestaquePerfilRepository destaquePerfilRepository,
                           Validator validator,
-                          JavaMailSender mailSender) {
+                          EmailService emailService) {
         this.usuarioRepository = usuarioRepository;
         this.usuarioMapper = usuarioMapper;
         this.interesseRepository = interesseRepository;
@@ -69,7 +63,7 @@ public class UsuarioService {
         this.conexaoRepository = conexaoRepository;
         this.destaquePerfilRepository = destaquePerfilRepository;
         this.validator = validator;
-        this.mailSender = mailSender;
+        this.emailService = emailService;
     }
 
     // Cadastrar um usuário novo
@@ -132,13 +126,8 @@ public class UsuarioService {
             throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Aguarde para solicitar outro código.");
         }
         String codigo = String.format("%06d", new SecureRandom().nextInt(1000000));
-        SimpleMailMessage mensagem = new SimpleMailMessage();
-        mensagem.setFrom(remetente);
-        mensagem.setTo(cadastro.getEmail());
-        mensagem.setSubject("Confirme seu e-mail no Sender");
-        mensagem.setText("Seu código de confirmação é " + codigo + ". Ele é válido por 15 minutos.");
         try {
-            mailSender.send(mensagem);
+            emailService.enviarCodigoCadastro(cadastro.getEmail(), codigo);
         } catch (MailException erro) {
             // Nao confirmar envio nem registrar o codigo se o SMTP falhar.
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Não foi possível enviar o e-mail. Tente novamente.");
@@ -250,25 +239,47 @@ public class UsuarioService {
                 .stream().map(destaque -> new DestaqueResponse(destaque.getId(), destaque.getTitulo(),
                         destaque.getCapaUrl(), destaque.getMidiaUrl(), destaque.getCriadoEm())).toList();
         List<UUID> comuns = proprio ? List.of() : compararInteresses(logado, perfil);
+        Conexao conexao = consultarConexao(usuarioId, perfilId);
         return new PerfilResponse(perfil.getId(), perfil.getNome(), perfil.getUsername(), perfil.getBiografia(),
                 perfil.getAvatarUrl(), perfil.getBannerUrl(), perfil.getMusicaTitulo(), perfil.getMusicaArtista(),
-                perfil.getMusicaCapaUrl(), perfil.getInteresses(), comuns, destaques, amizade, proprio);
+                perfil.getMusicaCapaUrl(), perfil.getInteresses(), comuns, destaques, amizade, proprio, conexao == null ? null : conexao.getId());
+    }
+
+    // A mesma ordem impede duas solicitações simultâneas de criarem relações duplicadas.
+    // Deve ser chamado dentro da transação de alteração social.
+    public void travarUsuarios(UUID primeiroId, UUID segundoId) {
+        if (primeiroId.equals(segundoId)) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Escolha outro usuário.");
+        UUID menor = primeiroId;
+        UUID maior = segundoId;
+        if (primeiroId.compareTo(segundoId) > 0) { menor = segundoId; maior = primeiroId; }
+        usuarioRepository.buscarParaAtualizacao(menor)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário indisponível."));
+        usuarioRepository.buscarParaAtualizacao(maior)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário indisponível."));
+    }
+
+    public Conexao consultarConexao(UUID usuarioId, UUID perfilId) {
+        List<Conexao> conexoes = conexaoRepository.listarEntreUsuarios(usuarioId, perfilId, TipoConexao.AMIZADE);
+        for (Conexao conexao : conexoes) {
+            if (conexao.getStatus() == StatusConexao.ATIVA) return conexao;
+        }
+        for (Conexao conexao : conexoes) {
+            if (conexao.getStatus() == StatusConexao.PENDENTE) return conexao;
+        }
+        return null;
     }
 
     private String consultarAmizade(UUID usuarioId, UUID perfilId) {
-        for (Conexao conexao : conexaoRepository.listarPorUsuarioEStatus(usuarioId, StatusConexao.ATIVA)) {
-            if (conexao.getTipo() == TipoConexao.AMIZADE && envolvePerfil(conexao, perfilId)) return "amigos";
-        }
-        for (Conexao conexao : conexaoRepository.listarPorUsuarioEStatus(usuarioId, StatusConexao.PENDENTE)) {
-            if (conexao.getTipo() == TipoConexao.AMIZADE && envolvePerfil(conexao, perfilId)) {
-                return conexao.getUsuarioA().getId().equals(usuarioId) ? "enviada" : "recebida";
-            }
-        }
-        return "nenhuma";
+        Conexao conexao = consultarConexao(usuarioId, perfilId);
+        if (conexao == null) return "nenhuma";
+        if (conexao.getStatus() == StatusConexao.ATIVA) return "amigos";
+        if (conexao.getUsuarioA().getId().equals(usuarioId)) return "enviada";
+        return "recebida";
     }
 
-    private boolean envolvePerfil(Conexao conexao, UUID perfilId) {
-        return conexao.getUsuarioA().getId().equals(perfilId) || conexao.getUsuarioB().getId().equals(perfilId);
+    private boolean perfilVisivel(UUID usuarioId, Usuario perfil) {
+        if (estaBloqueadoEntreSi(usuarioId, perfil.getId())) return false;
+        return !Boolean.TRUE.equals(perfil.getPerfilPrivado()) || "amigos".equals(consultarAmizade(usuarioId, perfil.getId()));
     }
 
     // A mesma comparação por UUID atende ao feed original e ao perfil visitante.
@@ -397,11 +408,13 @@ public class UsuarioService {
     }
 
     // Gerar Feed de Recomendação ordenado por interesses em comum (ignorando bloqueados)
+    @Transactional(readOnly = true)
     public List<PerfilFeedResponse> gerarFeed(UUID usuarioId) {
         Usuario logado = buscarEntidade(usuarioId);
 
         return usuarioRepository.findByDeletadoEmIsNullAndOcultoFeedFalseAndIdNot(usuarioId).stream()
-                .filter(outro -> !estaBloqueadoEntreSi(usuarioId, outro.getId()))
+                .filter(outro -> perfilVisivel(usuarioId, outro))
+                .filter(outro -> !"amigos".equals(consultarAmizade(usuarioId, outro.getId())))
                 .map(outro -> {
                     int idade = Period.between(outro.getDtNasc(), LocalDate.now()).getYears();
 
@@ -425,7 +438,8 @@ public class UsuarioService {
                             outro.getMusicaCapaUrl(),
                             outro.getInteresses(),
                             emComum,
-                            emComum.size()
+                            emComum.size(),
+                            consultarAmizade(usuarioId, outro.getId())
                     );
                 })
                 .sorted((a, b) -> Integer.compare(b.totalEmComum(), a.totalEmComum()))
@@ -440,6 +454,20 @@ public class UsuarioService {
                 .stream()
                 .map(usuarioMapper::toResponse)
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<PerfilResponse> buscarPorUsername(String username, UUID usuarioId) {
+        String termo = username.trim();
+        if (termo.startsWith("@")) termo = termo.substring(1);
+        if (termo.length() > 50) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Confira o nome de usuário.");
+        List<PerfilResponse> encontrados = new ArrayList<>();
+        for (Usuario usuario : usuarioRepository.findByUsernameContainingIgnoreCaseAndDeletadoEmIsNull(termo)) {
+            if (!usuario.getId().equals(usuarioId) && perfilVisivel(usuarioId, usuario)) {
+                encontrados.add(consultarPerfil(usuarioId, usuario.getId()));
+            }
+        }
+        return encontrados;
     }
 
     // Atualiza status online, "visto por último" e indicador de digitação
@@ -457,7 +485,7 @@ public class UsuarioService {
         usuarioRepository.save(usuario);
     }
 
-    private boolean estaBloqueadoEntreSi(UUID id1, UUID id2) {
+    public boolean estaBloqueadoEntreSi(UUID id1, UUID id2) {
         return bloqueioRepository.existsByUsuarioBloqueadorIdAndUsuarioBloqueadoId(id1, id2)
                 || bloqueioRepository.existsByUsuarioBloqueadorIdAndUsuarioBloqueadoId(id2, id1);
     }

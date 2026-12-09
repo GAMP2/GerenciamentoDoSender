@@ -1,23 +1,13 @@
-# Execução do back-end
+# Executar o back-end
 
-Entrega baseada diretamente em origin/madu (4059624ccc21d1cf04829811fa05be551d4bb6d4), com as alterações de demo/ em pedro/integracao (3c3eed9). Controllers, services, repositories, entidades, mappers e UUIDs originais preservados. Dockerfile, wrapper executável e demais arquivos exclusivos da branch continuam existentes; Docker não é requisito. As contribuições de Maria Eduarda Miranda Torres e da equipe permanecem no histórico original.
+Use JDK 25 e o Maven Wrapper incluído, pelo terminal do VS Code. Não depende de IntelliJ, scripts privados ou Spring Profiles. Mantenha o terminal na pasta demo.
 
-## Requisitos e execução no terminal do VS Code
+- Configuração principal: siga [BANCO.md](BANCO.md), copie .env.example para .env privado e configure Aiven/TLS e Resend. Execute .\mvnw.cmd spring-boot:run (Linux/macOS: ./mvnw spring-boot:run). O Spring carrega .env nativamente; variáveis de ambiente, inclusive no Azure, prevalecem.
+- Compilação: .\mvnw.cmd -B -ntp -DskipTests package. O .env e certificados ficam fora do JAR e do Git.
+- Banco compartilhado: ddl-auto=validate, sem criar/alterar estrutura automaticamente. A CA do projeto em truststore PKCS12 e VERIFY_IDENTITY são obrigatórios na configuração normal. Não coloque senhas na URL.
+- Testes Java: prepare apenas MySQL isolado em 127.0.0.1:3308, schema sender_testes e usuário restrito a esse schema. Defina MYSQL_TEST_USER e MYSQL_TEST_PASSWORD no terminal e execute .\mvnw.cmd test. O teste fixa URL local, ddl-auto=update, ignora .env e configura SMTP exclusivamente em 127.0.0.1:1025 (Mailpit).
+- Demonstração local independente: configure variáveis de processo para MYSQL_URL no schema local, MYSQL_USER/PASSWORD locais, MYSQL_SSL_MODE=DISABLED e SPRING_JPA_HIBERNATE_DDL_AUTO=update. Configure SPRING_MAIL_HOST=127.0.0.1, SPRING_MAIL_PORT=1025, SPRING_MAIL_USERNAME vazio, SPRING_MAIL_PASSWORD=local-sem-autenticacao, SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH=false, SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE=false, SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_REQUIRED=false, SPRING_MAIL_PROPERTIES_MAIL_SMTP_SSL_ENABLE=false e SENDER_MAIL_FROM=noreply@sender.local. Esses valores são apenas para a instância local; nunca configurar update/SSL desativado no compartilhado. Execute o Maven com -Dspring-boot.run.arguments=--spring.config.import= para ignorar o .env nessa execução.
 
-JDK 25 (JAVA_HOME configurado), Maven Wrapper já incluído, MySQL local e SMTP local (por exemplo, Mailpit oficial). Não é necessário IntelliJ. Não instalar serviços automaticamente nem conectar à Aiven.
+O front local utiliza 127.0.0.1:4173 ou localhost:4173 e API 8080, sempre no mesmo hostname. Escritas protegidas precisam de X-Sender-Request: 1 e cookies de sessão. FindLove permanece estático. Os demais controllers/fluxos ainda dependem de sua integração; o teste de contexto não equivale à homologação funcional completa.
 
-Prepare previamente uma instância MySQL isolada em 127.0.0.1:3308, um banco vazio sender_integracao em utf8mb4 e um usuário local limitado a esse banco. Para testes, prepare outro banco vazio sender_testes e permissões limitadas a ele. Nunca usar contas ou senhas pessoais. Hibernate ddl-auto=update cria a estrutura pelas entidades JPA; não depende de um arquivo SQL de estrutura. Em bancos locais antigos já existentes, alterações de nulabilidade de papel ou unicidade de telefone podem exigir conferência manual; não aplicar mudanças no banco remoto.
-
-Defina as variáveis no terminal local, sem versionar seus valores:
-
-- SENDER_MYSQL_USER e SENDER_MYSQL_PASSWORD: credenciais da instância isolada, obrigatórias.
-- SENDER_MYSQL_PORT: padrão 3308; SENDER_MYSQL_DATABASE: padrão sender_integracao.
-- SENDER_HTTP_PORT: padrão 8080; SENDER_MAIL_FROM: remetente local opcional.
-
-SMTP é local em 127.0.0.1:1025, sem autenticação/TLS, adequado apenas ao ambiente isolado. Com Mailpit, leia a caixa em http://127.0.0.1:8025. Verificação obrigatória usa JavaMailSender; sem SMTP real o cadastro informa erro e não cria uma conta incompleta. Não inventar códigos nem ignorar a confirmação.
-
-Na pasta demo, execute .\mvnw.cmd -B -ntp -DskipTests package para compilar e .\mvnw.cmd spring-boot:run para iniciar (no Linux/macOS, ./mvnw). Para o teste Java existente, defina SENDER_MYSQL_DATABASE=sender_testes no terminal e execute .\mvnw.cmd test. Nunca executar testes no banco de uso da equipe. demo/src/test/application.properties permanece no caminho original, mas não é resources e o Maven não o carrega automaticamente; as variáveis e application.properties principal definem a execução. O teste contextLoads valida apenas inicialização/JPA; não comprova todos os fluxos funcionais.
-
-Use o front-end em http://127.0.0.1:4173 ou http://localhost:4173, sempre no mesmo hostname da API. Requisições precisam incluir credenciais do cookie e X-Sender-Request: 1 nos métodos de escrita protegidos. HttpSession identifica o usuário, sem JWT. Login/sessão/logout, cadastro por etapas/e-mail e leitura/edição textual de perfis já foram testados com MySQL local. Permissões e integração dos demais controllers ainda estão pendentes. Senhas fictícias seguem o escopo acadêmico sem criptografia; cookies HTTP locais e SMTP aberto não constituem configuração para publicação na internet.
-
-Os arquivos de configuração atuais não contêm credenciais. O histórico original de madu já continha configuração sensível; esta entrega não reescreve nem limpa o histórico e não deve ser tratada como um histórico sanitizado. A responsável pelas credenciais deve avaliar sua revogação/rotação antes de qualquer distribuição pública. Nenhum push foi realizado.
+Preserve ci.yml, arquivos de IDE e contribuições da equipe. Credenciais antigas do histórico aguardam revogação pela responsável; nunca copiá-las de volta para os arquivos atuais. Não execute testes contra a Aiven nem envie e-mails externos sem autorização.

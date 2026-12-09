@@ -21,5 +21,6 @@ public record PerfilFeedResponse(
         String musicaCapaUrl,
         Set<Interesses> interesses,
         List<String> interessesEmComum,
-        int totalEmComum
+        int totalEmComum,
+        String amizade
 ) {}

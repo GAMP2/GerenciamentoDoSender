@@ -1,6 +1,12 @@
 package com.example.demo.controller;
 
 import com.example.demo.entity.Conexao;
+import com.example.demo.entity.Usuario;
+import com.example.demo.dto.response.ConexaoResponse;
+import com.example.demo.service.AuthService;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.web.server.ResponseStatusException;
+import java.util.Map;
 import com.example.demo.entity.enums.TipoConexao;
 import com.example.demo.service.ConexaoService;
 import org.springframework.http.HttpStatus;
@@ -16,45 +22,66 @@ public class ConexaoController {
 
     private final ConexaoService conexaoService;
 
-    public ConexaoController(ConexaoService conexaoService) {
+    private final AuthService authService;
+
+    public ConexaoController(ConexaoService conexaoService, AuthService authService) {
+        this.authService = authService;
         this.conexaoService = conexaoService;
     }
 
     @PostMapping("/solicitar")
-    public ResponseEntity<Conexao> solicitar(@RequestParam UUID usuarioAId,
+    public ResponseEntity<ConexaoResponse> solicitar(@RequestParam(required = false) UUID usuarioAId,
                                              @RequestParam UUID usuarioBId,
-                                             @RequestParam(defaultValue = "AMIZADE") TipoConexao tipo) {
+                                             @RequestParam(defaultValue = "AMIZADE") TipoConexao tipo, HttpServletRequest requisicao) {
+        UUID id = authService.conferirUsuario(usuarioAId, requisicao);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(conexaoService.solicitar(usuarioAId, usuarioBId, tipo));
+                .body(responder(conexaoService.solicitar(id, usuarioBId, tipo), id));
     }
 
     @PatchMapping("/{id}/aceitar")
-    public ResponseEntity<Conexao> aceitar(@PathVariable UUID id) {
-        return ResponseEntity.ok(conexaoService.aceitar(id));
+    public ResponseEntity<ConexaoResponse> aceitar(@PathVariable UUID id, HttpServletRequest requisicao) {
+        UUID usuarioId = authService.identificarUsuario(requisicao);
+        return ResponseEntity.ok(responder(conexaoService.aceitar(id, usuarioId), usuarioId));
     }
 
     @PatchMapping("/{id}/recusar")
-    public ResponseEntity<Conexao> recusar(@PathVariable UUID id) {
-        return ResponseEntity.ok(conexaoService.recusar(id));
+    public ResponseEntity<ConexaoResponse> recusar(@PathVariable UUID id, HttpServletRequest requisicao) {
+        UUID usuarioId = authService.identificarUsuario(requisicao);
+        return ResponseEntity.ok(responder(conexaoService.recusar(id, usuarioId), usuarioId));
     }
 
     @PatchMapping("/{id}/encerrar")
-    public ResponseEntity<Conexao> encerrar(@PathVariable UUID id) {
-        return ResponseEntity.ok(conexaoService.encerrar(id));
+    public ResponseEntity<ConexaoResponse> encerrar(@PathVariable UUID id, HttpServletRequest requisicao) {
+        UUID usuarioId = authService.identificarUsuario(requisicao);
+        return ResponseEntity.ok(responder(conexaoService.encerrar(id, usuarioId), usuarioId));
     }
 
     @GetMapping("/ativas/{usuarioId}")
-    public ResponseEntity<List<Conexao>> listarAtivas(@PathVariable UUID usuarioId) {
-        return ResponseEntity.ok(conexaoService.listarAtivas(usuarioId));
+    public ResponseEntity<List<ConexaoResponse>> listarAtivas(@PathVariable UUID usuarioId, HttpServletRequest requisicao) {
+        authService.conferirUsuario(usuarioId, requisicao);
+        return ResponseEntity.ok(conexaoService.listarAtivas(usuarioId).stream().map(conexao -> responder(conexao, usuarioId)).toList());
     }
 
     @GetMapping("/pendentes/recebidas/{usuarioId}")
-    public ResponseEntity<List<Conexao>> listarRecebidas(@PathVariable UUID usuarioId) {
-        return ResponseEntity.ok(conexaoService.listarRecebidasPendentes(usuarioId));
+    public ResponseEntity<List<ConexaoResponse>> listarRecebidas(@PathVariable UUID usuarioId, HttpServletRequest requisicao) {
+        authService.conferirUsuario(usuarioId, requisicao);
+        return ResponseEntity.ok(conexaoService.listarRecebidasPendentes(usuarioId).stream().map(conexao -> responder(conexao, usuarioId)).toList());
     }
 
     @GetMapping("/pendentes/enviadas/{usuarioId}")
-    public ResponseEntity<List<Conexao>> listarEnviadas(@PathVariable UUID usuarioId) {
-        return ResponseEntity.ok(conexaoService.listarEnviadasPendentes(usuarioId));
+    public ResponseEntity<List<ConexaoResponse>> listarEnviadas(@PathVariable UUID usuarioId, HttpServletRequest requisicao) {
+        authService.conferirUsuario(usuarioId, requisicao);
+        return ResponseEntity.ok(conexaoService.listarEnviadasPendentes(usuarioId).stream().map(conexao -> responder(conexao, usuarioId)).toList());
+    }
+    private ConexaoResponse responder(Conexao conexao, UUID usuarioId) {
+        Usuario perfil = conexao.getUsuarioA();
+        if (perfil.getId().equals(usuarioId)) perfil = conexao.getUsuarioB();
+        return new ConexaoResponse(conexao.getId(), conexao.getUsuarioA().getId(), conexao.getUsuarioB().getId(),
+                conexao.getStatus(), perfil.getId(), perfil.getNome(), perfil.getUsername(), perfil.getAvatarUrl(), conexao.getCriadoEm());
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, String>> tratarErro(ResponseStatusException erro) {
+        return ResponseEntity.status(erro.getStatusCode()).body(Map.of("mensagem", erro.getReason()));
     }
 }

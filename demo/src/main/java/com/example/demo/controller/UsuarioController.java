@@ -15,6 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.ArrayList;
 import com.example.demo.dto.response.UsuarioResponse;
 import com.example.demo.service.UsuarioService;
+import com.example.demo.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,7 +33,10 @@ public class UsuarioController {
 
     private final UsuarioService usuarioService;
 
-    public UsuarioController(UsuarioService usuarioService) {
+    private final AuthService authService;
+
+    public UsuarioController(UsuarioService usuarioService, AuthService authService) {
+        this.authService = authService;
         this.usuarioService = usuarioService;
     }
 
@@ -166,8 +170,8 @@ public class UsuarioController {
     }
 
     @GetMapping
-    public ResponseEntity<List<UsuarioResponse>> listar() {
-        return ResponseEntity.ok(usuarioService.listarTodos());
+    public ResponseEntity<List<PerfilResponse>> listar(HttpServletRequest requisicao) {
+        return ResponseEntity.ok(usuarioService.buscarPorUsername("", obterUsuarioId(requisicao)));
     }
 
     @GetMapping("/{id}")
@@ -188,11 +192,7 @@ public class UsuarioController {
     }
 
     private UUID obterUsuarioId(HttpServletRequest requisicao) {
-        HttpSession sessao = requisicao.getSession(false);
-        if (sessao == null || !(sessao.getAttribute("usuarioId") instanceof UUID)) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Entre na sua conta para continuar.");
-        }
-        return (UUID) sessao.getAttribute("usuarioId");
+        return authService.identificarUsuario(requisicao);
     }
 
     private void conferirProprietario(UUID id, HttpServletRequest requisicao) {
@@ -232,8 +232,8 @@ public class UsuarioController {
     }
     //Buscar pelo userName
     @GetMapping("/buscar")
-    public ResponseEntity<List<UsuarioResponse>> buscarPorUsername(@RequestParam String username) {
-        return ResponseEntity.ok(usuarioService.buscarPorUsername(username));
+    public ResponseEntity<List<PerfilResponse>> buscarPorUsername(@RequestParam String username, HttpServletRequest requisicao) {
+        return ResponseEntity.ok(usuarioService.buscarPorUsername(username, obterUsuarioId(requisicao)));
     }
     //Saber o status do usuario no momento (Digitando, online)
     @PatchMapping("/{id}/status")

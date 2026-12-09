@@ -7,6 +7,9 @@ import com.example.demo.entity.enums.TipoConexao;
 import com.example.demo.repository.ConexaoRepository;
 import com.example.demo.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -18,14 +21,21 @@ public class ConexaoService {
     private final ConexaoRepository conexaoRepository;
     private final UsuarioRepository usuarioRepository;
 
-    public ConexaoService(ConexaoRepository conexaoRepository, UsuarioRepository usuarioRepository) {
+    private final UsuarioService usuarioService;
+
+    public ConexaoService(ConexaoRepository conexaoRepository, UsuarioRepository usuarioRepository, UsuarioService usuarioService) {
+        this.usuarioService = usuarioService;
         this.conexaoRepository = conexaoRepository;
         this.usuarioRepository = usuarioRepository;
     }
 
+    @Transactional
     public Conexao solicitar(UUID usuarioAId, UUID usuarioBId, TipoConexao tipo) {
+        if (tipo != null && tipo != TipoConexao.AMIZADE) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Esta ação não está disponível.");
+        usuarioService.travarUsuarios(usuarioAId, usuarioBId);
+        conferirBloqueio(usuarioAId, usuarioBId);
         if (usuarioAId.equals(usuarioBId)) {
-            throw new RuntimeException("Você não pode criar uma conexão consigo mesmo!");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Escolha outro usuário.");
         }
 
         Usuario usuarioA = usuarioRepository.findById(usuarioAId)
@@ -33,11 +43,11 @@ public class ConexaoService {
         Usuario usuarioB = usuarioRepository.findById(usuarioBId)
                 .orElseThrow(() -> new RuntimeException("Usuário destinatário não encontrado!"));
 
-        conexaoRepository.buscarEntreUsuarios(usuarioA, usuarioB).ifPresent(existente -> {
+        for (Conexao existente : conexaoRepository.listarEntreUsuarios(usuarioAId, usuarioBId, TipoConexao.AMIZADE)) {
             if (existente.getStatus() == StatusConexao.PENDENTE || existente.getStatus() == StatusConexao.ATIVA) {
-                throw new RuntimeException("Já existe uma solicitação pendente ou conexão ativa entre esses usuários!");
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe um convite ou amizade entre vocês. Atualize a tela.");
             }
-        });
+        }
 
         Conexao nova = new Conexao();
         nova.setTipo(tipo != null ? tipo : TipoConexao.AMIZADE);
@@ -48,26 +58,35 @@ public class ConexaoService {
         return conexaoRepository.save(nova);
     }
 
-    public Conexao aceitar(UUID conexaoId) {
-        Conexao conexao = conexaoRepository.findById(conexaoId)
-                .orElseThrow(() -> new RuntimeException("Conexão não encontrada!"));
+    @Transactional
+    public Conexao aceitar(UUID conexaoId, UUID usuarioId) {
+        Conexao conexao = conferirConexao(conexaoId, usuarioId);
+        if (!conexao.getUsuarioB().getId().equals(usuarioId)) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Somente quem recebeu pode responder ao convite.");
+        if (conexao.getStatus() != StatusConexao.PENDENTE) throw new ResponseStatusException(HttpStatus.CONFLICT, "Este convite já foi respondido. Atualize a tela.");
 
         conexao.setStatus(StatusConexao.ATIVA);
         return conexaoRepository.save(conexao);
     }
 
-    public Conexao recusar(UUID conexaoId) {
-        Conexao conexao = conexaoRepository.findById(conexaoId)
-                .orElseThrow(() -> new RuntimeException("Conexão não encontrada!"));
+    @Transactional
+    public Conexao recusar(UUID conexaoId, UUID usuarioId) {
+        Conexao conexao = conferirConexao(conexaoId, usuarioId);
+        if (!conexao.getUsuarioB().getId().equals(usuarioId)) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Somente quem recebeu pode responder ao convite.");
+        if (conexao.getStatus() != StatusConexao.PENDENTE) throw new ResponseStatusException(HttpStatus.CONFLICT, "Este convite já foi respondido. Atualize a tela.");
 
         conexao.setStatus(StatusConexao.RECUSADA);
         conexao.setEncerradoEm(LocalDateTime.now());
         return conexaoRepository.save(conexao);
     }
 
-    public Conexao encerrar(UUID conexaoId) {
-        Conexao conexao = conexaoRepository.findById(conexaoId)
-                .orElseThrow(() -> new RuntimeException("Conexão não encontrada!"));
+    @Transactional
+    public Conexao encerrar(UUID conexaoId, UUID usuarioId) {
+        Conexao conexao = conferirConexao(conexaoId, usuarioId);
+        if (conexao.getStatus() == StatusConexao.PENDENTE) {
+            if (!conexao.getUsuarioA().getId().equals(usuarioId)) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Somente quem enviou pode cancelar o convite.");
+        } else if (conexao.getStatus() != StatusConexao.ATIVA) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Esta relação já foi encerrada. Atualize a tela.");
+        }
 
         conexao.setStatus(StatusConexao.ENCERRADA);
         conexao.setEncerradoEm(LocalDateTime.now());
@@ -75,14 +94,34 @@ public class ConexaoService {
     }
 
     public List<Conexao> listarAtivas(UUID usuarioId) {
-        return conexaoRepository.listarPorUsuarioEStatus(usuarioId, StatusConexao.ATIVA);
+        return conexaoRepository.listarPorUsuarioEStatus(usuarioId, StatusConexao.ATIVA).stream().filter(this::conexaoDisponivel).toList();
     }
 
     public List<Conexao> listarRecebidasPendentes(UUID usuarioId) {
-        return conexaoRepository.findByUsuarioBIdAndStatus(usuarioId, StatusConexao.PENDENTE);
+        return conexaoRepository.findByUsuarioBIdAndStatus(usuarioId, StatusConexao.PENDENTE).stream().filter(this::conexaoDisponivel).toList();
     }
 
     public List<Conexao> listarEnviadasPendentes(UUID usuarioId) {
-        return conexaoRepository.findByUsuarioAIdAndStatus(usuarioId, StatusConexao.PENDENTE);
+        return conexaoRepository.findByUsuarioAIdAndStatus(usuarioId, StatusConexao.PENDENTE).stream().filter(this::conexaoDisponivel).toList();
+    }
+    private void conferirBloqueio(UUID a, UUID b) {
+        if (usuarioService.estaBloqueadoEntreSi(a, b)) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Esta interação não está disponível.");
+    }
+
+    private boolean conexaoDisponivel(Conexao conexao) {
+        return conexao.getTipo() == TipoConexao.AMIZADE
+                && conexao.getUsuarioA().getDeletadoEm() == null && conexao.getUsuarioB().getDeletadoEm() == null
+                && !usuarioService.estaBloqueadoEntreSi(conexao.getUsuarioA().getId(), conexao.getUsuarioB().getId());
+    }
+
+    private Conexao conferirConexao(UUID id, UUID usuarioId) {
+        Conexao conexao = conexaoRepository.buscarParaAtualizacao(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Convite não encontrado."));
+        if (conexao.getTipo() != TipoConexao.AMIZADE || (!conexao.getUsuarioA().getId().equals(usuarioId)
+                && !conexao.getUsuarioB().getId().equals(usuarioId))) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Esta ação não está disponível.");
+        }
+        if (!conexaoDisponivel(conexao)) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Esta interação não está disponível.");
+        return conexao;
     }
 }
