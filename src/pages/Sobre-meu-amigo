@@ -1,93 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sender - Sobre meu amigo</title>
+    <meta http-equiv="refresh" content="0;url=tela-inicial.html?perfil=visitante">
+    <title>Sender - Perfil visitante</title>
 </head>
-
 <body>
-    <!-- Header -->
-    <section>
-    <head class="Amizade">
-        <button>FriendShip</button>
-        <button>FindLove</button>
-        <img src="../assets/images/tres-pontos.svg" alt="tres pontinhos para configuração">   
-    </head>
-    <!-- Banner -->
-    <div class="banner">
-        <p>@sophya3</p>
-        <h1>Sophya</h1>
-        <button>Seguindo</button>
-    </div>
-    </section>
-
-    <!-- Sobre usuário -->
-    <section>
-        <div class="bios">
-            <div class="descricoes sobre mim">
-                <h1><strong>Um pouco sobre mim:</strong></h1>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum dignissimos veritatis rerum reiciendis corrupti vero. Consectetur architecto aut magnam, temporibus, consequatur,
-                delectus quia commodi minus libero voluptates fugit assumenda quos?</p></div>
-
-            <div class="musicas">
-                <h2><strong>Musica do momento</strong></h2>
-                <img src="../assets/images/Rectangle 13.svg" alt="Imagem do album"></div>
-                <h3><strong>Bring me to live</strong></h3>
-                <h4><strong>Evanescence</strong></h4>
-
-            <div class="amizades">
-                <ul>
-                    <li>Musicas
-                        <img src="../assets/images/Musicas.svg" alt="Imagem icone de musica">
-                    </li>
-                    <li>Joguinhos
-                        <img src="../assets/images/Joguinho.svg" alt="Imagem de Joguinho">
-                    </li>
-                    <li>Eu
-                        <img src="../assets/images/Eu.svg" alt="Imagem com legenda "eu">
-                    </li>
-                </ul>
-            </div> 
-        </div>
-    </section> 
-    
-    <section>
-        <div class="interesses">
-            <div>
-                <h2>Interesses de Oliver</h2>
-            </div>
-            <div>
-                <div>
-                    <span>Anime</span>
-                    <img src="../assets/images/Anime.svg" alt="">
-                </div>
-                 <div>
-                    <span>Música</span>
-                    <img src="../assets/images/Musicas.svg" alt="">
-                </div>
-                 <div>
-                    <span>Jogos</span>
-                    <img src="../assets/images/Jogos.svg" alt="">
-                </div>
-                 <div>
-                    <span>Filmes</span>
-                    <img src="../assets/images/Filmes.svg" alt="">
-                </div>
-                 <div>
-                    <span>Programação</span>
-                    <img src="../assets/images/Programacao.svg" alt="">
-                </div>
-            </div>
-        </div>
-        <div class="interesses">
-           <img src="../assets/images/Henrique-amigo.svg" alt="Imagem de perfil do amigo">
-           <h2>Ir para conversa</h2>
-           <img src="../assets/images/Imagem-comentario.svg" alt="Imagem para ir para a conversa">
-        </div>
-
-    </section>
-    
-    </body>
+    <p><a href="tela-inicial.html?perfil=visitante">Abrir perfil visitante</a></p>
+</body>
 </html>

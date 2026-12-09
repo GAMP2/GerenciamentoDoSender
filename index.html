@@ -8,16 +8,23 @@
     <title>Sender - Login</title>
 
     <link rel="stylesheet" href="./src/styles/global.css">
-    <link rel="stylesheet" href="./src/styles/style.css">
+    <link rel="stylesheet" href="./src/styles/autenticacao.css">
 
+    <script src="./src/scripts/tema.js"></script>
+    <script src="./src/scripts/api.js" defer></script>
     <script src="./src/scripts/autenticacao.js" defer></script>
 </head>
-<body class="autenticacao">
+<body class="autenticacao pagina-autenticacao pagina-login">
 
-    <main class="tela login">
+    <aside class="marca-login" aria-label="Sender — Novas conexões começam aqui">
+        <p class="nome-marca" aria-hidden="true">Sender</p>
+        <p class="slogan-marca" aria-hidden="true">Novas conexões começam aqui</p>
+    </aside>
+
+    <main class="tela login painel-autenticacao">
 
         <header class="topo">
-            <h1>Bem-Vindo!</h1>
+            <h1>Bem-vindo!</h1>
         </header>
 
         <section class="corpo">
@@ -52,13 +59,14 @@
                                 aria-controls="senha"
                                 aria-label="Mostrar senha"
                                 aria-pressed="false">
+                            <img src="./src/assets/images/olho-login.svg" alt="" width="28" height="28">
                         </button>
 
                     </div>
                 </div>
 
                 <a href="./src/pages/esqueci-senha.html" class="esqueci">
-                    Esqueci minha senha.
+                    Esqueci minha senha
                 </a>
 
                 <button class="botao" type="submit" disabled>
@@ -71,7 +79,7 @@
 
             <p class="cadastro">
                 Não possui uma conta?
-                <a href="./src/pages/cadastro.html">Cadastre-se</a>.
+                <a href="./src/pages/cadastro.html">Cadastre-se</a>
             </p>
 
         </section>

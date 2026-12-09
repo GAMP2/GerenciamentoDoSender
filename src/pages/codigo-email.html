@@ -1,71 +1,62 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sender - Redefinir senha (e-mail)</title>
-
-    <link rel="stylesheet" href="../styles/global.css">
-    <link rel="stylesheet" href="../styles/style.css">
-
-    <script src="../scripts/autenticacao.js" defer></script>
-</head>
-<body class="tela-fluxo">
-
-    <main class="cartao">
-
-        <a href="esqueci-senha.html" class="voltar">
-            ← Escolher outro método
-        </a>
-
-        <h1>Redefinir senha</h1>
-
-        <p class="apoio">
-            Enviamos um código de 6 dígitos para o seu e-mail.
-            Digite o código para criar uma nova senha.
-        </p>
-
-        <!-- Recuperação de senha: depois do código vai para nova-senha.html -->
-        <form id="verificacao">
-
-            <div class="borda">
-                <input class="campo-codigo"
-                       type="text"
-                       id="codigo"
-                       name="codigo"
-                       inputmode="numeric"
-                       maxlength="6"
-                       pattern="[0-9]{6}"
-                       autocomplete="one-time-code"
-                       placeholder="000000"
-                       aria-label="Código de 6 dígitos"
-                       required>
-            </div>
-
-            <p class="dica">
-                Para testar a demonstração, use o código 123456.
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sender - Verificação por e-mail</title>
+        <link rel="stylesheet" href="../styles/global.css">
+        <link rel="stylesheet" href="../styles/autenticacao.css">
+        <script src="../scripts/tema.js"></script>
+        <script src="../scripts/autenticacao.js" defer></script>
+    </head>
+    <body class="autenticacao pagina-autenticacao pagina-verificacao">
+        <aside class="marca-login" aria-label="Sender — Novas conexões começam aqui">
+            <p class="nome-marca" aria-hidden="true">Sender</p>
+            <p class="slogan-marca" aria-hidden="true">Novas conexões começam aqui</p>
+        </aside>
+        <main class="tela painel-autenticacao">
+            <h1>Insira o código</h1>
+            <p class="apoio" id="destinatario">Informe os seis dígitos recebidos por e-mail. Se precisar, solicite um novo código.</p>
+            <form id="verificacao" method="post" data-destino="nova-senha.html">
+                <fieldset class="grupo-codigo">
+                    <legend class="texto-acessivel">Código de seis dígitos</legend>
+                    <div class="borda digito">
+                        <input type="text" id="digito-1" name="digito1" inputmode="numeric" pattern="[0-9]" maxlength="6" autocomplete="one-time-code" aria-label="Dígito 1 de 6" required>
+                    </div>
+                    <div class="borda digito">
+                        <input type="text" id="digito-2" name="digito2" inputmode="numeric" pattern="[0-9]" maxlength="6" autocomplete="off" aria-label="Dígito 2 de 6" required>
+                    </div>
+                    <div class="borda digito">
+                        <input type="text" id="digito-3" name="digito3" inputmode="numeric" pattern="[0-9]" maxlength="6" autocomplete="off" aria-label="Dígito 3 de 6" required>
+                    </div>
+                    <div class="borda digito">
+                        <input type="text" id="digito-4" name="digito4" inputmode="numeric" pattern="[0-9]" maxlength="6" autocomplete="off" aria-label="Dígito 4 de 6" required>
+                    </div>
+                    <div class="borda digito">
+                        <input type="text" id="digito-5" name="digito5" inputmode="numeric" pattern="[0-9]" maxlength="6" autocomplete="off" aria-label="Dígito 5 de 6" required>
+                    </div>
+                    <div class="borda digito">
+                        <input type="text" id="digito-6" name="digito6" inputmode="numeric" pattern="[0-9]" maxlength="6" autocomplete="off" aria-label="Dígito 6 de 6" required>
+                    </div>
+                </fieldset>
+                <input type="hidden" id="codigo" name="codigo">
+                <p class="reenvio">
+                    Não recebeu o código?
+                    <button type="button" id="reenviar" class="link-suporte">Reenviar código</button>
+                    <span id="tempo-reenvio"></span>
+                </p>
+                <button type="submit" class="botao" disabled>Próximo</button>
+                <p class="erro-validacao" id="erro-validacao" aria-live="polite"></p>
+            </form>
+            <p class="links-inferiores">
+                <a href="esqueci-senha.html">← Usar outro e-mail</a>
+                <span aria-hidden="true">│</span>
+                <span>
+                    Precisa de ajuda?
+                    <button type="button" class="link-suporte">Suporte</button>
+                </span>
             </p>
-
-            <button class="botao" type="submit" disabled>
-                Próximo
-            </button>
-
-        </form>
-
-        <div class="links-inferiores">
-
-            <div class="reenvio">
-                <strong>Não recebeu o código?</strong>
-                <span>Reenvio indisponível na demonstração.</span>
-            </div>
-
-            <a class="link" href="mailto:suporte@sender.com">
-                Precisa de ajuda? Suporte
-            </a>
-
-        </div>
-
-    </main>
-
-</body>
+            <p class="aviso" role="status" aria-live="polite"></p>
+        </main>
+    </body>
 </html>

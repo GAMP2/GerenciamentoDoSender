@@ -1,0 +1,36 @@
+<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="22" height="22" fill="#F5F5F5"/>
+<g id="Cadastro &#226;&#128;&#162; Interesses">
+<rect width="1440" height="900" transform="translate(-714.5 -444.125)" fill="#D9D9D9"/>
+<rect width="1440" height="900" transform="translate(-714.5 -444.125)" fill="url(#paint0_linear_2003_74)"/>
+<g id="Formul&#195;&#161;rio">
+<rect x="-84.5" y="-333.125" width="740" height="678" rx="50" fill="white"/>
+<g id="Interesses &#226;&#128;&#148; linha 1">
+<g id="Leitura">
+<g id="Group 42">
+<g id="glyphs-poly:books">
+<g id="Group">
+<path id="Vector" d="M8.42817 6.52539H5.16567C5.01552 6.52539 4.8938 6.64711 4.8938 6.79727V18.216C4.8938 18.3662 5.01552 18.4879 5.16567 18.4879H8.42817C8.57833 18.4879 8.70005 18.3662 8.70005 18.216V6.79727C8.70005 6.64711 8.57833 6.52539 8.42817 6.52539Z" fill="#219653" stroke-linejoin="round" stroke="#219653"/>
+<path id="Vector_2" d="M4.8938 8.23389H8.70005M4.8938 16.7786H8.70005" stroke-linejoin="round" stroke="#F2C94C"/>
+<path id="Vector_3" d="M12.2343 3.2627H8.97183C8.82167 3.2627 8.69995 3.38442 8.69995 3.53457V18.2158C8.69995 18.366 8.82167 18.4877 8.97183 18.4877H12.2343C12.3845 18.4877 12.5062 18.366 12.5062 18.2158V3.53457C12.5062 3.38442 12.3845 3.2627 12.2343 3.2627Z" fill="#FF2D55" stroke-linejoin="round" stroke="#FF2D55"/>
+<path id="Vector_4" d="M8.69995 5.43701H12.5062M8.69995 16.312H12.5062" stroke-linejoin="round" stroke="#EB5757"/>
+<path id="Vector_5" d="M13.3735 9.2938C13.7549 9.41108 14.1581 9.43935 14.5521 9.37645L15.0657 9.29435C15.4597 9.23105 15.834 9.07824 16.1597 8.84766L17.5955 17.8184C17.2141 17.7012 16.8109 17.6729 16.4169 17.7358L15.9031 17.8179C15.5091 17.8812 15.135 18.034 14.8093 18.2646L13.3735 9.2938Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F2F2F2"/>
+<path id="Vector_6" d="M13.322 8.97224L14.8608 18.5866M16.1082 8.52637L17.647 18.1404" stroke-linecap="round" stroke-linejoin="round" stroke="#FF2D55"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_2003_74" x1="0" y1="450" x2="1440" y2="450" gradientUnits="userSpaceOnUse">
+<stop stop-color="#90E39A"/>
+<stop offset="0.2" stop-color="#19C2B9"/>
+<stop offset="0.403846" stop-color="#9B72CF"/>
+<stop offset="0.600962" stop-color="#81001F"/>
+<stop offset="0.8" stop-color="#E32E73"/>
+<stop offset="1" stop-color="#FCA311"/>
+</linearGradient>
+</defs>
+</svg>

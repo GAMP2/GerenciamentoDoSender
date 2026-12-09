@@ -1,106 +1,53 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Sender - Cadastro</title>
-
-    <link rel="stylesheet" href="../styles/global.css">
-    <link rel="stylesheet" href="../styles/style.css">
-
-    <script src="../scripts/autenticacao.js" defer></script>
-</head>
-<body class="autenticacao">
-
-    <main class="tela registro">
-
-        <header class="topo"></header>
-
-        <section class="corpo">
-
-            <a href="index.html" class="voltar">
-                ← Voltar para a tela de login.
-            </a>
-
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sender - Cadastro</title>
+        <link rel="stylesheet" href="../styles/global.css">
+        <link rel="stylesheet" href="../styles/autenticacao.css">
+        <script src="../scripts/tema.js"></script>
+        <script src="../scripts/api.js" defer></script>
+        <script src="../scripts/autenticacao.js" defer></script>
+    </head>
+    <body class="autenticacao pagina-autenticacao">
+        <aside class="marca-login" aria-label="Sender — Novas conexões começam aqui">
+            <p class="nome-marca" aria-hidden="true">Sender</p>
+            <p class="slogan-marca" aria-hidden="true">Novas conexões começam aqui</p>
+        </aside>
+        <main class="tela painel-autenticacao">
             <h1>Cadastre-se!</h1>
-
-            <!-- Criar conta → tela de validação de e-mail -->
-            <form id="cadastro" data-destino="codigo-email_cadastro.html">
-
+            <form id="cadastro" method="post" data-destino="codigo-email_cadastro.html">
                 <div class="borda">
-                    <input type="email"
-                           id="email"
-                           name="email"
-                           placeholder="E-mail"
-                           aria-label="E-mail"
-                           autocomplete="email"
-                           required>
+                    <input type="email" id="email" name="email" placeholder="E-mail" aria-label="E-mail" autocomplete="email" required>
                 </div>
-
                 <div class="borda">
-                    <input type="tel"
-                           id="telefone"
-                           name="telefone"
-                           placeholder="Telefone com DDD"
-                           aria-label="Telefone com DDD"
-                           autocomplete="tel"
-                           required>
+                    <input type="tel" id="telefone" name="telefone" placeholder="Telefone" aria-label="Telefone" autocomplete="tel" required>
                 </div>
-
                 <div class="borda">
                     <div class="interno">
-                        <input type="password"
-                               id="senha"
-                               name="senha"
-                               placeholder="Senha"
-                               aria-label="Senha"
-                               autocomplete="new-password"
-                               minlength="8"
-                               required>
-
-                        <button type="button"
-                                class="olho"
-                                aria-controls="senha"
-                                aria-label="Mostrar senha"
-                                aria-pressed="false">
+                        <input type="password" id="senha" name="senha" placeholder="Senha" aria-label="Senha" autocomplete="new-password" minlength="8" maxlength="20" aria-describedby="dica-senha" required>
+                        <button type="button" class="olho" aria-controls="senha" aria-label="Mostrar senha" aria-pressed="false">
+                            <img src="../assets/images/olho-login.svg" alt="" width="28" height="28">
                         </button>
                     </div>
                 </div>
-
                 <div class="borda">
                     <div class="interno">
-                        <input type="password"
-                               id="confirmarSenha"
-                               name="confirmarSenha"
-                               placeholder="Confirme sua senha"
-                               aria-label="Confirme sua senha"
-                               autocomplete="new-password"
-                               minlength="8"
-                               required>
-
-                        <button type="button"
-                                class="olho"
-                                aria-controls="confirmarSenha"
-                                aria-label="Mostrar senha"
-                                aria-pressed="false">
+                        <input type="password" id="confirmarSenha" name="confirmarSenha" placeholder="Confirme sua senha" aria-label="Confirme sua senha" autocomplete="new-password" minlength="8" maxlength="20" aria-describedby="dica-senha" required>
+                        <button type="button" class="olho" aria-controls="confirmarSenha" aria-label="Mostrar confirmação da senha" aria-pressed="false">
+                            <img src="../assets/images/olho-login.svg" alt="" width="28" height="28">
                         </button>
                     </div>
                 </div>
-
-                <p class="dica">
-                    Use pelo menos 8 caracteres.
-                </p>
-
-                <button type="submit" class="botao" disabled>
-                    Criar conta
-                </button>
-
+                <button type="submit" class="botao" disabled>Criar conta</button>
+                <p class="erro-validacao" id="erro-validacao" aria-live="polite"></p>
             </form>
-
-        </section>
-
-    </main>
-
-</body>
+            <p class="texto-acessivel" id="dica-senha">Use entre 8 e 20 caracteres. As senhas precisam ser iguais.</p>
+            <p class="links-inferiores">
+                <a href="../../index.html">← Voltar ao login</a>
+            </p>
+            <p class="aviso" role="status" aria-live="polite"></p>
+        </main>
+    </body>
 </html>

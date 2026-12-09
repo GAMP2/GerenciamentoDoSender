@@ -1,101 +1,58 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sender - Nova senha</title>
-
-    <link rel="stylesheet" href="../styles/global.css">
-    <link rel="stylesheet" href="../styles/style.css">
-
-    <script src="../scripts/autenticacao.js" defer></script>
-</head>
-<body class="tela-fluxo">
-
-    <main class="cartao">
-
-        <h1>Crie uma nova senha</h1>
-
-        <p class="apoio">
-            Escolha uma senha forte que você ainda não usou!
-        </p>
-
-        <form id="novaSenha" method="post">
-
-            <label class="rotulo" for="senha">
-                Nova senha
-            </label>
-
-            <div class="borda">
-                <div class="interno">
-
-                    <input type="password"
-                           id="senha"
-                           name="senha"
-                           placeholder="Digite sua nova senha"
-                           autocomplete="new-password"
-                           minlength="8"
-                           required>
-
-                    <button type="button"
-                            class="olho"
-                            aria-controls="senha"
-                            aria-label="Mostrar senha"
-                            aria-pressed="false">
-                    </button>
-
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sender - Nova senha</title>
+        <link rel="stylesheet" href="../styles/global.css">
+        <link rel="stylesheet" href="../styles/autenticacao.css">
+        <script src="../scripts/tema.js"></script>
+        <script src="../scripts/autenticacao.js" defer></script>
+    </head>
+    <body class="autenticacao pagina-autenticacao">
+        <aside class="marca-login" aria-label="Sender — Novas conexões começam aqui">
+            <p class="nome-marca" aria-hidden="true">Sender</p>
+            <p class="slogan-marca" aria-hidden="true">Novas conexões começam aqui</p>
+        </aside>
+        <main class="tela painel-autenticacao">
+            <h1>Crie uma nova senha</h1>
+            <p class="apoio">Escolha uma senha forte que você ainda não usou!</p>
+            <form id="novaSenha" method="post" data-destino="senha-alterada.html">
+                <div class="grupo-campo">
+                    <label class="rotulo" for="senha">Nova senha</label>
+                    <div class="borda">
+                        <div class="interno">
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua nova senha"  autocomplete="new-password" minlength="8" aria-describedby="dica-senha" required>
+                            <button type="button" class="olho" aria-controls="senha" aria-label="Mostrar senha" aria-pressed="false">
+                                <img src="../assets/images/olho-login.svg" alt="" width="28" height="28">
+                            </button>
+                        </div>
+                    </div>
                 </div>
-            </div>
-
-            <label class="rotulo" for="confirmarSenha">
-                Confirmar nova senha
-            </label>
-
-            <div class="borda">
-                <div class="interno">
-
-                    <input type="password"
-                           id="confirmarSenha"
-                           name="confirmarSenha"
-                           placeholder="Repita a nova senha"
-                           autocomplete="new-password"
-                           minlength="8"
-                           required>
-
-                    <button type="button"
-                            class="olho"
-                            aria-controls="confirmarSenha"
-                            aria-label="Mostrar senha"
-                            aria-pressed="false">
-                    </button>
-
+                <div class="grupo-campo">
+                    <label class="rotulo" for="confirmarSenha">Confirmar a nova senha</label>
+                    <div class="borda">
+                        <div class="interno">
+                            <input type="password" id="confirmarSenha" name="confirmarSenha" placeholder="Repita a nova senha"  autocomplete="new-password" minlength="8" aria-describedby="dica-senha" required>
+                            <button type="button" class="olho" aria-controls="confirmarSenha" aria-label="Mostrar confirmação da senha" aria-pressed="false">
+                                <img src="../assets/images/olho-login.svg" alt="" width="28" height="28">
+                            </button>
+                        </div>
+                    </div>
                 </div>
-            </div>
-
-            <p class="dica">
-                Use pelo menos 8 caracteres.
+                <button type="submit" class="botao" disabled>Próximo</button>
+                <p class="erro-validacao" id="erro-validacao" aria-live="polite"></p>
+            </form>
+            <p class="texto-acessivel" id="dica-senha">Use pelo menos 8 caracteres. As senhas precisam ser iguais.</p>
+            <p class="links-inferiores">
+                <a href="../../index.html">← Voltar ao início</a>
+                <span aria-hidden="true">│</span>
+                <span>
+                    Precisa de ajuda?
+                    <button type="button" class="link-suporte">Suporte</button>
+                </span>
             </p>
-
-            <button class="botao" type="submit" disabled>
-                Próximo
-            </button>
-
-        </form>
-
-        <div class="links-inferiores">
-
-            <a class="link" href="index.html">
-                Voltar ao início
-            </a>
-
-            <a class="link" href="#">
-                Precisa de ajuda? <u>Suporte</u>
-            </a>
-
-        </div>
-
-    </main>
-
-</body>
+            <p class="aviso" role="status" aria-live="polite"></p>
+        </main>
+    </body>
 </html>

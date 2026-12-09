@@ -1,27 +1,113 @@
-<!doctype html>
-<html lang="pt-br" data-tema="claro">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sender — Editar perfil</title>
-  <link rel="stylesheet" href="../styles/alta-fidelidade.css">
-  <script src="../scripts/tema.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sender - Editar perfil</title>
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/perfil.css">
+    <script src="../scripts/tema.js"></script>
+    <script src="../scripts/interesses.js" defer></script>
+    <script src="../scripts/api.js" defer></script>
+    <script src="../scripts/perfil.js" defer></script>
 </head>
-<body class="af-page">
-  <div class="af-app">
-    <header class="af-topbar"><a class="af-pill" href="tela-inicial.html" style="position:absolute;left:12px;top:8px;margin:0;padding:6px 12px">← Voltar</a><h1 style="margin:0;font:600 15px Sora,sans-serif">Editar perfil</h1></header>
-    <main>
-      <form class="af-form" action="tela-inicial.html">
-        <div class="af-identity"><img src="../assets/images/Imagem_garota.svg" alt="Foto de Sophya"><div><h2>Sophya</h2><p>@sophya3</p></div></div>
-        <section class="af-field"><label>Foto de perfil</label><div class="af-image-row"><img src="../assets/images/Imagem_garota.svg" alt="Prévia da foto de perfil"><button type="button" class="af-pill" style="border-color:var(--af-purple);color:var(--af-purple);background:transparent">Alterar foto</button></div></section>
-        <section class="af-field"><label for="banner">Banner do perfil</label><div class="af-image-row"><img id="banner" src="../assets/images/banner.svg" alt="Prévia do banner"><button type="button" class="af-pill" style="border-color:var(--af-purple);color:var(--af-purple);background:transparent">Alterar banner</button></div></section>
-        <section class="af-field"><label for="bio">Descrição</label><textarea id="bio" name="bio" maxlength="101">Estudante de Desenvolvimento de Sistemas focada em criar soluções digitais.</textarea><span class="af-counter"><span id="contador">74</span>/101</span></section>
-        <section class="af-field"><label for="artista">Artista</label><input id="artista" name="artista" value="Evanescence"></section>
-        <section class="af-field"><label for="musica">Música do momento</label><div class="af-image-row"><img src="../assets/images/Rectangle 13.svg" alt="Capa atual do álbum"><button type="button" class="af-pill" style="border-color:var(--af-purple);color:var(--af-purple);background:transparent">Alterar capa</button></div><input id="musica" name="musica" value="Bring Me To Life" aria-label="Nome da música"></section>
-        <button class="af-save" type="submit">Salvar alterações</button>
-      </form>
+<body class="pagina-perfil pagina-edicao">
+    <aside class="navegacao-perfil" aria-label="Navegação principal"></aside>
+    <main class="conteudo-perfil">
+        <header class="cabecalho-perfil">
+            <h1>Editar perfil</h1>
+            <div class="acoes-cabecalho">
+                <button type="button" data-acao="cancelar-edicao">Cancelar</button>
+                <button type="submit" form="formulario-perfil" class="primario">Salvar</button>
+            </div>
+        </header>
+        <p class="status-perfil" role="status"></p>
+        <form id="formulario-perfil" method="post">
+            <section class="cartao-perfil foto-e-banner">
+                <div class="banner-edicao">
+                    <img class="imagem-banner" data-imagem="banner" alt="Prévia do banner" hidden>
+                    <div class="acoes-imagens">
+                        <div class="foto-perfil">
+                            <img data-imagem="foto" alt="Prévia da foto" hidden>
+                            <span class="foto-ausente">Sem foto</span>
+                        </div>
+                        <button type="button" data-modal="foto">Alterar foto</button>
+                        <button type="button" data-modal="banner">Alterar banner</button>
+                    </div>
+                </div>
+            </section>
+            <div class="linha-edicao">
+                <section class="cartao-perfil dados-edicao">
+                    <h2>Informações do perfil</h2>
+                    <div class="identidade-edicao">
+                        <div class="campo-perfil">
+                            <label for="nickname">Nickname</label>
+                            <input id="nickname" name="nickname" autocomplete="username" minlength="3" maxlength="50" required>
+                        </div>
+                        <div class="campo-perfil">
+                            <label for="nomeUsuario">Nome de exibição</label>
+                            <input id="nomeUsuario" name="nomeUsuario" autocomplete="nickname" maxlength="150" required>
+                        </div>
+                    </div>
+                    <div class="campo-perfil">
+                        <label for="bio">Descrição</label>
+                        <div class="borda-descricao">
+                            <textarea id="bio" name="bio" maxlength="101" aria-describedby="contador-bio"></textarea>
+                            <span id="contador-bio">0/101</span>
+                        </div>
+                    </div>
+                </section>
+                <section class="cartao-perfil dados-musica">
+                    <h2>Música do momento</h2>
+                    <div class="capa-e-campos">
+                        <div class="capa-edicao">
+                            <img data-imagem="capa" alt="Prévia da capa do álbum" hidden>
+                            <span class="capa-ausente">Sem capa</span>
+                        </div>
+                        <div>
+                            <div class="campo-perfil">
+                                <label for="artista">Artista</label>
+                                <input id="artista" name="artista" maxlength="150">
+                            </div>
+                            <div class="campo-perfil">
+                                <label for="musica">Música</label>
+                                <input id="musica" name="musica" maxlength="150">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="acoes-musica">
+                        <button type="button" data-modal="capa">Alterar capa</button>
+                        <button type="button" data-modal="remover-musica">Remover música</button>
+                    </div>
+                </section>
+            </div>
+            <div class="linha-edicao preferencias-edicao">
+                <section class="cartao-perfil">
+                    <header>
+                        <h2>Interesses</h2>
+                        <button type="button" data-modal="interesses">Editar</button>
+                    </header>
+                    <ul class="chips-perfil" data-lista="interesses"></ul>
+                    <p class="ajuda-perfil">Escolha até cinco interesses para seu perfil.</p>
+                </section>
+                <section class="cartao-perfil">
+                    <header>
+                        <h2>Destaques</h2>
+                        <button type="button" data-modal="gerenciar">Gerenciar</button>
+                    </header>
+                    <div class="lista-destaques" data-lista="destaques"></div>
+                </section>
+            </div>
+            <p class="ajuda-perfil">As informações de conta e privacidade ficam em Configurações.</p>
+        </form>
     </main>
-    <nav class="af-nav" aria-label="Navegação principal"><a href="tela-inicial.html" aria-label="Amizades">♧</a><a href="busca-amigos.html" aria-label="Buscar">⌕</a><a href="match.html" aria-label="Conexões">♡</a><a href="esperando-match.html" aria-label="Conversas">▤</a><a href="editar-perfil.html" aria-label="Meu perfil"><img class="nav-avatar" src="../assets/images/Imagem_garota.svg" alt=""></a></nav>
-  </div>
-  <script>const bio=document.querySelector('#bio');const contador=document.querySelector('#contador');function atualizarContador(){contador.textContent=bio.value.length}bio.addEventListener('input',atualizarContador);atualizarContador();</script>
+    <dialog id="modal-perfil" aria-labelledby="titulo-modal">
+        <h2 id="titulo-modal"></h2>
+        <div class="linha-identidade" aria-hidden="true"></div>
+        <p id="descricao-modal"></p>
+        <div id="conteudo-modal"></div>
+        <p class="mensagem-modal" role="status"></p>
+        <footer class="acoes-modal"></footer>
+    </dialog>
 </body>
 </html>

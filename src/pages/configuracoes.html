@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sender - Configurações</title>
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/perfil.css">
+    <link rel="stylesheet" href="../styles/configuracoes.css">
+    <script src="../scripts/tema.js"></script>
+    <script src="../scripts/api.js" defer></script>
+    <script src="../scripts/configuracoes.js" defer></script>
+</head>
+<body class="pagina-perfil pagina-configuracoes" data-modo="friendship">
+    <aside class="navegacao-perfil" aria-label="Navegação principal">
+        <a class="marca-perfil" href="tela-inicial.html">Sender</a>
+        <div class="linha-identidade" aria-hidden="true"></div>
+        <button type="button" class="modo-perfil" data-modo="friendship" aria-pressed="true">Friendship</button>
+        <button type="button" class="modo-perfil" data-modo="findlove" aria-pressed="false">FindLove</button>
+        <nav>
+            <a class="item-navegacao" href="match.html"><img src="../assets/images/perfil-descobrir.svg" alt=""><span>Descobrir</span></a>
+            <a class="item-navegacao" href="busca-amigos.html"><img src="../assets/images/perfil-solicitacoes.svg" alt=""><span>Solicitações</span></a>
+            <a class="item-navegacao" href="mensagens.html"><img src="../assets/images/perfil-conversas.svg" alt=""><span>Conversas</span></a>
+            <a class="item-navegacao" href="tela-inicial.html"><img class="foto-menu" id="foto-menu-configuracoes" src="../assets/images/perfil-descobrir.svg" alt=""><span>Meu perfil</span></a>
+            <a class="item-navegacao" href="configuracoes.html" aria-current="page"><img src="../assets/images/perfil-configuracoes.svg" alt=""><span>Configurações</span></a>
+        </nav>
+    </aside>
+    <main class="conteudo-perfil conteudo-configuracoes">
+        <h1>Configurações</h1>
+        <div class="moldura-configuracoes">
+            <div class="area-configuracoes">
+                <aside class="categorias-configuracoes">
+                    <h2>Configurações</h2>
+                    <div class="linha-identidade" aria-hidden="true"></div>
+                    <div role="tablist" aria-label="Seções de configurações" aria-orientation="vertical">
+                        <button type="button" role="tab" id="aba-conta" data-aba="conta" aria-selected="true" aria-controls="painel-configuracoes">Conta e segurança</button>
+                        <button type="button" role="tab" id="aba-privacidade" data-aba="privacidade" aria-selected="false" aria-controls="painel-configuracoes" tabindex="-1">Privacidade</button>
+                        <button type="button" role="tab" id="aba-preferencias" data-aba="preferencias" aria-selected="false" aria-controls="painel-configuracoes" tabindex="-1">Preferências</button>
+                        <button type="button" role="tab" id="aba-suporte" data-aba="suporte" aria-selected="false" aria-controls="painel-configuracoes" tabindex="-1">Suporte</button>
+                    </div>
+                    <p class="assinatura-configuracoes">Sender</p>
+                </aside>
+                <section class="painel-configuracoes" id="painel-configuracoes" role="tabpanel" aria-labelledby="aba-conta" tabindex="0">
+                    <h2 id="titulo-configuracoes">Conta e segurança</h2>
+                    <div class="linha-identidade" aria-hidden="true"></div>
+                    <p class="status-perfil" id="aviso-configuracoes" role="status"></p>
+                    <div class="estado-configuracoes" id="estado-configuracoes" role="status"><p>Dados ainda não carregados.</p><button type="button" id="recarregar-configuracoes">Tentar novamente</button></div>
+                    <div id="linhas-configuracoes"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <dialog id="modal-perfil" aria-labelledby="titulo-modal" aria-describedby="descricao-modal">
+        <form id="formulario-configuracoes">
+            <h2 id="titulo-modal"></h2>
+            <div class="linha-identidade" aria-hidden="true"></div>
+            <p id="descricao-modal"></p>
+            <div id="campos-configuracoes"></div>
+            <p class="mensagem-modal" role="status"></p>
+            <footer class="acoes-modal"></footer>
+        </form>
+    </dialog>
+</body>
+</html>
