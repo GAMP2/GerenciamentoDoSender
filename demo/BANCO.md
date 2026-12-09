@@ -26,7 +26,11 @@ O EmailService original da Madu atende recuperação e envio de código de cadas
 
 ## Azure
 
-Configure no ambiente do aplicativo os mesmos MYSQL_URL, MYSQL_USER, MYSQL_PASSWORD, MYSQL_TRUSTSTORE_URL e MYSQL_TRUSTSTORE_PASSWORD, além das variáveis SENDER_MAIL_* do Resend. Disponibilize o truststore em um caminho privado acessível ao processo e use sua URI file:///. Não é necessário .env no Azure: variáveis de ambiente têm prioridade sobre ele. Não envie o .env no pacote/JAR. PORT ou SERVER_PORT configuram a porta; o servidor permite o bind padrão do Spring para hospedagem. Em HTTPS, defina SESSION_COOKIE_SECURE=true. CORS/front-end e implantação no Azure não foram alterados ou homologados nesta etapa.
+Gere o JAR a partir da pasta demo com `.\mvnw.cmd -DskipTests package`. O Maven inclui index.html e src/ da raiz do repositório. Publique target/demo-0.0.1-SNAPSHOT.jar no App Service Java SE 25. A página inicial e a API usam a mesma origem HTTPS, e o servidor de desenvolvimento local continua na porta 4173.
+
+Defina SENDER_WEB_ORIGIN como a origem HTTPS pública exata, por exemplo https://sender-exemplo.azurewebsites.net, sem caminho ou barra final. Defina SESSION_COOKIE_SECURE=true. PORT ou SERVER_PORT configuram a porta interna.
+
+Configure MYSQL_URL, MYSQL_USER, MYSQL_PASSWORD, MYSQL_SSL_MODE=VERIFY_IDENTITY, MYSQL_TRUSTSTORE_URL, MYSQL_TRUSTSTORE_PASSWORD e as variáveis SENDER_MAIL_* do Resend no App Service. Disponibilize o truststore em um caminho privado acessível ao processo e use sua URI file:///. Mantenha o Hibernate em validate. As credenciais ficam nas variáveis de ambiente da hospedagem. O empacotamento e a execução do JAR foram verificados localmente; o deploy no Azure ainda precisa ser verificado.
 
 ## Testes e integração isolados
 

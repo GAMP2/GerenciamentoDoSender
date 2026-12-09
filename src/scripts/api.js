@@ -1,5 +1,6 @@
-// Ambiente local: manter o mesmo hostname usado para abrir o front-end.
-const enderecoApi = location.protocol + '//' + location.hostname + ':8080';
+// O servidor de desenvolvimento serve o front na porta 4173; no JAR, a API usa a mesma origem.
+const frontLocal = location.port === '4173' && ['127.0.0.1', 'localhost'].includes(location.hostname);
+const enderecoApi = frontLocal ? location.protocol + '//' + location.hostname + ':8080' : '';
 
 async function requisitarApi(caminho, metodo = 'GET', dados) {
     const controle = new AbortController();

@@ -448,3 +448,9 @@ A tela existente de Conversas lista amizades ativas, abre uma conversa por conex
 Validação local com Spring Boot, MySQL e Mailpit reais. Os dois testes Java passaram após a correção do ambiente. As 59 verificações HTTP com três contas cadastradas por e-mail local cobriram abertura simultânea, autoria, persistência, texto inválido, tentativa de acesso por terceiros e perda bilateral de acesso após bloqueio. No Chrome a 1440 × 900, confirmei lista, histórico vazio, envio pelo compositor, texto semelhante a HTML exibido literalmente, atualização automática a partir de outra sessão e FindLove sem chamadas. A porta 8080 já estava ocupada por outro processo Java; usei 18080 para a API desta verificação e mantive a configuração normal do projeto.
 
 Anexos, edição, silenciamento, denúncia e marcação de leitura pela tela continuam fora deste incremento. A próxima prioridade registrada no guia de transferência é upload real de imagens. Nenhuma conexão com Aiven, envio externo ou publicação nesta etapa.
+
+## Front e API no mesmo JAR — 09/12/2026
+
+O Maven inclui index.html e src/ no diretório estático do JAR. O front empacotado chama a API por caminhos relativos, e o servidor de desenvolvimento em loopback na porta 4173 continua chamando a API na porta 8080. A origem pública atrás do proxy do Azure é configurável por SENDER_WEB_ORIGIN, com as verificações existentes de origem e cabeçalho mantidas.
+
+Verificados o conteúdo do JAR e a execução com Java 25 e MySQL isolado. A página inicial, a página de Conversas, CSS e SVG foram servidos pelo JAR e as requisições à API passaram pelas regras de origem esperadas. Nenhum deploy ou acesso ao Aiven foi executado.
