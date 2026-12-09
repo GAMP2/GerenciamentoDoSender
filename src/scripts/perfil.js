@@ -74,6 +74,7 @@ function adaptarDadosPerfil(resposta) {
         destaques: resposta.destaques.map(function (destaque) {
             return { id: destaque.id, nome: destaque.titulo, imagem: destaque.capaUrl, midia: destaque.midiaUrl };
         }),
+        conexaoId: resposta.conexaoId,
         amizade: resposta.amizade
     };
 }
@@ -89,7 +90,7 @@ function possuiEdicaoNaoTextualPerfil(dados, arquivos) {
 
 async function solicitarAcaoPerfil(acao, dados, arquivos = null) {
     if (document.body.dataset.modo === 'findlove') return;
-    if (!['carregar', 'salvar'].includes(acao)) {
+    if (!['carregar', 'salvar', 'adicionar', 'aceitar', 'recusar', 'cancelar-solicitacao', 'desfazer-amizade'].includes(acao)) {
         mostrarEstadoPerfil('erro', 'Esta ação ainda não está disponível.');
         return;
     }
@@ -102,7 +103,20 @@ async function solicitarAcaoPerfil(acao, dados, arquivos = null) {
     try {
         let resposta;
         let comparado = null;
-        if (acao === 'salvar') {
+        if (['adicionar', 'aceitar', 'recusar', 'cancelar-solicitacao', 'desfazer-amizade'].includes(acao)) {
+            if (acao === 'adicionar') await api.enviarSolicitacao(dados.id);
+            else {
+                const operacao = acao === 'cancelar-solicitacao' ? 'cancelar' : acao;
+                if (!dados.conexaoId) throw new Error('Atualize o perfil para conferir a relação.');
+                await api.responderSolicitacao(dados.conexaoId, operacao);
+            }
+            if (pedido !== pedidoPerfil || document.body.dataset.modo === 'findlove') return;
+            if (modalPerfil.open) fecharModalPerfil();
+            fecharMenuPerfil();
+            resposta = await api.consultarPerfil(dados.id);
+            const sessao = await api.consultarSessao();
+            comparado = { id: sessao.id, nome: sessao.nome, foto: sessao.avatarUrl };
+        } else if (acao === 'salvar') {
             resposta = await api.salvarPerfil(dadosPerfil.id, {
                 nome: dados.nome.trim(), username: dados.usuario.trim(), biografia: dados.bio.trim(),
                 musicaTitulo: dados.musica.trim(), musicaArtista: dados.artista.trim()
@@ -854,3 +868,9 @@ window.addEventListener('pagehide', function () {
     document.getElementById('formulario-perfil')?.setAttribute('hidden', '');
 });
 pedirLeituraPerfil();
+
+function atualizarRelacoesPerfil() {
+    if (visitantePerfil && !emEdicaoPerfil && !modalPerfil.open && document.visibilityState === 'visible') pedirLeituraPerfil();
+}
+window.addEventListener('focus', atualizarRelacoesPerfil);
+window.addEventListener('storage', function (evento) { if (evento.key === 'senderRelacoesAtualizadas') atualizarRelacoesPerfil(); });

@@ -115,7 +115,47 @@ function buscarUsuarioApi(usuario) {
     return requisitarApi('/usuarios/buscar?username=' + encodeURIComponent(usuario));
 }
 
+function adaptarConexaoApi(conexao) {
+    return { id: conexao.id, perfil: { id: conexao.perfilId, nome: conexao.nome,
+        usuario: '@' + conexao.username, foto: conexao.avatarUrl }, status: conexao.status };
+}
+
+function notificarRelacoesApi() {
+    // Somente aviso de atualização entre abas; não contém identidade ou dados de autenticação.
+    try { localStorage.setItem('senderRelacoesAtualizadas', String(Date.now())); } catch (erro) { /* A operação real já foi confirmada. */ }
+}
+
+async function enviarSolicitacaoApi(perfilId) {
+    const resposta = await requisitarApi('/conexoes/solicitar?usuarioBId=' + encodeURIComponent(perfilId), 'POST');
+    if (resposta.status !== 'PENDENTE') throw new Error('Atualize a tela para conferir o convite.');
+    notificarRelacoesApi();
+    return adaptarConexaoApi(resposta);
+}
+
+async function responderSolicitacaoApi(id, acao) {
+    let caminho = acao;
+    if (acao === 'cancelar' || acao === 'desfazer-amizade') caminho = 'encerrar';
+    if (!['aceitar', 'recusar', 'encerrar'].includes(caminho)) throw new Error('Esta ação não está disponível.');
+    const resposta = await requisitarApi('/conexoes/' + encodeURIComponent(id) + '/' + caminho, 'PATCH');
+    const estados = { aceitar: 'ATIVA', recusar: 'RECUSADA', encerrar: 'ENCERRADA' };
+    if (resposta.status !== estados[caminho]) throw new Error('Atualize a tela para conferir a relação.');
+    notificarRelacoesApi();
+    return adaptarConexaoApi(resposta);
+}
+
+async function carregarSolicitacoesApi() {
+    const sessao = await consultarSessaoApi();
+    const listas = await Promise.all([
+        requisitarApi('/conexoes/pendentes/recebidas/' + encodeURIComponent(sessao.id)),
+        requisitarApi('/conexoes/pendentes/enviadas/' + encodeURIComponent(sessao.id))
+    ]);
+    return { recebidas: listas[0].map(adaptarConexaoApi), enviadas: listas[1].map(adaptarConexaoApi) };
+}
+
 const api = {
+    enviarSolicitacao: enviarSolicitacaoApi,
+    responderSolicitacao: responderSolicitacaoApi,
+    carregarSolicitacoes: carregarSolicitacoesApi,
     carregarDescoberta: carregarDescobertaApi,
     buscarUsuario: buscarUsuarioApi,
     consultarPerfil: consultarPerfilApi,

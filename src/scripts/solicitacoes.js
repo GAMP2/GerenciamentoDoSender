@@ -71,10 +71,25 @@ function mostrarEstadoSolicitacoes(estado, mensagem, pedido) {
     }
 }
 
-// Adaptar somente após acordo de API. Não há requisição, endpoint ou sucesso local.
-function solicitarAcaoSolicitacoes(acao, dados, pedido) {
-    if (acao === 'buscar') { buscarUsuarioSolicitacoes(dados.usuario, pedido); return; }
-    mostrarEstadoSolicitacoes('erro', 'Não foi possível concluir. Tente novamente.', pedido);
+async function solicitarAcaoSolicitacoes(acao, dados, pedido) {
+    try {
+        if (acao === 'buscar') { await buscarUsuarioSolicitacoes(dados.usuario, pedido); return; }
+        if (acao === 'carregar') {
+            const listas = await api.carregarSolicitacoes();
+            carregarSolicitacoes(listas, pedido);
+            return;
+        }
+        let resposta;
+        if (acao === 'enviar') resposta = await api.enviarSolicitacao(dados.perfil.id);
+        else resposta = await api.responderSolicitacao(dados.id, acao);
+        confirmarAcaoSolicitacao(pedido, { solicitacao: resposta });
+    } catch (erro) {
+        if (!respostaSolicitacoesAtual(pedido)) return;
+        if (erro.status === 401) { location.replace('../../index.html'); return; }
+        mostrarEstadoSolicitacoes('erro', erro.message, pedido);
+        // O erro de concorrência não é sucesso: as listas são relidas na próxima atualização.
+        if (erro.status === 409 || erro.status === 403 || erro.status === 404) listasSolicitacoes = { recebidas: null, enviadas: null };
+    }
 }
 
 async function buscarUsuarioSolicitacoes(usuario, pedido) {
@@ -284,7 +299,7 @@ function selecionarAbaSolicitacoes(aba) {
     document.getElementById('painel-busca').hidden = aba !== 'buscar';
     document.getElementById('painel-lista').setAttribute('aria-labelledby', 'aba-' + aba);
     if (aba === 'buscar') mostrarResultadoBuscaSolicitacoes(resultadoBuscaSolicitacoes ? 'encontrado' : 'inicial', resultadoBuscaSolicitacoes);
-    else { renderizarListaSolicitacoes(); if (listasSolicitacoes[aba] === null) pedirAcaoSolicitacoes('carregar'); }
+    else { renderizarListaSolicitacoes(); pedirAcaoSolicitacoes('carregar'); }
 }
 
 function alternarModoSolicitacoes(modo) {
@@ -354,3 +369,25 @@ movimentoReduzidoSolicitacoes.addEventListener('change', function () {
     if (movimentoReduzidoSolicitacoes.matches) renderizarListaSolicitacoes();
 });
 carregarSolicitacoes(null);
+
+async function atualizarRelacoesSolicitacoes() {
+    if (!respostaSolicitacoesAtual() || operacaoSolicitacoes || modalSolicitacoes.open || document.visibilityState !== 'visible') return;
+    if (abaSolicitacoes === 'buscar') {
+        if (resultadoBuscaSolicitacoes && /^@[\p{L}\p{N}_.]+$/u.test(campoBuscaSolicitacoes.value.trim())) pedirAcaoSolicitacoes('buscar');
+        return;
+    }
+    const pedido = pedidoSolicitacoes;
+    try {
+        const listas = await api.carregarSolicitacoes();
+        if (!operacaoSolicitacoes && !modalSolicitacoes.open) carregarSolicitacoes(listas, pedido);
+    } catch (erro) {
+        if (!respostaSolicitacoesAtual(pedido) || operacaoSolicitacoes) return;
+        if (erro.status === 401) { location.replace('../../index.html'); return; }
+        mostrarEstadoSolicitacoes('erro', erro.message, pedido);
+    }
+}
+window.addEventListener('focus', atualizarRelacoesSolicitacoes);
+window.addEventListener('pageshow', function (evento) { if (evento.persisted) pedirAcaoSolicitacoes('carregar'); });
+window.addEventListener('storage', function (evento) { if (evento.key === 'senderRelacoesAtualizadas') atualizarRelacoesSolicitacoes(); });
+setInterval(atualizarRelacoesSolicitacoes, 10000);
+pedirAcaoSolicitacoes('carregar');

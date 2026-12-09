@@ -250,9 +250,23 @@ public class UsuarioService {
                 .stream().map(destaque -> new DestaqueResponse(destaque.getId(), destaque.getTitulo(),
                         destaque.getCapaUrl(), destaque.getMidiaUrl(), destaque.getCriadoEm())).toList();
         List<UUID> comuns = proprio ? List.of() : compararInteresses(logado, perfil);
+        Conexao conexao = consultarConexao(usuarioId, perfilId);
         return new PerfilResponse(perfil.getId(), perfil.getNome(), perfil.getUsername(), perfil.getBiografia(),
                 perfil.getAvatarUrl(), perfil.getBannerUrl(), perfil.getMusicaTitulo(), perfil.getMusicaArtista(),
-                perfil.getMusicaCapaUrl(), perfil.getInteresses(), comuns, destaques, amizade, proprio, consultarConexao(usuarioId, perfilId) == null ? null : consultarConexao(usuarioId, perfilId).getId());
+                perfil.getMusicaCapaUrl(), perfil.getInteresses(), comuns, destaques, amizade, proprio, conexao == null ? null : conexao.getId());
+    }
+
+    // A mesma ordem impede duas solicitações simultâneas de criarem relações duplicadas.
+    // Deve ser chamado dentro da transação de alteração social.
+    public void travarUsuarios(UUID primeiroId, UUID segundoId) {
+        if (primeiroId.equals(segundoId)) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Escolha outro usuário.");
+        UUID menor = primeiroId;
+        UUID maior = segundoId;
+        if (primeiroId.compareTo(segundoId) > 0) { menor = segundoId; maior = primeiroId; }
+        usuarioRepository.buscarParaAtualizacao(menor)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário indisponível."));
+        usuarioRepository.buscarParaAtualizacao(maior)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário indisponível."));
     }
 
     public Conexao consultarConexao(UUID usuarioId, UUID perfilId) {
@@ -482,7 +496,7 @@ public class UsuarioService {
         usuarioRepository.save(usuario);
     }
 
-    private boolean estaBloqueadoEntreSi(UUID id1, UUID id2) {
+    public boolean estaBloqueadoEntreSi(UUID id1, UUID id2) {
         return bloqueioRepository.existsByUsuarioBloqueadorIdAndUsuarioBloqueadoId(id1, id2)
                 || bloqueioRepository.existsByUsuarioBloqueadorIdAndUsuarioBloqueadoId(id2, id1);
     }

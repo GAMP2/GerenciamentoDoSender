@@ -47,7 +47,15 @@ async function solicitarAcaoDescoberta(acao, perfil, pedido) {
             const perfis = await api.carregarDescoberta();
             if (pedido !== pedidoDescoberta || document.body.dataset.modo !== 'friendship') return;
             perfisDescoberta = perfis;
-            indiceDescoberta = 0;
+            const atual = dadosDescoberta?.perfil?.id;
+            indiceDescoberta = perfisDescoberta.findIndex(function (pessoa) { return pessoa.id === atual; });
+            if (indiceDescoberta < 0) indiceDescoberta = 0;
+        } else if (acao === 'adicionar') {
+            await api.enviarSolicitacao(perfil.id);
+            if (pedido !== pedidoDescoberta || document.body.dataset.modo !== 'friendship') return;
+            perfisDescoberta[indiceDescoberta].amizade = 'enviada';
+            confirmarConviteDescoberta(perfil.id, pedido);
+            return;
         } else if (acao === 'proximo') indiceDescoberta++;
         else if (acao === 'anterior') indiceDescoberta--;
         else { mostrarEstadoDescoberta('erro', 'Esta ação ainda não está disponível.', pedido); return; }
@@ -229,3 +237,10 @@ renderizarDescoberta(null);
 
 window.addEventListener('pageshow', function (evento) { if (evento.persisted) pedirAcaoDescoberta('carregar'); });
 pedirAcaoDescoberta('carregar');
+
+function atualizarRelacoesDescoberta() {
+    if (document.body.dataset.modo === 'friendship' && document.visibilityState === 'visible'
+            && molduraDescoberta.getAttribute('aria-busy') !== 'true') pedirAcaoDescoberta('carregar');
+}
+window.addEventListener('focus', atualizarRelacoesDescoberta);
+window.addEventListener('storage', function (evento) { if (evento.key === 'senderRelacoesAtualizadas') atualizarRelacoesDescoberta(); });
