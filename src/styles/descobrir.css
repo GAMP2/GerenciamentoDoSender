@@ -24,8 +24,16 @@
     background: var(--fundo-descoberta);
 }
 
-.pagina-descobrir[data-modo="findlove"] { --chip-descoberta: #f5d0df; --texto-chip-descoberta: #81001f; }
-:root[data-tema="escuro"] .pagina-descobrir[data-modo="findlove"] { --chip-descoberta: #542238; --texto-chip-descoberta: #f5d0df; }
+.pagina-descobrir:is([data-modo="findlove" i], [data-modo="match" i], [data-modo="find_love" i]) {
+    --chip-descoberta: #f5d0df;
+    --texto-chip-descoberta: #81001f;
+}
+
+:root[data-tema="escuro"] .pagina-descobrir:is([data-modo="findlove" i], [data-modo="match" i], [data-modo="find_love" i]) {
+    --chip-descoberta: #542238;
+    --texto-chip-descoberta: #f5d0df;
+}
+
 .conteudo-descobrir { padding: 32px clamp(32px, 6.39vw, 92px) 44px; gap: 32px; }
 .conteudo-descobrir h1 { font: 600 32px/40px var(--font-title); }
 .moldura-descoberta { min-width: 0; min-height: 752px; padding: 3px; border-radius: 16px; background: var(--gradiente-identidade); overflow: hidden; }
@@ -84,8 +92,18 @@
 .cartao-descoberta.voltar { animation: voltar-descoberta 300ms ease both; }
 [data-estado="pendente"] .solicitacao-descoberta { animation: aparecer-descoberta 350ms ease; }
 [data-estado="vazio"] .estado-descoberta { animation: aparecer-descoberta 200ms ease; }
-.pagina-descobrir[data-modo="findlove"] .icone-central { background: #111111; border: 3px solid #81001f; border-radius: 50%; }
-.pagina-descobrir[data-modo="findlove"] .acoes-descoberta button:disabled, .pagina-descobrir[data-modo="findlove"] #ver-perfil-descoberta:disabled { opacity: 1; }
+
+.pagina-descobrir:is([data-modo="findlove" i], [data-modo="match" i], [data-modo="find_love" i]) .icone-central {
+    background: #111111;
+    border: 3px solid #81001f;
+    border-radius: 50%;
+}
+
+.pagina-descobrir:is([data-modo="findlove" i], [data-modo="match" i], [data-modo="find_love" i]) .acoes-descoberta button:disabled,
+.pagina-descobrir:is([data-modo="findlove" i], [data-modo="match" i], [data-modo="find_love" i]) #ver-perfil-descoberta:disabled {
+    opacity: 1;
+}
+
 @keyframes avancar-descoberta { from { opacity: .5; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes voltar-descoberta { from { opacity: .5; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes aparecer-descoberta { from { opacity: 0; } to { opacity: 1; } }

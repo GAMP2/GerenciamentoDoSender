@@ -1,4 +1,3 @@
-
 @font-face {
     font-family: "Damion";
     src: url("../assets/fonts/damion-regular.ttf") format("truetype");
@@ -66,44 +65,10 @@
     --color-romescuro500: #B40A4B;
     --color-romescuro600: #4E0F1E;
 
-    /* Fontes */
-    --font-title: "Sora", sans-serif;
-    --font-body: "Inter", sans-serif;
-    --font-button: "Roboto Mono", monospace;
-    --font-marca: "Damion", cursive;
-
-    --gradiente-autenticacao: linear-gradient(
-        90deg,
-        #90E39A 0%,
-        #19C2B9 20%,
-        #9B72CF 40.385%,
-        #81001F 60.096%,
-        #E32E73 80%,
-        #FCA311 100%
-    );
-
-    --gradiente-campo: linear-gradient(
-        90deg,
-        #90E39A 0%,
-        #08BDBD 20.192%,
-        #9B72CF 40%,
-        #81001F 59.615%,
-        #E32E73 80%,
-        #FCA311 100%
-    );
-
-    /* Gradiente principal */
-    --gradiente: linear-gradient(
-        to right,
-        #90E39A,
-        #08BDBD,
-        #9B72CF,
-        #81001F,
-        #E32E73,
-        #FCA311
-    );
-}
-
-* {
-    box-sizing: border-box;
+    /* Tokens ativos do modo padrão (Amizade) */
+    --cor-primaria: #7655a3;
+    --cor-secundaria: var(--color-amgcolor200);
+    --cor-destaque: var(--color-amgcolor100);
+    --gradiente-perfil: linear-gradient(180deg, #9b72cf 14.904%, #08bdbd 54.808%, #90e39a 90.865%);
+     --gradiente-identidade: linear-gradient(90deg, #9b72cf 14.904%, #08bdbd 54.808%, #90e39a 90.865%);
 }

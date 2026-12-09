@@ -26,6 +26,26 @@
     --gradiente-inicio: linear-gradient(90deg, #5b3f85, #08696d, #3f7f55);
 }
 
+/* ===== Modo FindLove / MATCH: tema claro ===== */
+:root:is([data-modo="findlove" i], [data-modo="match" i], [data-modo="find_love" i]),
+.pagina-inicial:is([data-modo="findlove" i], [data-modo="match" i], [data-modo="find_love" i]) {
+    --verde: #fca311;
+    --texto-verde: #1c1100;
+    --turquesa: #e32e73;
+    --roxo: #81001f;
+    --gradiente-inicio: linear-gradient(90deg, #81001f, #e32e73, #fca311);
+}
+
+/* ===== Modo FindLove / MATCH: tema escuro ===== */
+:root[data-tema="escuro"]:is([data-modo="findlove" i], [data-modo="match" i], [data-modo="find_love" i]),
+:root[data-tema="escuro"] .pagina-inicial:is([data-modo="findlove" i], [data-modo="match" i], [data-modo="find_love" i]) {
+    --verde: #b87300;
+    --texto-verde: #fff5e6;
+    --turquesa: #a81c52;
+    --roxo: #5c0016;
+    --gradiente-inicio: linear-gradient(90deg, #5c0016, #a81c52, #b87300);
+}
+
 *,
 *::before,
 *::after {
@@ -388,31 +408,4 @@
         gap: 24px;
     }
 
-    .banner { grid-column: 1 / -1; padding: 48px 16px 32px; border-radius: 16px; }
-    .avatar { width: 112px; height: 112px; }
-    .banner h1 { font-size: 30px; }
-
-    .sobre {
-        grid-column: 1;
-        grid-row: 2;
-        grid-template-columns: minmax(0, 1fr) 180px;
-        padding: 0;
-    }
-    .bio h2 { font-size: 22px; }
-    .bio p { font-size: 15px; }
-    .musica h3 { font-size: 13px; }
-    .musica img { max-width: 130px; }
-    .musica strong { font-size: 13px; }
-    .musica span { font-size: 12px; }
-
-    .destaques { grid-column: 1; grid-row: 3; align-self: start; border-radius: 16px; }
-    .destaque_perfil-1, .destaque_perfil-2, .destaque_perfil-3, .adicionar { width: 90px; height: 90px; }
-
-    .em-comum {
-        grid-column: 2;
-        grid-row: 2 / span 2;
-        align-content: center;
-        margin: 0;
-        border-radius: 16px;
-    }
-}
+    .banner { grid-column: 1 / -1; padding: 48px 16px 32px; border-radius

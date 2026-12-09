@@ -85,8 +85,8 @@
 .visualizador-chat[open] { animation: abrir-imagem-chat 200ms ease; }
 .mensagem-chat.nova { animation: nova-mensagem-chat 180ms ease; }
 .mensagem-chat.excluindo { animation: excluir-mensagem-chat 150ms ease both; }
-.pagina-conversas[data-modo="findlove"] { --fundo-contatos: #fff5f8; }
-:root[data-tema="escuro"] .pagina-conversas[data-modo="findlove"] { --fundo-contatos: #21151b; }
+.pagina-conversas:is([data-modo="findlove" i], [data-modo="match" i], [data-modo="find_love" i]) { --fundo-contatos: #fff5f8; --recebida-chat: #fbe4ed; --enviada-chat: #fff1dc; --campo-chat: #fff0f5; --cor-primaria: #81001f; --gradiente-identidade: linear-gradient(90deg, #81001f 14.904%, #e32e73 54.808%, #fca311 90.865%); }
+:root[data-tema="escuro"] .pagina-conversas:is([data-modo="findlove" i], [data-modo="match" i], [data-modo="find_love" i]) { --fundo-contatos: #21151b; --recebida-chat: #48202e; --enviada-chat: #4a3519; --campo-chat: #2d1c24; --cor-primaria: #81001f; --gradiente-identidade: linear-gradient(90deg, #81001f 14.904%, #e32e73 54.808%, #fca311 90.865%); }
 @keyframes nova-mensagem-chat { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes excluir-mensagem-chat { to { opacity: 0; } }
 @keyframes abrir-imagem-chat { from { opacity: .4; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }

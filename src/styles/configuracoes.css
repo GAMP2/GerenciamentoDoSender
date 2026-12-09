@@ -1,7 +1,7 @@
 .pagina-configuracoes { --texto-perfil: #171717; --fundo-categorias: #fafafa; --fundo-selecao: #ede4f7; --texto-selecao: #7655a3; --divisoria-configuracoes: #e4e4e4; --fundo-perigo: #fbe5e8; --texto-perigo: #b42335; background: #ffffff; color: var(--texto-perfil); }
 :root[data-tema="escuro"] .pagina-configuracoes { --fundo-perfil: #101010; --fundo-categorias: #1b1b1b; --fundo-selecao: #3d3054; --texto-selecao: #cdb8ee; --divisoria-configuracoes: #383838; --fundo-perigo: #492227; --texto-perigo: #ff9ba7; background: #101010; }
-.pagina-configuracoes[data-modo="findlove"] { --fundo-selecao: #fbe4ed; --texto-selecao: #81001f; }
-:root[data-tema="escuro"] .pagina-configuracoes[data-modo="findlove"] { --fundo-selecao: #48202e; --texto-selecao: #ffb0cd; }
+.pagina-configuracoes:is([data-modo="findlove" i], [data-modo="match" i], [data-modo="find_love" i]) { --fundo-selecao: #fbe4ed; --texto-selecao: #81001f; }
+:root[data-tema="escuro"] .pagina-configuracoes:is([data-modo="findlove" i], [data-modo="match" i], [data-modo="find_love" i]) { --fundo-selecao: #48202e; --texto-selecao: #ffb0cd; }
 .conteudo-configuracoes { padding: 28px 32px 32px; gap: 16px; }
 .conteudo-configuracoes > h1 { font: 600 30px/38px var(--font-title); }
 .moldura-configuracoes { min-width: 0; padding: 2px; border-radius: 16px; background: var(--gradiente-identidade); }
@@ -66,3 +66,4 @@
 @media (max-width: 1250px) { .area-configuracoes { grid-template-columns: 250px minmax(0,1fr); } .painel-configuracoes { padding-right: 28px; padding-left: 28px; } .linha-configuracao { gap: 16px; } .pagina-configuracoes .acao-configuracao { width: 116px; } }
 @media (max-width: 1000px) { .area-configuracoes { grid-template-columns: minmax(0,1fr); height: auto; } .categorias-configuracoes { padding: 24px 20px; border-right: 0; border-bottom: 1px solid var(--divisoria-configuracoes); } .categorias-configuracoes [role="tablist"] { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); } .assinatura-configuracoes { display: none; } .categorias-configuracoes > .linha-identidade { margin-bottom: 20px; } .painel-configuracoes { min-height: 650px; } }
 @media (max-width: 700px) { .conteudo-configuracoes { padding: 24px 16px; } .painel-configuracoes { padding: 24px 18px; } .painel-configuracoes > h2 { font-size: 25px; } .linha-configuracao { flex-wrap: wrap; } .temas-configuracoes { grid-template-columns: minmax(0,1fr); } .pagina-configuracoes .opcao-tema { height: 154px; } .usuario-bloqueado { flex-wrap: wrap; } .pagina-configuracoes .usuario-bloqueado button { margin-left: auto; } }
+
