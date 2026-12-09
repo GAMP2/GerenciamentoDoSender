@@ -22,13 +22,16 @@ public class AuthService {
     private final UsuarioRepository usuarioRepository;
     private final CodigoRecuperacaoRepository codigoRepository;
     private final UsuarioMapper usuarioMapper;
+    private final EmailService emailService;
 
     public AuthService(UsuarioRepository usuarioRepository,
                        CodigoRecuperacaoRepository codigoRepository,
-                       UsuarioMapper usuarioMapper) {
+                       UsuarioMapper usuarioMapper,
+                       EmailService emailService) {
         this.usuarioRepository = usuarioRepository;
         this.codigoRepository = codigoRepository;
         this.usuarioMapper = usuarioMapper;
+        this.emailService = emailService;
     }
 
     // Login por e-mail ou username
@@ -46,6 +49,10 @@ public class AuthService {
 
         return usuarioMapper.toResponse(usuario);
     }
+<<<<<<< HEAD
+
+    // Gerar código de 6 dígitos para recuperação e enviar por e-mail via Brevo
+=======
             //-----------------------------//
     public UsuarioResponse consultarSessao(UUID usuarioId) {
         Usuario usuario = usuarioRepository.findById(usuarioId)
@@ -57,6 +64,7 @@ public class AuthService {
     }
 
     //  Gerar código de 6 dígitos para recuperação
+>>>>>>> f166326d722521cc8dce9b26224b045c7068e662
     public String gerarCodigoRecuperacao(String email) {
         Usuario usuario = usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("E-mail não encontrado!"));
@@ -74,12 +82,17 @@ public class AuthService {
         registro.setExpiraEm(LocalDateTime.now().plusMinutes(15));
         codigoRepository.save(registro);
 
-        // Imprime no console e devolve para facilitar seus testes no Postman/Front
-        System.out.println(" Código de recuperação para " + email + ": " + codigoGerado);
+        // Envia o e-mail real via Brevo SMTP
+        emailService.enviarCodigoRecuperacao(
+                usuario.getEmail(),
+                usuario.getNome(),
+                codigoGerado
+        );
+
+        System.out.println("Código de recuperação enviado para " + email + ": " + codigoGerado);
         return codigoGerado;
     }
 
-        //-----------------------------//
     // Validar código e salvar a nova senha
     public void redefinirSenha(RedefinicaoSenhaRequest request) {
         CodigoRecuperacao registro = codigoRepository
