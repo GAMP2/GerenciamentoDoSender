@@ -14,6 +14,7 @@ import java.util.UUID;
 @Repository
 public interface UsuarioRepository extends JpaRepository<Usuario, UUID> {
     boolean existsByEmail(String email);
+    boolean existsByTelefone(String telefone);
     boolean existsByUsername(String username);
     Optional<Usuario> findByEmailOrUsername(String email, String username);
     Optional<Usuario> findByEmail(String email);

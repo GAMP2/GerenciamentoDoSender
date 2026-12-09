@@ -67,6 +67,10 @@ public class AuthController {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Entre na sua conta para continuar.");
         }
         Object identificador = sessao.getAttribute("usuarioId");
+        if (identificador == null) {
+            // Uma sessao anonima pode guardar um cadastro ainda nao concluido.
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Entre na sua conta para continuar.");
+        }
         if (!(identificador instanceof UUID)) {
             sessao.invalidate();
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Entre na sua conta para continuar.");

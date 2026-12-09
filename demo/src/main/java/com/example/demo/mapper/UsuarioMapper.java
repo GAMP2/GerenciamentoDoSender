@@ -16,6 +16,8 @@ public class UsuarioMapper {
     public Usuario toEntity(UsuarioRequest request) {
         Usuario usuario = new Usuario();
         usuario.setNome(request.nome());
+        usuario.setNomeCompleto(request.nomeCompleto());
+        usuario.setGenero(request.genero());
         usuario.setUsername(request.username());
         usuario.setEmail(request.email());
         usuario.setTelefone(request.telefone());

@@ -30,7 +30,7 @@ public class CorsConfig implements WebMvcConfigurer, HandlerInterceptor {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(this).addPathPatterns("/auth/**");
+        registry.addInterceptor(this).addPathPatterns("/auth/**", "/usuarios", "/usuarios/cadastro/**");
     }
 
     @Override
