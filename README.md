@@ -220,7 +220,7 @@
       <td>Aula de Projetos — 2º Semestre (2026)</td>
     </tr>
     <tr>
-      <td><strong>Pedro Henrique Amaro</strong></td>
+      <td><strong>Pedro Henrique Matos</strong></td>
       <td>SENAI</td>
       <td>Aula de Projetos — 2º Semestre (2026)</td>
     </tr>
