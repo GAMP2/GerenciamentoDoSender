@@ -95,6 +95,11 @@ if ($Acao -eq 'MySQL') {
     if (-not (Test-Path $dados)) { throw 'Execute a tarefa de preparacao.' }
     $servidor = Join-Path $configuracao.mysqlBin 'mysqld.exe'
     $base = Split-Path $configuracao.mysqlBin -Parent
+    # O MySQL no Windows pode interpretar caminhos com acento na página de código errada.
+    if ($dados -match '[^\x00-\x7F]') {
+        $arquivosWindows = New-Object -ComObject Scripting.FileSystemObject
+        $dados = $arquivosWindows.GetFolder($dados).ShortPath
+    }
     $argumentos = @('--no-defaults', "--basedir=`"$base`"", "--datadir=`"$dados`"", '--bind-address=127.0.0.1', '--port=3308', '--mysqlx=0', '--skip-log-bin', '--console')
     Write-Output 'Iniciando MySQL local...'
     $processo = Start-Process -FilePath $servidor -ArgumentList $argumentos -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $local 'mysql-saida.log') -RedirectStandardError (Join-Path $local 'mysql-erros.log')
@@ -118,7 +123,11 @@ if ($Acao -eq 'MySQL') {
     } finally {
         if (PortaAberta 3308) {
             if (Test-Path $arquivoAdmin) {
-                & $admin "--defaults-file=$arquivoAdmin" shutdown 2>$null
+                $caminhoAdmin = $arquivoAdmin
+                if ($caminhoAdmin -match '[^\x00-\x7F]') {
+                    $caminhoAdmin = $arquivosWindows.GetFile($caminhoAdmin).ShortPath
+                }
+                & $admin "--defaults-file=$caminhoAdmin" shutdown 2>$null
             } else {
                 & $admin --no-defaults --host=127.0.0.1 --port=3308 --user=root --skip-password shutdown 2>$null
             }
@@ -166,7 +175,7 @@ foreach ($nomeVariavel in $nomesVariaveisLocais) {
 }
 Push-Location (Join-Path $raiz 'demo')
 try {
-    $env:MYSQL_URL = 'jdbc:mysql://127.0.0.1:3308/' + $bancoLocal + '?connectionTimeZone=UTC'
+    $env:MYSQL_URL = 'jdbc:mysql://127.0.0.1:3308/' + $bancoLocal + '?connectionTimeZone=UTC&serverRSAPublicKeyFile=../.local/mysql/public_key.pem'
     $env:MYSQL_USER = $configuracao.usuario
     $env:MYSQL_PASSWORD = $configuracao.senha
     $env:MYSQL_TEST_USER = $configuracao.usuario

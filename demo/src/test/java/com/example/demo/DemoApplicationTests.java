@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         "spring.mail.properties.mail.smtp.ssl.enable=false",
         "sender.mail.remetente=noreply@sender.local",
         "spring.jpa.hibernate.ddl-auto=update",
-        "spring.datasource.url=jdbc:mysql://127.0.0.1:3308/sender_testes?connectionTimeZone=UTC",
+        "spring.datasource.url=jdbc:mysql://127.0.0.1:3308/sender_testes?connectionTimeZone=UTC&serverRSAPublicKeyFile=../.local/mysql/public_key.pem",
         "spring.datasource.username=${MYSQL_TEST_USER}",
         "spring.datasource.password=${MYSQL_TEST_PASSWORD}",
         "spring.datasource.hikari.data-source-properties.sslMode=DISABLED"
