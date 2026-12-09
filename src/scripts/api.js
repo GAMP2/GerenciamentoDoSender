@@ -106,7 +106,18 @@ function salvarPerfilApi(id, dados) {
     return requisitarApi('/usuarios/' + encodeURIComponent(id), 'PATCH', dados);
 }
 
+async function carregarDescobertaApi() {
+    const sessao = await consultarSessaoApi();
+    return requisitarApi('/usuarios/' + encodeURIComponent(sessao.id) + '/feed');
+}
+
+function buscarUsuarioApi(usuario) {
+    return requisitarApi('/usuarios/buscar?username=' + encodeURIComponent(usuario));
+}
+
 const api = {
+    carregarDescoberta: carregarDescobertaApi,
+    buscarUsuario: buscarUsuarioApi,
     consultarPerfil: consultarPerfilApi,
     salvarPerfil: salvarPerfilApi,
     entrar: entrarApi,

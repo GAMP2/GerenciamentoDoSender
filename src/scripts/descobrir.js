@@ -2,6 +2,8 @@ const molduraDescoberta = document.querySelector('.moldura-descoberta');
 const cartaoDescoberta = document.querySelector('.cartao-descoberta');
 const movimentoReduzidoDescoberta = matchMedia('(prefers-reduced-motion: reduce)');
 let dadosDescoberta = null;
+let perfisDescoberta = [];
+let indiceDescoberta = 0;
 let pedidoDescoberta = 0;
 let temporizadorConfirmacaoDescoberta;
 
@@ -27,10 +29,34 @@ function atualizarControlesDescoberta() {
     document.getElementById('recarregar-descoberta').disabled = estatico || carregando;
 }
 
-// Preparação para integração: não define endpoint nem executa operações sem servidor.
-// pedido identifica a operação da tela para descartar respostas antigas, não é um ID de API.
-function solicitarAcaoDescoberta(acao, perfil, pedido) {
-    mostrarEstadoDescoberta('erro', 'Não foi possível concluir. Tente novamente.', pedido);
+function apresentarPerfilDescoberta(pedido, direcao) {
+    const perfil = perfisDescoberta[indiceDescoberta];
+    if (!perfil) { renderizarDescoberta({ estado: 'vazio' }, '', pedido); return; }
+    let estado = 'normal';
+    if (perfil.amizade !== 'nenhuma') estado = 'pendente';
+    renderizarDescoberta({
+        perfil: { id: perfil.id, nome: perfil.nome, bio: perfil.biografia, foto: perfil.avatarUrl,
+            interesses: perfil.interesses.map(function (interesse) { return interesse.nome; }) },
+        estado: estado, anterior: indiceDescoberta > 0, proximo: indiceDescoberta < perfisDescoberta.length - 1
+    }, direcao, pedido);
+}
+
+async function solicitarAcaoDescoberta(acao, perfil, pedido) {
+    try {
+        if (acao === 'carregar') {
+            const perfis = await api.carregarDescoberta();
+            if (pedido !== pedidoDescoberta || document.body.dataset.modo !== 'friendship') return;
+            perfisDescoberta = perfis;
+            indiceDescoberta = 0;
+        } else if (acao === 'proximo') indiceDescoberta++;
+        else if (acao === 'anterior') indiceDescoberta--;
+        else { mostrarEstadoDescoberta('erro', 'Esta ação ainda não está disponível.', pedido); return; }
+        apresentarPerfilDescoberta(pedido, acao);
+    } catch (erro) {
+        if (pedido !== pedidoDescoberta || document.body.dataset.modo !== 'friendship') return;
+        if (erro.status === 401) { location.replace('../../index.html'); return; }
+        mostrarEstadoDescoberta('erro', erro.message, pedido);
+    }
 }
 
 function pedirAcaoDescoberta(acao) {
@@ -177,7 +203,7 @@ function alternarModoDescoberta(modo) {
         document.getElementById('solicitacao-descoberta').textContent = '';
         document.getElementById('rotulo-adicionar-descoberta').textContent = 'Curtir';
         atualizarControlesDescoberta();
-    } else renderizarDescoberta(dadosDescoberta);
+    } else pedirAcaoDescoberta('carregar');
 }
 
 ['anterior', 'adicionar', 'proximo'].forEach(function (acao) {
@@ -200,3 +226,6 @@ movimentoReduzidoDescoberta.addEventListener('change', function () {
 });
 window.addEventListener('pagehide', limparAnimacaoDescoberta);
 renderizarDescoberta(null);
+
+window.addEventListener('pageshow', function (evento) { if (evento.persisted) pedirAcaoDescoberta('carregar'); });
+pedirAcaoDescoberta('carregar');

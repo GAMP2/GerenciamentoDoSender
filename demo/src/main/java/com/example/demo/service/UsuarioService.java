@@ -252,23 +252,31 @@ public class UsuarioService {
         List<UUID> comuns = proprio ? List.of() : compararInteresses(logado, perfil);
         return new PerfilResponse(perfil.getId(), perfil.getNome(), perfil.getUsername(), perfil.getBiografia(),
                 perfil.getAvatarUrl(), perfil.getBannerUrl(), perfil.getMusicaTitulo(), perfil.getMusicaArtista(),
-                perfil.getMusicaCapaUrl(), perfil.getInteresses(), comuns, destaques, amizade, proprio);
+                perfil.getMusicaCapaUrl(), perfil.getInteresses(), comuns, destaques, amizade, proprio, consultarConexao(usuarioId, perfilId) == null ? null : consultarConexao(usuarioId, perfilId).getId());
+    }
+
+    public Conexao consultarConexao(UUID usuarioId, UUID perfilId) {
+        List<Conexao> conexoes = conexaoRepository.listarEntreUsuarios(usuarioId, perfilId, TipoConexao.AMIZADE);
+        for (Conexao conexao : conexoes) {
+            if (conexao.getStatus() == StatusConexao.ATIVA) return conexao;
+        }
+        for (Conexao conexao : conexoes) {
+            if (conexao.getStatus() == StatusConexao.PENDENTE) return conexao;
+        }
+        return null;
     }
 
     private String consultarAmizade(UUID usuarioId, UUID perfilId) {
-        for (Conexao conexao : conexaoRepository.listarPorUsuarioEStatus(usuarioId, StatusConexao.ATIVA)) {
-            if (conexao.getTipo() == TipoConexao.AMIZADE && envolvePerfil(conexao, perfilId)) return "amigos";
-        }
-        for (Conexao conexao : conexaoRepository.listarPorUsuarioEStatus(usuarioId, StatusConexao.PENDENTE)) {
-            if (conexao.getTipo() == TipoConexao.AMIZADE && envolvePerfil(conexao, perfilId)) {
-                return conexao.getUsuarioA().getId().equals(usuarioId) ? "enviada" : "recebida";
-            }
-        }
-        return "nenhuma";
+        Conexao conexao = consultarConexao(usuarioId, perfilId);
+        if (conexao == null) return "nenhuma";
+        if (conexao.getStatus() == StatusConexao.ATIVA) return "amigos";
+        if (conexao.getUsuarioA().getId().equals(usuarioId)) return "enviada";
+        return "recebida";
     }
 
-    private boolean envolvePerfil(Conexao conexao, UUID perfilId) {
-        return conexao.getUsuarioA().getId().equals(perfilId) || conexao.getUsuarioB().getId().equals(perfilId);
+    private boolean perfilVisivel(UUID usuarioId, Usuario perfil) {
+        if (estaBloqueadoEntreSi(usuarioId, perfil.getId())) return false;
+        return !Boolean.TRUE.equals(perfil.getPerfilPrivado()) || "amigos".equals(consultarAmizade(usuarioId, perfil.getId()));
     }
 
     // A mesma comparação por UUID atende ao feed original e ao perfil visitante.
@@ -397,11 +405,13 @@ public class UsuarioService {
     }
 
     // Gerar Feed de Recomendação ordenado por interesses em comum (ignorando bloqueados)
+    @Transactional(readOnly = true)
     public List<PerfilFeedResponse> gerarFeed(UUID usuarioId) {
         Usuario logado = buscarEntidade(usuarioId);
 
         return usuarioRepository.findByDeletadoEmIsNullAndOcultoFeedFalseAndIdNot(usuarioId).stream()
-                .filter(outro -> !estaBloqueadoEntreSi(usuarioId, outro.getId()))
+                .filter(outro -> perfilVisivel(usuarioId, outro))
+                .filter(outro -> !"amigos".equals(consultarAmizade(usuarioId, outro.getId())))
                 .map(outro -> {
                     int idade = Period.between(outro.getDtNasc(), LocalDate.now()).getYears();
 
@@ -425,7 +435,8 @@ public class UsuarioService {
                             outro.getMusicaCapaUrl(),
                             outro.getInteresses(),
                             emComum,
-                            emComum.size()
+                            emComum.size(),
+                            consultarAmizade(usuarioId, outro.getId())
                     );
                 })
                 .sorted((a, b) -> Integer.compare(b.totalEmComum(), a.totalEmComum()))
@@ -440,6 +451,20 @@ public class UsuarioService {
                 .stream()
                 .map(usuarioMapper::toResponse)
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<PerfilResponse> buscarPorUsername(String username, UUID usuarioId) {
+        String termo = username.trim();
+        if (termo.startsWith("@")) termo = termo.substring(1);
+        if (termo.length() > 50) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Confira o nome de usuário.");
+        List<PerfilResponse> encontrados = new ArrayList<>();
+        for (Usuario usuario : usuarioRepository.findByUsernameContainingIgnoreCaseAndDeletadoEmIsNull(termo)) {
+            if (!usuario.getId().equals(usuarioId) && perfilVisivel(usuarioId, usuario)) {
+                encontrados.add(consultarPerfil(usuarioId, usuario.getId()));
+            }
+        }
+        return encontrados;
     }
 
     // Atualiza status online, "visto por último" e indicador de digitação

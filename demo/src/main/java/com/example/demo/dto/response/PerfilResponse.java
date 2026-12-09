@@ -11,5 +11,5 @@ public record PerfilResponse(
         String avatarUrl, String bannerUrl, String musicaTitulo,
         String musicaArtista, String musicaCapaUrl, Set<Interesses> interesses,
         List<UUID> interessesEmComum, List<DestaqueResponse> destaques,
-        String amizade, boolean proprio
+        String amizade, boolean proprio, UUID conexaoId
 ) {}

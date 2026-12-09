@@ -73,7 +73,26 @@ function mostrarEstadoSolicitacoes(estado, mensagem, pedido) {
 
 // Adaptar somente após acordo de API. Não há requisição, endpoint ou sucesso local.
 function solicitarAcaoSolicitacoes(acao, dados, pedido) {
+    if (acao === 'buscar') { buscarUsuarioSolicitacoes(dados.usuario, pedido); return; }
     mostrarEstadoSolicitacoes('erro', 'Não foi possível concluir. Tente novamente.', pedido);
+}
+
+async function buscarUsuarioSolicitacoes(usuario, pedido) {
+    try {
+        const perfis = await api.buscarUsuario(usuario);
+        if (!respostaSolicitacoesAtual(pedido)) return;
+        const nome = usuario.replace(/^@/, '').toLocaleLowerCase('pt-BR');
+        const perfil = perfis.find(function (pessoa) { return pessoa.username.toLocaleLowerCase('pt-BR') === nome; });
+        if (!perfil) { mostrarResultadoBuscaSolicitacoes('indisponivel', null, pedido); return; }
+        mostrarResultadoBuscaSolicitacoes('encontrado', {
+            perfil: { id: perfil.id, nome: perfil.nome, usuario: '@' + perfil.username, foto: perfil.avatarUrl },
+            amizade: perfil.amizade, conexaoId: perfil.conexaoId
+        }, pedido);
+    } catch (erro) {
+        if (!respostaSolicitacoesAtual(pedido)) return;
+        if (erro.status === 401) { location.replace('../../index.html'); return; }
+        mostrarEstadoSolicitacoes('erro', erro.message, pedido);
+    }
 }
 
 function pedirAcaoSolicitacoes(acao, alvo = null, origem = null) {

@@ -3,6 +3,7 @@ package com.example.demo.repository;
 import com.example.demo.entity.Conexao;
 import com.example.demo.entity.Usuario;
 import com.example.demo.entity.enums.StatusConexao;
+import com.example.demo.entity.enums.TipoConexao;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -20,6 +21,9 @@ public interface ConexaoRepository extends JpaRepository<Conexao, UUID> {
 
     @Query("SELECT c FROM Conexao c WHERE (c.usuarioA = :u1 AND c.usuarioB = :u2) OR (c.usuarioA = :u2 AND c.usuarioB = :u1)")
     Optional<Conexao> buscarEntreUsuarios(@Param("u1") Usuario u1, @Param("u2") Usuario u2);
+
+    @Query("SELECT c FROM Conexao c WHERE ((c.usuarioA.id = :a AND c.usuarioB.id = :b) OR (c.usuarioA.id = :b AND c.usuarioB.id = :a)) AND c.tipo = :tipo ORDER BY c.criadoEm DESC")
+    List<Conexao> listarEntreUsuarios(@Param("a") UUID a, @Param("b") UUID b, @Param("tipo") TipoConexao tipo);
 
     // Lista conexões ativas (amigos ou matches) do usuário
     @Query("SELECT c FROM Conexao c WHERE (c.usuarioA.id = :usuarioId OR c.usuarioB.id = :usuarioId) AND c.status = :status")
