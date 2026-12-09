@@ -7,6 +7,7 @@
         <link rel="stylesheet" href="../styles/global.css">
         <link rel="stylesheet" href="../styles/autenticacao.css">
         <script src="../scripts/tema.js"></script>
+        <script src="../scripts/api.js" defer></script>
         <script src="../scripts/autenticacao.js" defer></script>
     </head>
     <body class="autenticacao pagina-autenticacao pagina-onboarding">
@@ -21,13 +22,13 @@
                 <div class="grupo-campo">
                     <label class="rotulo" for="nickname">Digite seu nickname</label>
                     <div class="borda">
-                        <input type="text" id="nickname" name="nickname" placeholder="Nickname"  autocomplete="nickname" required>
+                        <input type="text" id="nickname" name="nickname" minlength="3" maxlength="50" placeholder="Nickname"  autocomplete="nickname" required>
                     </div>
                 </div>
                 <div class="grupo-campo">
                     <label class="rotulo" for="nomeUsuario">Como deseja ser chamado?</label>
                     <div class="borda">
-                        <input type="text" id="nomeUsuario" name="nomeUsuario" placeholder="Nome de usuário"  required>
+                        <input type="text" id="nomeUsuario" name="nomeUsuario" maxlength="150" placeholder="Nome de usuário"  required>
                     </div>
                 </div>
                 <div class="grupo-campo">

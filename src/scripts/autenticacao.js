@@ -8,6 +8,15 @@ const digitos = Array.from(document.querySelectorAll('.digito input'));
 const nascimento = document.getElementById('dataNascimento');
 let intervaloReenvio;
 let pedidoAutenticacao = 0;
+let cadastroCarregado = true;
+const paginasCadastro = {
+    cadastro: 'cadastro.html',
+    verificacaoCadastro: 'codigo-email_cadastro.html',
+    dadosPerfil: 'paracomecar.html',
+    dadosPessoais: 'faltapouco.html',
+    interessesPerfil: 'interesses.html',
+    concluido: 'bemvindo.html'
+};
 
 // Mostrar e ocultar cada senha sem alterar seu valor.
 document.querySelectorAll('.olho').forEach(function (botao) {
@@ -99,7 +108,7 @@ function camposPreenchidos() {
 function atualizarBotao() {
     if (!formulario) return;
     const botao = formulario.querySelector('button[type="submit"]');
-    if (botao) botao.disabled = formulario.getAttribute('aria-busy') === 'true' || !camposPreenchidos();
+    if (botao) botao.disabled = formulario.getAttribute('aria-busy') === 'true' || !cadastroCarregado || !camposPreenchidos();
 }
 
 function atualizarErros() {
@@ -132,7 +141,7 @@ function coletarDadosAutenticacao() {
     delete dados.confirmarSenha;
     delete dados.pesquisa;
     digitos.forEach(function (campo) { delete dados[campo.name]; });
-    if (formulario.id === 'interessesPerfil') dados.interesses = coletarInteresses(formulario);
+    if (formulario.id === 'interessesPerfil') dados.interesses = coletarIdsInteressesCadastro();
     return dados;
 }
 
@@ -147,6 +156,41 @@ async function solicitarAcaoAutenticacao(acao, dados, pedido) {
             }
             senha.value = '';
             location.assign('./src/pages/tela-inicial.html');
+        } catch (erro) {
+            mostrarEstadoAutenticacao('erro', erro.message, pedido);
+        }
+        return;
+    }
+    if (paginasCadastro[acao] || (acao === 'reenviar' && formulario?.id === 'verificacaoCadastro')) {
+        try {
+            let resposta;
+            if (acao === 'cadastro') {
+                resposta = await api.iniciarCadastro(dados);
+                if (!resposta || resposta.codigoEnviado !== true) throw new Error('Não foi possível enviar o e-mail. Tente novamente.');
+                if (pedido === pedidoAutenticacao) location.assign(paginasCadastro.verificacaoCadastro);
+            } else if (acao === 'verificacaoCadastro') {
+                resposta = await api.verificarEmailCadastro(dados.codigo);
+                if (!resposta || resposta.emailConfirmado !== true) throw new Error('Confirme seu e-mail para continuar.');
+                if (pedido === pedidoAutenticacao) location.assign(paginasCadastro.dadosPerfil);
+            } else if (acao === 'dadosPerfil') {
+                resposta = await api.salvarPerfilCadastro(dados);
+                if (!resposta || resposta.emailConfirmado !== true) throw new Error('Confirme seu e-mail para continuar.');
+                if (pedido === pedidoAutenticacao) location.assign(paginasCadastro.dadosPessoais);
+            } else if (acao === 'dadosPessoais') {
+                resposta = await api.salvarPessoaisCadastro(dados);
+                if (!resposta || resposta.emailConfirmado !== true) throw new Error('Confirme seu e-mail para continuar.');
+                if (pedido === pedidoAutenticacao) location.assign(paginasCadastro.interessesPerfil);
+            } else if (acao === 'interessesPerfil') {
+                resposta = await api.concluirCadastro(dados.interesses);
+                const sessao = await api.consultarSessao();
+                if (!resposta || resposta.verificado !== true || typeof resposta.id !== 'string' || !sessao || resposta.id !== sessao.id) throw new Error('Não foi possível concluir o cadastro. Tente novamente.');
+                if (pedido === pedidoAutenticacao) location.assign(paginasCadastro.concluido);
+            } else if (acao === 'reenviar') {
+                resposta = await api.reenviarEmailCadastro();
+                if (!resposta || resposta.codigoEnviado !== true) throw new Error('Não foi possível enviar o e-mail. Tente novamente.');
+                mostrarEstadoAutenticacao('pronto', 'Enviamos um novo código para seu e-mail.', pedido);
+                iniciarEsperaReenvio(resposta.reenviarEm);
+            }
         } catch (erro) {
             mostrarEstadoAutenticacao('erro', erro.message, pedido);
         }
@@ -182,6 +226,7 @@ function iniciarEsperaReenvio(segundos) {
 
 if (nascimento) {
     const hoje = new Date();
+    hoje.setDate(hoje.getDate() - 1);
     nascimento.max = hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0') + '-' + String(hoje.getDate()).padStart(2, '0');
 }
 
@@ -229,3 +274,116 @@ window.addEventListener('pagehide', function () {
     ++pedidoAutenticacao;
     clearInterval(intervaloReenvio);
 });
+
+function coletarIdsInteressesCadastro() {
+    const ids = [];
+    formulario.querySelectorAll('.interesse.selecionado').forEach(function (botao) {
+        if (botao.dataset.id) ids.push(botao.dataset.id);
+    });
+    return ids;
+}
+
+function preencherCampoCadastro(id, valor) {
+    const campo = document.getElementById(id);
+    if (campo && valor != null) campo.value = valor;
+}
+
+function redirecionarCadastro(etapa) {
+    const pagina = paginasCadastro[etapa];
+    if (typeof pagina === 'string') location.replace(pagina);
+}
+
+async function carregarCatalogoCadastro(estado) {
+    const catalogo = await api.carregarInteressesCadastro();
+    if (!Array.isArray(catalogo)) throw new Error('Não foi possível carregar os interesses. Tente novamente.');
+    const botoes = Array.from(formulario.querySelectorAll('.interesse'));
+    botoes.forEach(function (botao) { botao.hidden = true; botao.disabled = true; botao.classList.remove('selecionado'); });
+    let novaLinha;
+    catalogo.forEach(function (interesse) {
+        if (!interesse || typeof interesse.id !== 'string' || typeof interesse.nome !== 'string') {
+            throw new Error('Não foi possível carregar os interesses. Tente novamente.');
+        }
+        let botao = botoes.find(function (item) { return item.textContent.trim() === interesse.nome; });
+        if (!botao) {
+            if (!novaLinha || novaLinha.children.length === 4) {
+                novaLinha = document.createElement('div');
+                novaLinha.className = 'linha-interesses';
+                formulario.querySelector('.interesses').appendChild(novaLinha);
+            }
+            botao = document.createElement('button');
+            botao.type = 'button';
+            botao.className = 'interesse';
+            botao.textContent = interesse.nome;
+            novaLinha.appendChild(botao);
+        }
+        botao.dataset.id = interesse.id;
+        botao.hidden = false;
+        botao.disabled = false;
+        botao.classList.toggle('selecionado', Array.isArray(estado.interesses) && estado.interesses.includes(interesse.id));
+    });
+    formulario.querySelectorAll('.linha-interesses').forEach(function (linha) {
+        linha.hidden = !Array.from(linha.children).some(function (botao) { return !botao.hidden; });
+    });
+    const vazio = document.getElementById('sem-interesses');
+    vazio.textContent = 'Nenhum interesse disponível no momento.';
+    vazio.hidden = catalogo.length > 0;
+    prepararInteresses(formulario);
+}
+
+async function carregarEtapaCadastro() {
+    cadastroCarregado = false;
+    mostrarEstadoAutenticacao('carregando', 'Carregando…');
+    try {
+        const estado = await api.consultarCadastro();
+        if (!estado || typeof paginasCadastro[estado.etapa] !== 'string') throw new Error('Não foi possível carregar o cadastro. Tente novamente.');
+        const etapa = formulario?.id;
+        if (estado.etapa === 'concluido' && etapa) { redirecionarCadastro('concluido'); return; }
+        if (etapa && etapa !== 'cadastro') {
+            if (estado.etapa === 'cadastro') { redirecionarCadastro('cadastro'); return; }
+            if (etapa !== 'verificacaoCadastro' && estado.emailConfirmado !== true) { redirecionarCadastro('verificacaoCadastro'); return; }
+            if (etapa === 'verificacaoCadastro' && estado.emailConfirmado === true) { redirecionarCadastro(estado.etapa); return; }
+            if (etapa === 'dadosPessoais' && !estado.nome) { redirecionarCadastro('dadosPerfil'); return; }
+            if (etapa === 'interessesPerfil' && (!estado.nomeCompleto || !estado.dtNasc)) { redirecionarCadastro('dadosPessoais'); return; }
+        }
+        preencherCampoCadastro('email', estado.email);
+        preencherCampoCadastro('telefone', estado.telefone);
+        preencherCampoCadastro('nickname', estado.username);
+        preencherCampoCadastro('nomeUsuario', estado.nome);
+        preencherCampoCadastro('genero', estado.genero);
+        preencherCampoCadastro('nomeCompleto', estado.nomeCompleto);
+        preencherCampoCadastro('dataNascimento', estado.dtNasc);
+        if (etapa === 'verificacaoCadastro') {
+            document.getElementById('destinatario').textContent = estado.codigoEnviado
+                ? 'Informe o código enviado para ' + estado.email + '.'
+                : 'Solicite um código para confirmar seu e-mail.';
+            if (estado.codigoEnviado) iniciarEsperaReenvio(estado.reenviarEm);
+        }
+        if (etapa === 'interessesPerfil') await carregarCatalogoCadastro(estado);
+        if (!formulario && document.getElementById('estado-feed')) {
+            if (estado.etapa !== 'concluido') { redirecionarCadastro(estado.etapa); return; }
+            const sessao = await api.consultarSessao();
+            if (!sessao || typeof estado.usuarioId !== 'string' || sessao.id !== estado.usuarioId) throw new Error('Entre na sua conta para continuar.');
+            document.getElementById('estado-feed').textContent = 'Seu cadastro foi concluído.';
+        }
+        cadastroCarregado = true;
+        mostrarEstadoAutenticacao('pronto', '');
+        validarCampos();
+        atualizarBotao();
+    } catch (erro) {
+        mostrarEstadoAutenticacao('erro', erro.message);
+        const aviso = document.querySelector('.aviso');
+        if (aviso) {
+            const botao = document.createElement('button');
+            botao.type = 'button';
+            botao.className = 'link-suporte';
+            botao.textContent = 'Tentar novamente';
+            botao.addEventListener('click', carregarEtapaCadastro);
+            aviso.appendChild(document.createTextNode(' '));
+            aviso.appendChild(botao);
+        }
+    }
+}
+
+if ((formulario && paginasCadastro[formulario.id]) || document.getElementById('estado-feed')) {
+    carregarEtapaCadastro();
+}

@@ -38,7 +38,7 @@ function prepararInteresses(raiz = document) {
             const texto = normalizarPesquisa(pesquisa.value);
             let visiveis = 0;
             interesses.forEach(function (botao) {
-                botao.hidden = !normalizarPesquisa(botao.textContent).includes(texto);
+                botao.hidden = botao.disabled || !normalizarPesquisa(botao.textContent).includes(texto);
                 if (!botao.hidden) visiveis++;
             });
             raiz.querySelectorAll('.linha-interesses').forEach(function (linha) {
@@ -56,4 +56,4 @@ function coletarInteresses(raiz = document) {
     });
 }
 
-prepararInteresses();
+if (!document.getElementById('interessesPerfil')) prepararInteresses();

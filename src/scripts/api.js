@@ -60,4 +60,53 @@ function sairApi() {
     return requisitarApi('/auth/logout', 'POST');
 }
 
-const api = { entrar: entrarApi, consultarSessao: consultarSessaoApi, sair: sairApi };
+function iniciarCadastroApi(dados) {
+    return requisitarApi('/usuarios/cadastro', 'POST', { email: dados.email.trim(), telefone: dados.telefone.trim(), senha: dados.senha });
+}
+
+function consultarCadastroApi() {
+    return requisitarApi('/usuarios/cadastro');
+}
+
+function verificarEmailCadastroApi(codigo) {
+    return requisitarApi('/usuarios/cadastro/verificar', 'POST', { codigo: codigo });
+}
+
+function reenviarEmailCadastroApi() {
+    return requisitarApi('/usuarios/cadastro/reenviar', 'POST');
+}
+
+function salvarPerfilCadastroApi(dados) {
+    return requisitarApi('/usuarios/cadastro/perfil', 'POST', {
+        username: dados.nickname.trim(), nome: dados.nomeUsuario.trim(), genero: dados.genero
+    });
+}
+
+function salvarPessoaisCadastroApi(dados) {
+    return requisitarApi('/usuarios/cadastro/pessoais', 'POST', {
+        nomeCompleto: dados.nomeCompleto.trim(), dtNasc: dados.dataNascimento
+    });
+}
+
+function carregarInteressesCadastroApi() {
+    return requisitarApi('/interesses');
+}
+
+async function concluirCadastroApi(interesses) {
+    await requisitarApi('/usuarios/cadastro/interesses', 'POST', interesses);
+    return requisitarApi('/usuarios', 'POST');
+}
+
+const api = {
+    entrar: entrarApi,
+    consultarSessao: consultarSessaoApi,
+    sair: sairApi,
+    iniciarCadastro: iniciarCadastroApi,
+    consultarCadastro: consultarCadastroApi,
+    verificarEmailCadastro: verificarEmailCadastroApi,
+    reenviarEmailCadastro: reenviarEmailCadastroApi,
+    salvarPerfilCadastro: salvarPerfilCadastroApi,
+    salvarPessoaisCadastro: salvarPessoaisCadastroApi,
+    carregarInteressesCadastro: carregarInteressesCadastroApi,
+    concluirCadastro: concluirCadastroApi
+};
