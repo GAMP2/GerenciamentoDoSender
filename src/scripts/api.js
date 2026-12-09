@@ -152,7 +152,30 @@ async function carregarSolicitacoesApi() {
     return { recebidas: listas[0].map(adaptarConexaoApi), enviadas: listas[1].map(adaptarConexaoApi) };
 }
 
+async function bloquearUsuarioApi(perfilId) {
+    const sessao = await consultarSessaoApi();
+    const resposta = await requisitarApi('/bloqueios', 'POST', { idBloqueador: sessao.id, idBloqueado: perfilId });
+    if (resposta.idBloqueador !== sessao.id || resposta.idBloqueado !== perfilId) throw new Error('Atualize a tela para conferir o bloqueio.');
+    notificarRelacoesApi();
+    return resposta;
+}
+
+async function carregarBloqueadosApi(usuarioId) {
+    const resposta = await requisitarApi('/bloqueios/usuario/' + encodeURIComponent(usuarioId));
+    return resposta.map(function (bloqueio) {
+        return { id: bloqueio.idBloqueado, nome: bloqueio.nome, usuario: '@' + bloqueio.username, foto: bloqueio.avatarUrl };
+    });
+}
+
+async function desbloquearUsuarioApi(usuarioId, perfilId) {
+    await requisitarApi('/bloqueios?idBloqueador=' + encodeURIComponent(usuarioId) + '&idBloqueado=' + encodeURIComponent(perfilId), 'DELETE');
+    notificarRelacoesApi();
+}
+
 const api = {
+    bloquearUsuario: bloquearUsuarioApi,
+    carregarBloqueados: carregarBloqueadosApi,
+    desbloquearUsuario: desbloquearUsuarioApi,
     enviarSolicitacao: enviarSolicitacaoApi,
     responderSolicitacao: responderSolicitacaoApi,
     carregarSolicitacoes: carregarSolicitacoesApi,

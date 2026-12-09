@@ -302,6 +302,12 @@ async function solicitarAcaoConfiguracoes(acao, dados, contexto) {
                 usuarioId: sessao.id, foto: sessao.avatarUrl,
                 conta: { email: sessao.email, verificado: sessao.verificado }
             }, contexto);
+        } else if (acao === 'bloqueados') {
+            const usuarios = await api.carregarBloqueados(contexto.usuarioId);
+            carregarBloqueadosConfiguracoes(usuarios, contexto);
+        } else if (acao === 'desbloquear') {
+            await api.desbloquearUsuario(contexto.usuarioId, dados.bloqueadoId);
+            confirmarAcaoConfiguracoes(contexto, { usuarioId: contexto.usuarioId, confirmado: true, bloqueadoId: dados.bloqueadoId });
         } else if (acao === 'sair') {
             const sessao = await api.consultarSessao();
             if (!contextoAtualConfiguracoes(contexto)) return;
@@ -488,3 +494,10 @@ window.addEventListener('pageshow', function (evento) {
 renderizarConfiguracoes();
 
 pedirConfiguracoes();
+
+window.addEventListener('storage', function (evento) {
+    if (evento.key === 'senderRelacoesAtualizadas' && modoFuncionalConfiguracoes() && !operacaoConfiguracoes) {
+        bloqueadosConfiguracoes = null;
+        if (tipoModalConfiguracoes === 'bloqueados' && modalConfiguracoes.open) pedirBloqueadosConfiguracoes();
+    }
+});

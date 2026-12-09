@@ -90,7 +90,7 @@ function possuiEdicaoNaoTextualPerfil(dados, arquivos) {
 
 async function solicitarAcaoPerfil(acao, dados, arquivos = null) {
     if (document.body.dataset.modo === 'findlove') return;
-    if (!['carregar', 'salvar', 'adicionar', 'aceitar', 'recusar', 'cancelar-solicitacao', 'desfazer-amizade'].includes(acao)) {
+    if (!['carregar', 'salvar', 'adicionar', 'aceitar', 'recusar', 'cancelar-solicitacao', 'desfazer-amizade', 'bloquear'].includes(acao)) {
         mostrarEstadoPerfil('erro', 'Esta ação ainda não está disponível.');
         return;
     }
@@ -103,7 +103,16 @@ async function solicitarAcaoPerfil(acao, dados, arquivos = null) {
     try {
         let resposta;
         let comparado = null;
-        if (['adicionar', 'aceitar', 'recusar', 'cancelar-solicitacao', 'desfazer-amizade'].includes(acao)) {
+        if (['adicionar', 'aceitar', 'recusar', 'cancelar-solicitacao', 'desfazer-amizade', 'bloquear'].includes(acao)) {
+            if (acao === 'bloquear') {
+                await api.bloquearUsuario(dados.id);
+                if (pedido !== pedidoPerfil || document.body.dataset.modo === 'findlove') return;
+                if (modalPerfil.open) fecharModalPerfil();
+                fecharMenuPerfil();
+                renderizarPerfil(null, null);
+                mostrarEstadoPerfil('pronto', 'Usuário bloqueado.');
+                return;
+            }
             if (acao === 'adicionar') await api.enviarSolicitacao(dados.id);
             else {
                 const operacao = acao === 'cancelar-solicitacao' ? 'cancelar' : acao;
@@ -150,6 +159,11 @@ async function solicitarAcaoPerfil(acao, dados, arquivos = null) {
             document.getElementById('formulario-perfil')?.setAttribute('hidden', '');
             location.replace('../../index.html');
             return;
+        }
+        if (visitantePerfil && [403, 404].includes(erro.status)) {
+            if (modalPerfil.open) fecharModalPerfil();
+            fecharMenuPerfil();
+            renderizarPerfil(null, null);
         }
         mostrarEstadoPerfil('erro', erro.message);
         document.getElementById('recarregar-perfil').hidden = acao === 'salvar';

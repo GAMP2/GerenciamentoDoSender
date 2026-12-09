@@ -12,7 +12,10 @@ public class BloqueioMapper {
                 bloqueio.getUsuarioBloqueador().getId(),
                 bloqueio.getUsuarioBloqueado().getId(),
                 bloqueio.getMotivo(),
-                bloqueio.getCriadoEm()
+                bloqueio.getCriadoEm(),
+                bloqueio.getUsuarioBloqueado().getNome(),
+                bloqueio.getUsuarioBloqueado().getUsername(),
+                bloqueio.getUsuarioBloqueado().getAvatarUrl()
         );
     }
 }

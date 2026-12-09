@@ -8,5 +8,6 @@ public record BloqueioResponse(
         UUID idBloqueador,
         UUID idBloqueado,
         String motivo,
-        LocalDateTime criadoEm
+        LocalDateTime criadoEm,
+        String nome, String username, String avatarUrl
 ) {}

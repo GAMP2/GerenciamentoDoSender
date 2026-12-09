@@ -6,6 +6,7 @@ let abaSolicitacoes = 'recebidas';
 let resultadoBuscaSolicitacoes = null;
 let pedidoSolicitacoes = 0;
 let operacaoSolicitacoes = null;
+let atualizandoRelacoesSolicitacoes = false;
 let confirmacaoSolicitacoes = null;
 let origemModalSolicitacoes;
 const temporizadoresSolicitacoes = new Set();
@@ -371,12 +372,13 @@ movimentoReduzidoSolicitacoes.addEventListener('change', function () {
 carregarSolicitacoes(null);
 
 async function atualizarRelacoesSolicitacoes() {
-    if (!respostaSolicitacoesAtual() || operacaoSolicitacoes || modalSolicitacoes.open || document.visibilityState !== 'visible') return;
+    if (!respostaSolicitacoesAtual() || operacaoSolicitacoes || atualizandoRelacoesSolicitacoes || modalSolicitacoes.open || document.visibilityState !== 'visible') return;
     if (abaSolicitacoes === 'buscar') {
         if (resultadoBuscaSolicitacoes && /^@[\p{L}\p{N}_.]+$/u.test(campoBuscaSolicitacoes.value.trim())) pedirAcaoSolicitacoes('buscar');
         return;
     }
     const pedido = pedidoSolicitacoes;
+    atualizandoRelacoesSolicitacoes = true;
     try {
         const listas = await api.carregarSolicitacoes();
         if (!operacaoSolicitacoes && !modalSolicitacoes.open) carregarSolicitacoes(listas, pedido);
@@ -384,10 +386,23 @@ async function atualizarRelacoesSolicitacoes() {
         if (!respostaSolicitacoesAtual(pedido) || operacaoSolicitacoes) return;
         if (erro.status === 401) { location.replace('../../index.html'); return; }
         mostrarEstadoSolicitacoes('erro', erro.message, pedido);
-    }
+    } finally { atualizandoRelacoesSolicitacoes = false; }
 }
 window.addEventListener('focus', atualizarRelacoesSolicitacoes);
-window.addEventListener('pageshow', function (evento) { if (evento.persisted) pedirAcaoSolicitacoes('carregar'); });
+window.addEventListener('pageshow', function (evento) {
+    if (!evento.persisted) return;
+    if (abaSolicitacoes === 'buscar') mostrarResultadoBuscaSolicitacoes('inicial');
+    pedirAcaoSolicitacoes('carregar');
+});
 window.addEventListener('storage', function (evento) { if (evento.key === 'senderRelacoesAtualizadas') atualizarRelacoesSolicitacoes(); });
 setInterval(atualizarRelacoesSolicitacoes, 10000);
 pedirAcaoSolicitacoes('carregar');
+
+window.addEventListener('pagehide', function () {
+    invalidarPedidoSolicitacoes();
+    listasSolicitacoes = { recebidas: null, enviadas: null };
+    resultadoBuscaSolicitacoes = null;
+    document.getElementById('lista-solicitacoes').replaceChildren();
+    document.getElementById('resultado-busca').replaceChildren();
+    if (modalSolicitacoes.open) fecharConfirmacaoSolicitacao();
+});

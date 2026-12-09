@@ -244,3 +244,13 @@ function atualizarRelacoesDescoberta() {
 }
 window.addEventListener('focus', atualizarRelacoesDescoberta);
 window.addEventListener('storage', function (evento) { if (evento.key === 'senderRelacoesAtualizadas') atualizarRelacoesDescoberta(); });
+
+window.addEventListener('pagehide', function () {
+    ++pedidoDescoberta;
+    perfisDescoberta = [];
+    dadosDescoberta = null;
+    if (document.body.dataset.modo === 'friendship') {
+        cartaoDescoberta.hidden = true;
+        molduraDescoberta.setAttribute('aria-busy', 'false');
+    }
+});

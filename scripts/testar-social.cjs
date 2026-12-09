@@ -100,14 +100,83 @@ async function amizades(a, b, c) {
         }
     }
 }
+function sqlLocal(comando) {
+    const { execFileSync } = require('node:child_process');
+    const ambiente = JSON.parse(fs.readFileSync(path.join(raiz, '.local/ambiente.json'), 'utf8').replace(/^\uFEFF/, ''));
+    return execFileSync(path.join(ambiente.mysqlBin, 'mysql.exe'), ['--defaults-file=' + path.join(raiz, '.local/mysql-admin.cnf'), '--batch', '--skip-column-names', '--execute=' + comando], { encoding: 'utf8' }).trim();
+}
+async function bloqueios(a, b, c) {
+    conferir(/^[0-9a-f-]{36}$/.test(a.id) && /^[0-9a-f-]{36}$/.test(b.id), 'IDs de teste inválidos.');
+    const antes = sqlLocal("SELECT perfil_privado+0 FROM sender_integracao.usuarios WHERE id='" + b.id + "'");
+    conferir(antes === '0' || antes === '1', 'Preferência original não encontrada.');
+    const listaA = (await pedir(a, '/bloqueios/usuario/' + a.id)).dados;
+    const listaB = (await pedir(b, '/bloqueios/usuario/' + b.id)).dados;
+    conferir(!listaA.some(item => item.idBloqueado === b.id) && !listaB.some(item => item.idBloqueado === a.id), 'Use contas sem bloqueio prévio.');
+    let conexao;
+    const desbloquearA = '/bloqueios?idBloqueador=' + a.id + '&idBloqueado=' + b.id;
+    const desbloquearB = '/bloqueios?idBloqueador=' + b.id + '&idBloqueado=' + a.id;
+    try {
+        conferir((await pedir(null, '/bloqueios/usuario/' + a.id)).status === 401, 'Lista bloqueada anônima permitida.');
+        conferir((await pedir(c, '/bloqueios/usuario/' + a.id)).status === 403, 'Lista de bloqueios alheia permitida.');
+        conferir((await pedir(a, '/bloqueios', 'POST', { idBloqueador: b.id, idBloqueado: c.id })).status === 403, 'Bloqueador forjado permitido.');
+        conferir((await pedir(a, '/bloqueios', 'POST', { idBloqueador: a.id, idBloqueado: a.id })).status === 400, 'Auto-bloqueio permitido.');
+        // Somente preparação reversível de uma preferência em conta fictícia no MySQL local.
+        // Não afirma integração da tela de privacidade, que permanece fora deste recorte.
+        sqlLocal("UPDATE sender_integracao.usuarios SET perfil_privado=1 WHERE id='" + b.id + "'");
+        conferir((await pedir(a, '/usuarios/' + b.id)).status === 403, 'Perfil privado visível sem amizade.');
+        conferir(!(await pedir(a, '/usuarios/' + a.id + '/feed')).dados.some(item => item.id === b.id), 'Feed expôs perfil privado.');
+        conferir(!(await pedir(a, '/usuarios/buscar?username=@' + contas.b.username)).dados.some(item => item.id === b.id), 'Busca expôs perfil privado.');
+        conferir((await pedir(b, '/usuarios/perfil')).status === 200, 'Dono não acessou o próprio perfil privado.');
+        conexao = (await pedir(a, '/conexoes/solicitar?usuarioBId=' + b.id, 'POST')).dados;
+        conferir((await pedir(b, '/conexoes/' + conexao.id + '/aceitar', 'PATCH')).status === 200, 'Não aceitou convite real.');
+        conferir((await pedir(a, '/usuarios/' + b.id)).status === 200, 'Amigo não acessou perfil privado.');
+        const bloqueio = await pedir(a, '/bloqueios', 'POST', { idBloqueador: a.id, idBloqueado: b.id });
+        conferir(bloqueio.status === 201 && bloqueio.dados.idBloqueado === b.id && bloqueio.dados.nome, 'Bloqueio real não persistiu.');
+        conferir((await pedir(a, '/bloqueios', 'POST', { idBloqueador: a.id, idBloqueado: b.id })).status === 409, 'Bloqueio duplicado foi sucesso.');
+        for (const [cliente, outro, username] of [[a, b, contas.b.username], [b, a, contas.a.username]]) {
+            conferir((await pedir(cliente, '/usuarios/' + outro.id)).status === 403, 'Bloqueio não protegeu leitura bilateral.');
+            conferir(!(await pedir(cliente, '/usuarios/' + cliente.id + '/feed')).dados.some(item => item.id === outro.id), 'Feed ignorou bloqueio bilateral.');
+            conferir(!(await pedir(cliente, '/usuarios/buscar?username=@' + username)).dados.some(item => item.id === outro.id), 'Busca ignorou bloqueio bilateral.');
+            conferir((await pedir(cliente, '/conexoes/solicitar?usuarioBId=' + outro.id, 'POST')).status === 403, 'Novo convite permitido entre bloqueados.');
+            conferir(!(await pedir(cliente, '/conexoes/ativas/' + cliente.id)).dados.some(item => item.id === conexao.id), 'Amizade bloqueada permaneceu ativa.');
+        }
+        conferir(sqlLocal("SELECT status FROM sender_integracao.conexoes WHERE id='" + conexao.id + "'") === 'ENCERRADA', 'MySQL não confirmou encerramento da amizade.');
+        conferir((await pedir(b, desbloquearA, 'DELETE')).status === 403, 'Outro usuário removeu bloqueio alheio.');
+        conferir((await pedir(a, desbloquearA, 'DELETE')).status === 204, 'Desbloqueio real falhou.');
+        conferir((await pedir(b, '/usuarios/' + a.id)).dados.amizade === 'nenhuma', 'Desbloqueio restaurou amizade.');
+        conferir((await pedir(a, '/usuarios/' + b.id)).status === 403, 'Desbloqueio ignorou privacidade.');
+        sqlLocal("UPDATE sender_integracao.usuarios SET perfil_privado=0 WHERE id='" + b.id + "'");
+        conexao = (await pedir(a, '/conexoes/solicitar?usuarioBId=' + b.id, 'POST')).dados;
+        conferir((await pedir(b, '/bloqueios', 'POST', { idBloqueador: b.id, idBloqueado: a.id })).status === 201, 'Bloqueio de quem recebeu convite falhou.');
+        conferir(!(await pedir(a, '/conexoes/pendentes/enviadas/' + a.id)).dados.some(item => item.id === conexao.id), 'Bloqueio manteve convite pendente.');
+        conferir((await pedir(a, '/bloqueios', 'POST', { idBloqueador: a.id, idBloqueado: b.id })).status === 201, 'Bloqueio independente no outro sentido falhou.');
+        conferir((await pedir(a, desbloquearA, 'DELETE')).status === 204, 'Não retirou bloqueio próprio.');
+        conferir((await pedir(a, '/conexoes/solicitar?usuarioBId=' + b.id, 'POST')).status === 403, 'Um desbloqueio removeu a proteção do outro usuário.');
+        conferir((await pedir(b, desbloquearB, 'DELETE')).status === 204, 'Não retirou bloqueio inverso.');
+        conferir((await pedir(a, '/usuarios/' + b.id)).dados.amizade === 'nenhuma', 'Convite foi restaurado após desbloqueio.');
+        const corrida = await Promise.all([
+            pedir(a, '/conexoes/solicitar?usuarioBId=' + b.id, 'POST'),
+            pedir(b, '/bloqueios', 'POST', { idBloqueador: b.id, idBloqueado: a.id })
+        ]);
+        conferir([201, 403].includes(corrida[0].status) && corrida[1].status === 201, 'Concorrência entre convite/bloqueio falhou.');
+        conferir(sqlLocal("SELECT COUNT(*) FROM sender_integracao.conexoes WHERE ((usuario_a_id='" + a.id + "' AND usuario_b_id='" + b.id + "') OR (usuario_a_id='" + b.id + "' AND usuario_b_id='" + a.id + "')) AND status IN ('ATIVA','PENDENTE')") === '0', 'Bloqueio concorrente deixou relação ativa.');
+        conferir((await pedir(b, desbloquearB, 'DELETE')).status === 204, 'Não limpou o bloqueio do teste.');
+        conferir((await pedir(b, desbloquearB, 'DELETE')).status === 404, 'Desbloqueio inexistente foi sucesso.');
+    } finally {
+        await pedir(a, desbloquearA, 'DELETE');
+        await pedir(b, desbloquearB, 'DELETE');
+        sqlLocal("UPDATE sender_integracao.usuarios SET perfil_privado=" + antes + " WHERE id='" + b.id + "'");
+    }
+}
 async function executar() {
     const a = await entrar(contas.a);
     const b = await entrar(contas.b);
     let c;
     try {
-        if (process.argv.includes('--amizades')) {
+        if (process.argv.includes('--amizades') || process.argv.includes('--bloqueios')) {
             c = await entrar(contas.c);
-            await amizades(a, b, c);
+            if (process.argv.includes('--bloqueios')) await bloqueios(a, b, c);
+            else await amizades(a, b, c);
         } else await descoberta(a, b);
         console.log(verificacoes + ' verificações sociais reais aprovadas.');
     } finally {

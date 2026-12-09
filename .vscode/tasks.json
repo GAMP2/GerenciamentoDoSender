@@ -272,6 +272,56 @@
             ],
             "problemMatcher": [],
             "group": "test"
+        },
+        {
+            "label": "Sender: testar descoberta real",
+            "type": "process",
+            "command": "node",
+            "args": [
+                "${workspaceFolder}/scripts/testar-social.cjs"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": [
+                "Sender: Spring Boot"
+            ],
+            "problemMatcher": [],
+            "group": "test"
+        },
+        {
+            "label": "Sender: testar amizades reais",
+            "type": "process",
+            "command": "node",
+            "args": [
+                "${workspaceFolder}/scripts/testar-social.cjs",
+                "--amizades"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": [
+                "Sender: Spring Boot"
+            ],
+            "problemMatcher": [],
+            "group": "test"
+        },
+        {
+            "label": "Sender: testar bloqueios reais",
+            "type": "process",
+            "command": "node",
+            "args": [
+                "${workspaceFolder}/scripts/testar-social.cjs",
+                "--bloqueios"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": [
+                "Sender: Spring Boot"
+            ],
+            "problemMatcher": [],
+            "group": "test"
         }
     ]
 }
