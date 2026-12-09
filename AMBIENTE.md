@@ -1,0 +1,53 @@
+# Sender no VS Code — ambiente local
+
+## Escopo desta etapa
+
+Front consolidado em 86505c4; back original de madu em 4059624ccc21d1cf04829811fa05be551d4bb6d4, atualizado/conferido em 09/12/2026. Proveniência em demo/ORIGEM.md. Trabalhar em pedro/integracao e preservar as branches originais. Nenhum controller/service/entidade/DTO/mapper ou método funcional foi alterado. api.js e HttpSession ainda não implementados.
+
+## Ferramentas
+
+- Windows com PowerShell 5.1 ou superior, VS Code, JDK 25, Node.js e MySQL 8.0. O wrapper Maven vem no projeto; não é necessário instalar Maven global nem IntelliJ.
+- Definir JAVA_HOME para o JDK e incluir o diretório bin do MySQL no PATH do terminal antes da preparação. Não gravar caminhos pessoais nos arquivos compartilhados. Reiniciar o terminal/editor após alterar variáveis locais.
+- Instalar as recomendações de .vscode/extensions.json: Extension Pack for Java e Spring Boot Extension Pack. As tarefas usam ferramentas de terminal e não dependem do IntelliJ ou de extensões para executar.
+- Mailpit portátil oficial: [instalação](https://mailpit.axllent.org/docs/install/). Colocar mailpit.exe em .local/ferramentas ou no PATH. Não precisa de serviço do Windows. As tarefas não fazem download automático.
+
+## Preparar uma vez
+
+Abrir a raiz deste worktree no VS Code e executar **Terminal > Executar Tarefa > Sender: preparar ambiente**. A tarefa exige JDK/MySQL existentes e não instala serviços.
+
+Ela cria .local/ambiente.json com caminhos locais e senhas fictícias aleatórias e inicializa um diretório MySQL novo em .local/mysql. Esse diretório inteiro é ignorado pelo Git. Não compartilhar nem versionar configuração, dados, chaves ou logs locais. Uma preparação repetida preserva dados e credenciais; não apaga/recria a instância. Se a inicialização falhar, consultar o log antes de qualquer ação manual.
+
+## Executar
+
+| Tarefa | Finalidade |
+|---|---|
+| Sender: MySQL local | Processo isolado em 127.0.0.1:3308, sem serviço; cria os bancos vazios e usuário restrito a eles na primeira inicialização |
+| Sender: front-end | Arquivos estáticos em http://127.0.0.1:4173; sem injeção ou respostas de negócio; apenas index.html e src ficam acessíveis |
+| Sender: Spring Boot | Inicia o MySQL como dependência e executa o wrapper Maven; API local na porta 8080 |
+| Sender: Mailpit | SMTP 127.0.0.1:1025 e caixa em http://127.0.0.1:8025, sem encaminhamento para fora |
+| Sender: iniciar completo | Inicia front, Mailpit e Spring Boot/MySQL em paralelo, aguardando os marcadores de prontidão das dependências |
+| Sender: compilar | Gera o JAR, sem executar testes |
+| Sender: testes MySQL | Executa os testes originais no banco sender_testes, com MySQL local como dependência |
+
+As tarefas podem também ser executadas por powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/ambiente.ps1 -Acao Preparar (ou MySQL, Back, Compilar, Testes, Mailpit). O front usa node scripts/servidor-frontend.cjs. O parâmetro ExecutionPolicy vale somente para esse processo; não altera a política da máquina e não contorna bloqueios de Controle de Aplicativo.
+
+Encerrar as tarefas pelo VS Code (Terminal > Encerrar Tarefa), começando pelo Spring Boot, depois front/Mailpit e por último MySQL. Não encerrar processos MySQL de outras instalações. Reabrir tarefas já ativas não cria outra instância. Uma porta ocupada causa erro; não há uso automático de banco desconhecido.
+
+## Banco e configuração
+
+- Instância e diretório próprios em .local/mysql, bind apenas em 127.0.0.1 e porta 3308, sem utilizar os serviços MySQL já existentes ou seus diretórios. MySQL X desativado.
+- Bancos sender_integracao e sender_testes, conta sender_local restrita a esses schemas e senha de administrador independente. Senhas ficam somente no arquivo ignorado, sem argumentos de linha de comando.
+- application.properties utiliza loopback, credenciais obrigatórias por variáveis e driver MySQL explícito. O script fixa a configuração/URL local e injeta as credenciais no processo. Sem Aiven, fallback remoto ou H2 para validar integração. Não executar JAR sem configurar o ambiente local.
+- Hibernate ddl-auto=update gera as tabelas e relacionamentos a partir das entidades/anotações JPA originais. Não é necessário arquivo SQL externo. O SQL do script prepara apenas bancos e permissões, não a estrutura de negócio.
+- Não foram consultados dados/DDL remotos. Versão, collation, índices/constraints e alterações manuais do banco remoto permanecem desconhecidos; não impedem a geração local pelas entidades. Local: MySQL 8.0.46, utf8mb4/utf8mb4_0900_ai_ci. Não afirmar equivalência ao schema remoto.
+- Testes funcionais futuros usam exclusivamente esse back/MySQL e contas fictícias cadastradas pelos fluxos reais. O teste contextLoads confirma o contexto/JPA, não comprova cadastro, sessão, permissões, upload ou envio de e-mail. Não há mocks de negócio ou playgrounds novos.
+
+## Verificação desta preparação — 09/12/2026
+
+JDK 25.0.4.1, Node 26.13.1 e Maven Wrapper 3.9.16 verificados. Extensões Java/Spring instaladas no VS Code desta máquina; recomendações compartilhadas sem configuração pessoal. Build original concluído; Spring Boot 4.1.1 iniciado com MySQL local; 14 tabelas criadas pelo Hibernate em cada banco. Teste original contextLoads: 1 executado, sem falhas/erros. Front HTTP 200; tentativa de ler .local por HTTP recebeu 403.
+
+**Impedimento Mailpit:** versão portátil 1.34.1 obtida da publicação oficial, SHA256 conferido; execução bloqueada pelo Controle de Aplicativo do Windows. Tarefa preparada, mas SMTP/Mailpit e início completo ainda não foram validados. Não alterar/contornar a política de segurança. A inicialização independente do front/MySQL/Spring Boot funciona sem Mailpit nesta etapa, pois integração JavaMailSender ainda não existe.
+
+**Avisos existentes:** pom declara H2 duas vezes e o teste emite aviso de agente da dependência de testes; não impediram build/contexto. Preservados para revisão pontual futura, sem refatoração nesta etapa. Não houve integração funcional, seed, criação de contas da aplicação ou chamada de endpoints de negócio.
+
+Próxima etapa depende de aprovação: api.js e HttpSession, depois cadastro/onboarding e e-mail real via SMTP/JavaMailSender. SMS e Suporte adiados; FindLove estático. Preservar o visual aprovado e deixar uma revisão de polimento para o final.
