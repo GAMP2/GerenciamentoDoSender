@@ -106,7 +106,81 @@ function salvarPerfilApi(id, dados) {
     return requisitarApi('/usuarios/' + encodeURIComponent(id), 'PATCH', dados);
 }
 
+async function carregarDescobertaApi() {
+    const sessao = await consultarSessaoApi();
+    return requisitarApi('/usuarios/' + encodeURIComponent(sessao.id) + '/feed');
+}
+
+function buscarUsuarioApi(usuario) {
+    return requisitarApi('/usuarios/buscar?username=' + encodeURIComponent(usuario));
+}
+
+function adaptarConexaoApi(conexao) {
+    return { id: conexao.id, perfil: { id: conexao.perfilId, nome: conexao.nome,
+        usuario: '@' + conexao.username, foto: conexao.avatarUrl }, status: conexao.status };
+}
+
+function notificarRelacoesApi() {
+    // Somente aviso de atualização entre abas; não contém identidade ou dados de autenticação.
+    try { localStorage.setItem('senderRelacoesAtualizadas', String(Date.now())); } catch (erro) { /* A operação real já foi confirmada. */ }
+}
+
+async function enviarSolicitacaoApi(perfilId) {
+    const resposta = await requisitarApi('/conexoes/solicitar?usuarioBId=' + encodeURIComponent(perfilId), 'POST');
+    if (resposta.status !== 'PENDENTE') throw new Error('Atualize a tela para conferir o convite.');
+    notificarRelacoesApi();
+    return adaptarConexaoApi(resposta);
+}
+
+async function responderSolicitacaoApi(id, acao) {
+    let caminho = acao;
+    if (acao === 'cancelar' || acao === 'desfazer-amizade') caminho = 'encerrar';
+    if (!['aceitar', 'recusar', 'encerrar'].includes(caminho)) throw new Error('Esta ação não está disponível.');
+    const resposta = await requisitarApi('/conexoes/' + encodeURIComponent(id) + '/' + caminho, 'PATCH');
+    const estados = { aceitar: 'ATIVA', recusar: 'RECUSADA', encerrar: 'ENCERRADA' };
+    if (resposta.status !== estados[caminho]) throw new Error('Atualize a tela para conferir a relação.');
+    notificarRelacoesApi();
+    return adaptarConexaoApi(resposta);
+}
+
+async function carregarSolicitacoesApi() {
+    const sessao = await consultarSessaoApi();
+    const listas = await Promise.all([
+        requisitarApi('/conexoes/pendentes/recebidas/' + encodeURIComponent(sessao.id)),
+        requisitarApi('/conexoes/pendentes/enviadas/' + encodeURIComponent(sessao.id))
+    ]);
+    return { recebidas: listas[0].map(adaptarConexaoApi), enviadas: listas[1].map(adaptarConexaoApi) };
+}
+
+async function bloquearUsuarioApi(perfilId) {
+    const sessao = await consultarSessaoApi();
+    const resposta = await requisitarApi('/bloqueios', 'POST', { idBloqueador: sessao.id, idBloqueado: perfilId });
+    if (resposta.idBloqueador !== sessao.id || resposta.idBloqueado !== perfilId) throw new Error('Atualize a tela para conferir o bloqueio.');
+    notificarRelacoesApi();
+    return resposta;
+}
+
+async function carregarBloqueadosApi(usuarioId) {
+    const resposta = await requisitarApi('/bloqueios/usuario/' + encodeURIComponent(usuarioId));
+    return resposta.map(function (bloqueio) {
+        return { id: bloqueio.idBloqueado, nome: bloqueio.nome, usuario: '@' + bloqueio.username, foto: bloqueio.avatarUrl };
+    });
+}
+
+async function desbloquearUsuarioApi(usuarioId, perfilId) {
+    await requisitarApi('/bloqueios?idBloqueador=' + encodeURIComponent(usuarioId) + '&idBloqueado=' + encodeURIComponent(perfilId), 'DELETE');
+    notificarRelacoesApi();
+}
+
 const api = {
+    bloquearUsuario: bloquearUsuarioApi,
+    carregarBloqueados: carregarBloqueadosApi,
+    desbloquearUsuario: desbloquearUsuarioApi,
+    enviarSolicitacao: enviarSolicitacaoApi,
+    responderSolicitacao: responderSolicitacaoApi,
+    carregarSolicitacoes: carregarSolicitacoesApi,
+    carregarDescoberta: carregarDescobertaApi,
+    buscarUsuario: buscarUsuarioApi,
     consultarPerfil: consultarPerfilApi,
     salvarPerfil: salvarPerfilApi,
     entrar: entrarApi,
