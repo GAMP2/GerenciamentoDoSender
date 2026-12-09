@@ -256,6 +256,22 @@
             ],
             "problemMatcher": [],
             "group": "test"
+        },
+        {
+            "label": "Sender: testar perfis reais",
+            "type": "process",
+            "command": "node",
+            "args": [
+                "${workspaceFolder}/scripts/testar-perfil.cjs"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": [
+                "Sender: Spring Boot"
+            ],
+            "problemMatcher": [],
+            "group": "test"
         }
     ]
 }

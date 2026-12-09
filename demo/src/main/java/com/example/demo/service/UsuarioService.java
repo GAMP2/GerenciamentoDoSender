@@ -1,6 +1,15 @@
 package com.example.demo.service;
 
 import com.example.demo.dto.request.UsuarioRequest;
+import com.example.demo.dto.request.AtualizarPerfilRequest;
+import com.example.demo.dto.response.PerfilResponse;
+import com.example.demo.dto.response.DestaqueResponse;
+import com.example.demo.repository.ConexaoRepository;
+import com.example.demo.repository.DestaquePerfilRepository;
+import com.example.demo.entity.Conexao;
+import com.example.demo.entity.enums.StatusConexao;
+import com.example.demo.entity.enums.TipoConexao;
+import java.util.ArrayList;
 import com.example.demo.dto.request.CadastroTemporario;
 import jakarta.validation.Validator;
 import jakarta.validation.ConstraintViolation;
@@ -29,7 +38,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 public class UsuarioService {
@@ -38,6 +46,8 @@ public class UsuarioService {
     private final UsuarioMapper usuarioMapper;
     private final InteresseRepository interesseRepository;
     private final BloqueioRepository bloqueioRepository;
+    private final ConexaoRepository conexaoRepository;
+    private final DestaquePerfilRepository destaquePerfilRepository;
     private final Validator validator;
     private final JavaMailSender mailSender;
 
@@ -48,12 +58,16 @@ public class UsuarioService {
                           UsuarioMapper usuarioMapper,
                           InteresseRepository interesseRepository,
                           BloqueioRepository bloqueioRepository,
+                          ConexaoRepository conexaoRepository,
+                          DestaquePerfilRepository destaquePerfilRepository,
                           Validator validator,
                           JavaMailSender mailSender) {
         this.usuarioRepository = usuarioRepository;
         this.usuarioMapper = usuarioMapper;
         this.interesseRepository = interesseRepository;
         this.bloqueioRepository = bloqueioRepository;
+        this.conexaoRepository = conexaoRepository;
+        this.destaquePerfilRepository = destaquePerfilRepository;
         this.validator = validator;
         this.mailSender = mailSender;
     }
@@ -218,6 +232,63 @@ public class UsuarioService {
         return usuarioMapper.toResponse(buscarEntidade(id));
     }
 
+    @Transactional(readOnly = true)
+    public PerfilResponse consultarPerfil(UUID usuarioId, UUID perfilId) {
+        Usuario logado = usuarioRepository.findById(usuarioId)
+                .filter(usuario -> usuario.getDeletadoEm() == null)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Entre na sua conta para continuar."));
+        Usuario perfil = usuarioRepository.findById(perfilId)
+                .filter(usuario -> usuario.getDeletadoEm() == null)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Perfil não encontrado."));
+        boolean proprio = usuarioId.equals(perfilId);
+        String amizade = proprio ? "nenhuma" : consultarAmizade(usuarioId, perfilId);
+        if (!proprio && (estaBloqueadoEntreSi(usuarioId, perfilId)
+                || (Boolean.TRUE.equals(perfil.getPerfilPrivado()) && !"amigos".equals(amizade)))) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Este perfil não está disponível.");
+        }
+        List<DestaqueResponse> destaques = destaquePerfilRepository.findByUsuarioIdOrderByCriadoEmAsc(perfilId)
+                .stream().map(destaque -> new DestaqueResponse(destaque.getId(), destaque.getTitulo(),
+                        destaque.getCapaUrl(), destaque.getMidiaUrl(), destaque.getCriadoEm())).toList();
+        List<UUID> comuns = proprio ? List.of() : compararInteresses(logado, perfil);
+        return new PerfilResponse(perfil.getId(), perfil.getNome(), perfil.getUsername(), perfil.getBiografia(),
+                perfil.getAvatarUrl(), perfil.getBannerUrl(), perfil.getMusicaTitulo(), perfil.getMusicaArtista(),
+                perfil.getMusicaCapaUrl(), perfil.getInteresses(), comuns, destaques, amizade, proprio);
+    }
+
+    private String consultarAmizade(UUID usuarioId, UUID perfilId) {
+        for (Conexao conexao : conexaoRepository.listarPorUsuarioEStatus(usuarioId, StatusConexao.ATIVA)) {
+            if (conexao.getTipo() == TipoConexao.AMIZADE && envolvePerfil(conexao, perfilId)) return "amigos";
+        }
+        for (Conexao conexao : conexaoRepository.listarPorUsuarioEStatus(usuarioId, StatusConexao.PENDENTE)) {
+            if (conexao.getTipo() == TipoConexao.AMIZADE && envolvePerfil(conexao, perfilId)) {
+                return conexao.getUsuarioA().getId().equals(usuarioId) ? "enviada" : "recebida";
+            }
+        }
+        return "nenhuma";
+    }
+
+    private boolean envolvePerfil(Conexao conexao, UUID perfilId) {
+        return conexao.getUsuarioA().getId().equals(perfilId) || conexao.getUsuarioB().getId().equals(perfilId);
+    }
+
+    // A mesma comparação por UUID atende ao feed original e ao perfil visitante.
+    private List<UUID> compararInteresses(Usuario logado, Usuario perfil) {
+        Set<UUID> meusIds = new HashSet<>();
+        for (Interesses interesse : logado.getInteresses()) meusIds.add(interesse.getId());
+        List<UUID> comuns = new ArrayList<>();
+        for (Interesses interesse : perfil.getInteresses()) {
+            if (meusIds.contains(interesse.getId())) comuns.add(interesse.getId());
+        }
+        return comuns;
+    }
+
+    @Transactional
+    public PerfilResponse atualizarParcial(UUID id, AtualizarPerfilRequest dadosNovos) {
+        consultarPerfil(id, id);
+        atualizarParcial(id, usuarioMapper.toEntity(dadosNovos));
+        return consultarPerfil(id, id);
+    }
+
     // Uso interno: devolve a entidade (para outros services). Usuário desativado conta como "não encontrado".
     public Usuario buscarEntidade(UUID id) {
         Usuario usuario = usuarioRepository.findById(id)
@@ -234,11 +305,14 @@ public class UsuarioService {
         usuarioRepository.save(usuario);
     }
 
+    @Transactional
     public UsuarioResponse atualizarParcial(UUID id, Usuario dadosNovos) {
         Usuario usuarioExistente = buscarEntidade(id);
 
         if (dadosNovos.getNome() != null) {
-            usuarioExistente.setNome(dadosNovos.getNome());
+            String nome = dadosNovos.getNome().trim();
+            if (nome.isEmpty()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe seu nome.");
+            usuarioExistente.setNome(nome);
         }
         if (dadosNovos.getBiografia() != null) {
             usuarioExistente.setBiografia(dadosNovos.getBiografia());
@@ -270,12 +344,29 @@ public class UsuarioService {
             usuarioExistente.setTelefone(dadosNovos.getTelefone());
         }
 
+        if (dadosNovos.getUsername() != null) {
+            dadosNovos.setUsername(dadosNovos.getUsername().trim());
+            if (dadosNovos.getUsername().length() < 3) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O username deve ter entre 3 e 50 caracteres.");
+            }
+        }
         if (dadosNovos.getUsername() != null
                 && !dadosNovos.getUsername().equals(usuarioExistente.getUsername())) {
             if (usuarioRepository.existsByUsernameAndIdNot(dadosNovos.getUsername(), id)) {
-                throw new RuntimeException("Este username já está em uso!");
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Este username já está em uso!");
             }
             usuarioExistente.setUsername(dadosNovos.getUsername());
+        }
+
+        if (dadosNovos.getMusicaTitulo() != null || dadosNovos.getMusicaArtista() != null) {
+            String titulo = dadosNovos.getMusicaTitulo() == null ? usuarioExistente.getMusicaTitulo() : dadosNovos.getMusicaTitulo().trim();
+            String artista = dadosNovos.getMusicaArtista() == null ? usuarioExistente.getMusicaArtista() : dadosNovos.getMusicaArtista().trim();
+            boolean temTitulo = titulo != null && !titulo.isBlank();
+            boolean temArtista = artista != null && !artista.isBlank();
+            if (temTitulo != temArtista) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe a música e o artista.");
+            usuarioExistente.setMusicaTitulo(titulo);
+            usuarioExistente.setMusicaArtista(artista);
+            if (!temTitulo) usuarioExistente.setMusicaCapaUrl(null);
         }
 
         // Flags de Privacidade e Notificações
@@ -309,17 +400,14 @@ public class UsuarioService {
     public List<PerfilFeedResponse> gerarFeed(UUID usuarioId) {
         Usuario logado = buscarEntidade(usuarioId);
 
-        Set<UUID> meusIds = logado.getInteresses().stream()
-                .map(Interesses::getId)
-                .collect(Collectors.toSet());
-
         return usuarioRepository.findByDeletadoEmIsNullAndOcultoFeedFalseAndIdNot(usuarioId).stream()
                 .filter(outro -> !estaBloqueadoEntreSi(usuarioId, outro.getId()))
                 .map(outro -> {
                     int idade = Period.between(outro.getDtNasc(), LocalDate.now()).getYears();
 
+                    List<UUID> idsEmComum = compararInteresses(logado, outro);
                     List<String> emComum = outro.getInteresses().stream()
-                            .filter(i -> meusIds.contains(i.getId()))
+                            .filter(i -> idsEmComum.contains(i.getId()))
                             .map(Interesses::getNome)
                             .toList();
 

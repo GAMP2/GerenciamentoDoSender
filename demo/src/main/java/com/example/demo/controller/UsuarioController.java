@@ -1,6 +1,8 @@
 package com.example.demo.controller;
 
 import com.example.demo.dto.request.UsuarioRequest;
+import com.example.demo.dto.request.AtualizarPerfilRequest;
+import com.example.demo.dto.response.PerfilResponse;
 import com.example.demo.dto.request.CadastroTemporario;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
@@ -12,7 +14,6 @@ import java.util.Map;
 import java.util.LinkedHashMap;
 import java.util.ArrayList;
 import com.example.demo.dto.response.UsuarioResponse;
-import com.example.demo.entity.Usuario;
 import com.example.demo.service.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -170,32 +171,63 @@ public class UsuarioController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UsuarioResponse> buscarPorId(@PathVariable UUID id) {
-        return ResponseEntity.ok(usuarioService.buscarPorId(id));
+    public ResponseEntity<PerfilResponse> buscarPorId(@PathVariable UUID id, HttpServletRequest requisicao) {
+        return ResponseEntity.ok(usuarioService.consultarPerfil(obterUsuarioId(requisicao), id));
+    }
+
+    @GetMapping("/perfil")
+    public ResponseEntity<PerfilResponse> consultarPerfil(HttpServletRequest requisicao) {
+        UUID id = obterUsuarioId(requisicao);
+        return ResponseEntity.ok(usuarioService.consultarPerfil(id, id));
+    }
+
+    @PatchMapping("/perfil")
+    public ResponseEntity<PerfilResponse> atualizarPerfil(@Valid @RequestBody AtualizarPerfilRequest dadosNovos,
+                                                        HttpServletRequest requisicao) {
+        return ResponseEntity.ok(usuarioService.atualizarParcial(obterUsuarioId(requisicao), dadosNovos));
+    }
+
+    private UUID obterUsuarioId(HttpServletRequest requisicao) {
+        HttpSession sessao = requisicao.getSession(false);
+        if (sessao == null || !(sessao.getAttribute("usuarioId") instanceof UUID)) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Entre na sua conta para continuar.");
+        }
+        return (UUID) sessao.getAttribute("usuarioId");
+    }
+
+    private void conferirProprietario(UUID id, HttpServletRequest requisicao) {
+        UUID autenticado = obterUsuarioId(requisicao);
+        usuarioService.consultarPerfil(autenticado, autenticado);
+        if (!id.equals(autenticado)) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Esta ação não está disponível.");
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable UUID id) {
+    public ResponseEntity<Void> deletar(@PathVariable UUID id, HttpServletRequest requisicao) {
+        conferirProprietario(id, requisicao);
         usuarioService.desativar(id);
         return ResponseEntity.noContent().build();
     }
 
     // atualizar só alguns campos
     @PatchMapping("/{id}")
-    public ResponseEntity<UsuarioResponse> atualizarParcial(@PathVariable UUID id,
-                                                            @RequestBody Usuario dadosNovos) {
+    public ResponseEntity<PerfilResponse> atualizarParcial(@PathVariable UUID id,
+                                                          @Valid @RequestBody AtualizarPerfilRequest dadosNovos,
+                                                          HttpServletRequest requisicao) {
+        conferirProprietario(id, requisicao);
         return ResponseEntity.ok(usuarioService.atualizarParcial(id, dadosNovos));
     }
     // vincular até 5 interesses no perfil
     @PutMapping("/{id}/interesses")
     public ResponseEntity<Set<Interesses>> atualizarInteresses(@PathVariable UUID id,
-                                                               @RequestBody List<UUID> interessesIds) {
+                                                               @RequestBody List<UUID> interessesIds, HttpServletRequest requisicao) {
+        conferirProprietario(id, requisicao);
         return ResponseEntity.ok(usuarioService.atualizarInteresses(id, interessesIds));
     }
 
     // listar perfis compatíveis ordenados por interesses em comum
     @GetMapping("/{id}/feed")
-    public ResponseEntity<List<PerfilFeedResponse>> feed(@PathVariable UUID id) {
+    public ResponseEntity<List<PerfilFeedResponse>> feed(@PathVariable UUID id, HttpServletRequest requisicao) {
+        conferirProprietario(id, requisicao);
         return ResponseEntity.ok(usuarioService.gerarFeed(id));
     }
     //Buscar pelo userName
@@ -207,7 +239,8 @@ public class UsuarioController {
     @PatchMapping("/{id}/status")
     public ResponseEntity<Void> atualizarStatus(@PathVariable UUID id,
                                                 @RequestParam(required = false) Boolean online,
-                                                @RequestParam(required = false) UUID digitandoParaId) {
+                                                @RequestParam(required = false) UUID digitandoParaId, HttpServletRequest requisicao) {
+        conferirProprietario(id, requisicao);
         usuarioService.atualizarStatus(id, online, digitandoParaId);
         return ResponseEntity.noContent().build();
     }

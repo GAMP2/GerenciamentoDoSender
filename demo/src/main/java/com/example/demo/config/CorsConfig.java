@@ -30,7 +30,7 @@ public class CorsConfig implements WebMvcConfigurer, HandlerInterceptor {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(this).addPathPatterns("/auth/**", "/usuarios", "/usuarios/cadastro/**");
+        registry.addInterceptor(this).addPathPatterns("/auth/**", "/usuarios", "/usuarios/**");
     }
 
     @Override
@@ -38,7 +38,7 @@ public class CorsConfig implements WebMvcConfigurer, HandlerInterceptor {
         resposta.setHeader("Cache-Control", "no-store");
         String origem = requisicao.getHeader("Origin");
         boolean origemIndevida = origem != null && !origensPermitidas.contains(origem);
-        boolean envioSemCabecalho = "POST".equals(requisicao.getMethod())
+        boolean envioSemCabecalho = List.of("POST", "PUT", "PATCH", "DELETE").contains(requisicao.getMethod())
                 && !"1".equals(requisicao.getHeader("X-Sender-Request"));
         if (origemIndevida || envioSemCabecalho) {
             resposta.setStatus(HttpServletResponse.SC_FORBIDDEN);
