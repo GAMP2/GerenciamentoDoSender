@@ -44,7 +44,7 @@ Encerrar as tarefas pelo VS Code (Terminal > Encerrar Tarefa), começando pelo S
 
 ## Verificação desta preparação — 09/12/2026
 
-JDK 25.0.4.1, Node 26.13.1 e Maven Wrapper 3.9.16 verificados. Extensões Java/Spring instaladas no VS Code desta máquina; recomendações compartilhadas sem configuração pessoal. Build original concluído; Spring Boot 4.1.1 iniciado com MySQL local; 14 tabelas criadas pelo Hibernate em cada banco. Teste original contextLoads: 1 executado, sem falhas/erros. Front HTTP 200; tentativa de ler .local por HTTP recebeu 403.
+JDK 25.0.4.1, Node 26.13.1 e Maven Wrapper 3.9.16 verificados. Extensões Java/Spring instaladas no VS Code desta máquina; recomendações compartilhadas sem configuração pessoal. Build original concluído; Spring Boot 4.1.1 iniciado com MySQL local; 14 tabelas criadas pelo Hibernate em cada banco. Teste original contextLoads: 1 executado, sem falhas/erros. Front HTTP 200; tentativa de ler .local por HTTP recebeu 403. Reinicialização controlada do MySQL confirmou as 14 tabelas preservadas em cada banco; encerramento normal conferido. Todos os processos desta verificação foram encerrados, com dados locais preservados.
 
 **Impedimento Mailpit:** versão portátil 1.34.1 obtida da publicação oficial, SHA256 conferido; execução bloqueada pelo Controle de Aplicativo do Windows. Tarefa preparada, mas SMTP/Mailpit e início completo ainda não foram validados. Não alterar/contornar a política de segurança. A inicialização independente do front/MySQL/Spring Boot funciona sem Mailpit nesta etapa, pois integração JavaMailSender ainda não existe.
 

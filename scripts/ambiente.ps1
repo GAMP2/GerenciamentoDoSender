@@ -78,6 +78,8 @@ if ($Acao -eq 'MySQL') {
     $argumentos = @('--no-defaults', "--basedir=`"$base`"", "--datadir=`"$dados`"", '--bind-address=127.0.0.1', '--port=3308', '--mysqlx=0', '--skip-log-bin', '--console')
     Write-Output 'Iniciando MySQL local...'
     $processo = Start-Process -FilePath $servidor -ArgumentList $argumentos -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $local 'mysql-saida.log') -RedirectStandardError (Join-Path $local 'mysql-erros.log')
+    # Manter o handle aberto permite consultar ExitCode no Windows PowerShell.
+    $handleProcesso = $processo.Handle
     try {
         EsperarPorta 3308 $processo
         if (-not (Test-Path (Join-Path $local 'mysql-configurado'))) {
@@ -94,10 +96,12 @@ if ($Acao -eq 'MySQL') {
         $processo.WaitForExit()
         if ($processo.ExitCode -ne 0) { throw 'MySQL foi encerrado com erro. Consulte .local.' }
     } finally {
-        if (Test-Path $arquivoAdmin) {
-            & $admin "--defaults-file=$arquivoAdmin" shutdown 2>$null
-        } else {
-            & $admin --no-defaults --host=127.0.0.1 --port=3308 --user=root --skip-password shutdown 2>$null
+        if (PortaAberta 3308) {
+            if (Test-Path $arquivoAdmin) {
+                & $admin "--defaults-file=$arquivoAdmin" shutdown 2>$null
+            } else {
+                & $admin --no-defaults --host=127.0.0.1 --port=3308 --user=root --skip-password shutdown 2>$null
+            }
         }
         if (-not $processo.HasExited -and -not $processo.WaitForExit(10000)) { $processo.Kill() }
     }
@@ -110,6 +114,8 @@ if ($Acao -eq 'Mailpit') {
     if ((PortaAberta 1025) -or (PortaAberta 8025)) { throw 'Porta do Mailpit ocupada. Finalize a tarefa existente.' }
     Write-Output 'Iniciando Mailpit local...'
     $processo = Start-Process -FilePath $executavel -ArgumentList @('--smtp', '127.0.0.1:1025', '--listen', '127.0.0.1:8025', '--database', "`"$(Join-Path $local 'mailpit.db')`"") -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $local 'mailpit-saida.log') -RedirectStandardError (Join-Path $local 'mailpit-erros.log')
+    # Manter o handle aberto permite consultar ExitCode no Windows PowerShell.
+    $handleProcesso = $processo.Handle
     try {
         EsperarPorta 8025 $processo
         EsperarPorta 1025 $processo
