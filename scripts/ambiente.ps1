@@ -154,7 +154,7 @@ if ($Acao -eq 'Testes') { $bancoLocal = 'sender_testes' }
 $nomesVariaveisLocais = @(
     'MYSQL_URL', 'MYSQL_USER', 'MYSQL_PASSWORD', 'MYSQL_TEST_USER', 'MYSQL_TEST_PASSWORD', 'MYSQL_SSL_MODE',
     'SPRING_APPLICATION_JSON', 'SPRING_CONFIG_ADDITIONAL_LOCATION', 'SPRING_CONFIG_LOCATION',
-    'SERVER_ADDRESS', 'SERVER_PORT', 'SPRING_DATASOURCE_URL', 'SPRING_DATASOURCE_USERNAME', 'SPRING_DATASOURCE_PASSWORD'
+    'SERVER_ADDRESS', 'SERVER_PORT', 'SPRING_DATASOURCE_URL', 'SPRING_DATASOURCE_USERNAME', 'SPRING_DATASOURCE_PASSWORD', 'SPRING_JPA_HIBERNATE_DDL_AUTO'
 )
 $valoresAnteriores = @{}
 foreach ($nomeVariavel in $nomesVariaveisLocais) {
@@ -168,6 +168,7 @@ try {
     $env:MYSQL_TEST_USER = $configuracao.usuario
     $env:MYSQL_TEST_PASSWORD = $configuracao.senha
     $env:MYSQL_SSL_MODE = 'DISABLED'
+    $env:SPRING_JPA_HIBERNATE_DDL_AUTO = 'update'
     # Fixar também variáveis Spring diretas para impedir a herança de um banco remoto.
     Remove-Item Env:SPRING_APPLICATION_JSON, Env:SPRING_CONFIG_ADDITIONAL_LOCATION -ErrorAction SilentlyContinue
     $env:SPRING_CONFIG_LOCATION = 'classpath:/application.properties'

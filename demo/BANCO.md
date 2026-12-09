@@ -18,7 +18,7 @@ O back-end continua com application.properties, sem Spring Profiles ou novas cla
 
 TLS usa VERIFY_IDENTITY por padrão, valida CA e hostname e não recorre ao truststore do sistema. Não configure useSSL, sslMode, certificados ou senhas na query de MYSQL_URL, pois a URL do Connector/J pode sobrepor propriedades. MYSQL_SSL_MODE é usado internamente pelas tarefas locais; não definir DISABLED/REQUIRED na Aiven. Sem configuração ou certificado válido, a execução deve falhar; não há fallback para MySQL local.
 
-Hibernate mantém ddl-auto=update, como no exemplo do professor: uma futura inicialização no banco compartilhado poderá atualizar a estrutura. Isso precisa estar autorizado antes de executar. show-sql=false preserva a configuração atual e evita logs SQL desnecessários. Não há senha root/root no código.
+Hibernate usa ddl-auto=validate por padrão no banco compartilhado: confere a estrutura existente e falha se houver incompatibilidade, sem criar ou alterar tabelas automaticamente. update é aplicado somente pelas execuções locais e pelo teste Java isolado. show-sql=false evita logs SQL desnecessários. Não há senha root/root no código.
 
 ## Azure
 
@@ -29,7 +29,7 @@ Configure no ambiente do aplicativo os mesmos MYSQL_URL, MYSQL_USER, MYSQL_PASSW
 - **Sender: Spring Boot local** / -Acao BackLocal: força 127.0.0.1:3308/sender_integracao, ignora .env e usa as credenciais privadas geradas em .local/ambiente.json.
 - **Sender: iniciar local**: front + Mailpit + Spring Boot/MySQL isolados. Os testes HTTP existentes dependem dessa tarefa local, nunca da principal.
 - **Sender: testes MySQL** / -Acao Testes: usa sender_testes e MYSQL_TEST_USER/MYSQL_TEST_PASSWORD. O teste Java também fixa URL/schema local e desativa importação de .env, mesmo fora da tarefa. Nunca apontar esses nomes para o banco compartilhado.
-- Somente o MySQL local usa SSL desativado. Variáveis substituídas pelas tarefas são restauradas ao terminar. Mailpit/SMTP permanecem inalterados.
+- Somente as execuções locais usam ddl-auto=update e SSL desativado. Variáveis substituídas pelas tarefas são restauradas ao terminar. Mailpit/SMTP permanecem inalterados.
 
 .env, .local/, *.p12 e *.jks estão ignorados; somente .env.example pode ser versionado. Os testes reais de conexão TLS com a CA/hostname da Aiven e a execução no Azure ficam pendentes, pois nenhuma conexão remota foi autorizada.
 

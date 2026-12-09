@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 // Sem Profiles: os testes sempre sobrescrevem o destino com o MySQL isolado.
 @SpringBootTest(properties = {
         "spring.config.import=",
+        "spring.jpa.hibernate.ddl-auto=update",
         "spring.datasource.url=jdbc:mysql://127.0.0.1:3308/sender_testes?connectionTimeZone=UTC",
         "spring.datasource.username=${MYSQL_TEST_USER}",
         "spring.datasource.password=${MYSQL_TEST_PASSWORD}",
