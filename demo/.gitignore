@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Credenciais e certificados locais
+.env
+.env.*
+!.env.example
+.local/
+*.p12
+*.jks

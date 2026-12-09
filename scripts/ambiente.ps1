@@ -1,6 +1,6 @@
 ﻿param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('Preparar', 'MySQL', 'Mailpit', 'Back', 'Compilar', 'Testes')]
+    [ValidateSet('Preparar', 'MySQL', 'Mailpit', 'Back', 'BackLocal', 'Compilar', 'Testes')]
     [string]$Acao
 )
 
@@ -61,10 +61,30 @@ function PrepararAmbiente {
 }
 
 if ($Acao -eq 'Preparar') { PrepararAmbiente; exit 0 }
-if (-not (Test-Path $arquivoConfiguracao)) { throw 'Execute primeiro a tarefa Sender: preparar ambiente, com JAVA_HOME e MySQL no PATH.' }
-$configuracao = Get-Content -LiteralPath $arquivoConfiguracao -Raw | ConvertFrom-Json
-$env:JAVA_HOME = $configuracao.javaHome
-$env:PATH = (Join-Path $env:JAVA_HOME 'bin') + [IO.Path]::PathSeparator + $env:PATH
+$configuracao = $null
+if (Test-Path $arquivoConfiguracao) {
+    $configuracao = Get-Content -LiteralPath $arquivoConfiguracao -Raw | ConvertFrom-Json
+    if (-not $env:JAVA_HOME) { $env:JAVA_HOME = $configuracao.javaHome }
+}
+if ($env:JAVA_HOME) { $env:PATH = (Join-Path $env:JAVA_HOME 'bin') + [IO.Path]::PathSeparator + $env:PATH }
+
+# Execução principal: Spring carrega demo/.env; variáveis do processo/Azure têm prioridade.
+# Não requer MySQL local ou arquivo .local/ambiente.json.
+if ($Acao -eq 'Back' -or $Acao -eq 'Compilar') {
+    $portaPrincipal = 8080
+    if ($env:SERVER_PORT) { $portaPrincipal = [int]$env:SERVER_PORT }
+    elseif ($env:PORT) { $portaPrincipal = [int]$env:PORT }
+    if ($Acao -eq 'Back' -and (PortaAberta $portaPrincipal)) { throw 'Porta da API ocupada. Finalize a execução existente.' }
+    Push-Location (Join-Path $raiz 'demo')
+    try {
+        if ($Acao -eq 'Compilar') { & .\mvnw.cmd -B -ntp -DskipTests package }
+        else { & .\mvnw.cmd -B -ntp spring-boot:run }
+        if ($LASTEXITCODE -ne 0) { throw 'Maven encerrou com erro. Consulte a saída da tarefa.' }
+    } finally { Pop-Location }
+    exit 0
+}
+
+if (-not $configuracao) { throw 'Prepare primeiro o MySQL local para esta tarefa.' }
 $mysql = Join-Path $configuracao.mysqlBin 'mysql.exe'
 $admin = Join-Path $configuracao.mysqlBin 'mysqladmin.exe'
 $arquivoAdmin = Join-Path $local 'mysql-admin.cnf'
@@ -126,28 +146,43 @@ if ($Acao -eq 'Mailpit') {
     exit 0
 }
 
-$env:SENDER_MYSQL_PORT = '3308'
-$env:SENDER_MYSQL_USER = $configuracao.usuario
-$env:SENDER_MYSQL_PASSWORD = $configuracao.senha
-$env:SENDER_MYSQL_DATABASE = 'sender_integracao'
-if ($Acao -eq 'Testes') { $env:SENDER_MYSQL_DATABASE = 'sender_testes' }
-# Sobrescrever tambem variaveis Spring herdadas; nunca usar URL/configuracao remota.
-Remove-Item Env:SPRING_APPLICATION_JSON, Env:SPRING_CONFIG_ADDITIONAL_LOCATION -ErrorAction SilentlyContinue
-$env:SPRING_CONFIG_LOCATION = 'classpath:/application.properties'
-$env:SERVER_ADDRESS = '127.0.0.1'
-$env:SERVER_PORT = '8080'
-$env:SPRING_DATASOURCE_URL = 'jdbc:mysql://127.0.0.1:3308/' + $env:SENDER_MYSQL_DATABASE + '?connectionTimeZone=UTC'
-$env:SPRING_DATASOURCE_USERNAME = $configuracao.usuario
-$env:SPRING_DATASOURCE_PASSWORD = $configuracao.senha
-if ($Acao -ne 'Compilar' -and -not (PortaAberta 3308)) { throw 'Inicie primeiro a tarefa MySQL local.' }
-if ($Acao -eq 'Back' -and (PortaAberta 8080)) { throw 'Porta 8080 ocupada. Finalize o processo existente.' }
+# Integração local e testes nunca usam as credenciais do banco compartilhado.
+if (-not (PortaAberta 3308)) { throw 'Inicie primeiro a tarefa MySQL local.' }
+if ($Acao -eq 'BackLocal' -and (PortaAberta 8080)) { throw 'Porta 8080 ocupada. Finalize a API existente.' }
+$bancoLocal = 'sender_integracao'
+if ($Acao -eq 'Testes') { $bancoLocal = 'sender_testes' }
+$nomesVariaveisLocais = @(
+    'MYSQL_URL', 'MYSQL_USER', 'MYSQL_PASSWORD', 'MYSQL_TEST_USER', 'MYSQL_TEST_PASSWORD', 'MYSQL_SSL_MODE',
+    'SPRING_APPLICATION_JSON', 'SPRING_CONFIG_ADDITIONAL_LOCATION', 'SPRING_CONFIG_LOCATION',
+    'SERVER_ADDRESS', 'SERVER_PORT', 'SPRING_DATASOURCE_URL', 'SPRING_DATASOURCE_USERNAME', 'SPRING_DATASOURCE_PASSWORD'
+)
+$valoresAnteriores = @{}
+foreach ($nomeVariavel in $nomesVariaveisLocais) {
+    $valoresAnteriores[$nomeVariavel] = [Environment]::GetEnvironmentVariable($nomeVariavel, 'Process')
+}
 Push-Location (Join-Path $raiz 'demo')
 try {
-    if ($Acao -eq 'Compilar') { & .\mvnw.cmd -B -ntp -DskipTests package }
+    $env:MYSQL_URL = 'jdbc:mysql://127.0.0.1:3308/' + $bancoLocal + '?connectionTimeZone=UTC'
+    $env:MYSQL_USER = $configuracao.usuario
+    $env:MYSQL_PASSWORD = $configuracao.senha
+    $env:MYSQL_TEST_USER = $configuracao.usuario
+    $env:MYSQL_TEST_PASSWORD = $configuracao.senha
+    $env:MYSQL_SSL_MODE = 'DISABLED'
+    # Fixar também variáveis Spring diretas para impedir a herança de um banco remoto.
+    Remove-Item Env:SPRING_APPLICATION_JSON, Env:SPRING_CONFIG_ADDITIONAL_LOCATION -ErrorAction SilentlyContinue
+    $env:SPRING_CONFIG_LOCATION = 'classpath:/application.properties'
+    $env:SERVER_ADDRESS = '127.0.0.1'
+    $env:SERVER_PORT = '8080'
+    $env:SPRING_DATASOURCE_URL = $env:MYSQL_URL
+    $env:SPRING_DATASOURCE_USERNAME = $configuracao.usuario
+    $env:SPRING_DATASOURCE_PASSWORD = $configuracao.senha
     if ($Acao -eq 'Testes') { & .\mvnw.cmd -B -ntp test }
-    if ($Acao -eq 'Back') { & .\mvnw.cmd -B -ntp spring-boot:run }
+    if ($Acao -eq 'BackLocal') { & .\mvnw.cmd -B -ntp '-Dspring-boot.run.arguments=--spring.config.import=' spring-boot:run }
     if ($LASTEXITCODE -ne 0) { throw 'Maven encerrou com erro. Consulte a saida da tarefa.' }
 } finally {
     Pop-Location
-    Remove-Item Env:SENDER_MYSQL_PASSWORD, Env:SPRING_DATASOURCE_PASSWORD -ErrorAction SilentlyContinue
+    # Não deixar a configuração local sobrescrever um .env na próxima execução do terminal.
+    foreach ($nomeVariavel in $nomesVariaveisLocais) {
+        [Environment]::SetEnvironmentVariable($nomeVariavel, $valoresAnteriores[$nomeVariavel], 'Process')
+    }
 }

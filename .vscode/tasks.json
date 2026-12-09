@@ -181,6 +181,45 @@
                     }
                 }
             ],
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Sender: Spring Boot local",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/scripts/ambiente.ps1",
+                "-Acao",
+                "BackLocal"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                {
+                    "owner": "sender",
+                    "pattern": {
+                        "regexp": "^(.*):(\\d+):(\\d+): (.*)$",
+                        "file": 1,
+                        "line": 2,
+                        "column": 3,
+                        "message": 4
+                    },
+                    "background": {
+                        "activeOnStart": true,
+                        "beginsPattern": ".*Starting DemoApplication",
+                        "endsPattern": ".*Started DemoApplication"
+                    }
+                }
+            ],
             "dependsOn": [
                 "Sender: MySQL local"
             ],
@@ -233,7 +272,7 @@
                 "cwd": "${workspaceFolder}"
             },
             "dependsOn": [
-                "Sender: Spring Boot"
+                "Sender: Spring Boot local"
             ],
             "problemMatcher": [],
             "group": {
@@ -252,7 +291,7 @@
                 "cwd": "${workspaceFolder}"
             },
             "dependsOn": [
-                "Sender: Spring Boot"
+                "Sender: Spring Boot local"
             ],
             "problemMatcher": [],
             "group": "test"
@@ -268,7 +307,7 @@
                 "cwd": "${workspaceFolder}"
             },
             "dependsOn": [
-                "Sender: Spring Boot"
+                "Sender: Spring Boot local"
             ],
             "problemMatcher": [],
             "group": "test"
@@ -284,7 +323,7 @@
                 "cwd": "${workspaceFolder}"
             },
             "dependsOn": [
-                "Sender: Spring Boot"
+                "Sender: Spring Boot local"
             ],
             "problemMatcher": [],
             "group": "test"
@@ -301,7 +340,7 @@
                 "cwd": "${workspaceFolder}"
             },
             "dependsOn": [
-                "Sender: Spring Boot"
+                "Sender: Spring Boot local"
             ],
             "problemMatcher": [],
             "group": "test"
@@ -318,10 +357,20 @@
                 "cwd": "${workspaceFolder}"
             },
             "dependsOn": [
-                "Sender: Spring Boot"
+                "Sender: Spring Boot local"
             ],
             "problemMatcher": [],
             "group": "test"
+        },
+        {
+            "label": "Sender: iniciar local",
+            "dependsOn": [
+                "Sender: front-end",
+                "Sender: Mailpit",
+                "Sender: Spring Boot local"
+            ],
+            "dependsOrder": "parallel",
+            "problemMatcher": []
         }
     ]
 }

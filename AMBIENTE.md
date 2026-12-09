@@ -1,6 +1,10 @@
-# Sender no VS Code — ambiente local
+# Sender no VS Code
 
-## Escopo desta etapa
+## Configuração atual do banco
+
+Preparação do principal compartilhado e TLS em [demo/BANCO.md](demo/BANCO.md). Execute o Maven dentro de demo para carregar o .env privado; variáveis do Azure têm prioridade. Aiven não foi conectada nesta preparação. Use as tarefas **locais** para testes e demonstrações isolados. Os registros históricos abaixo não substituem esse guia.
+
+## Escopo da preparação original
 
 Front consolidado em 86505c4; back original de madu em 4059624ccc21d1cf04829811fa05be551d4bb6d4, atualizado/conferido em 09/12/2026. Proveniência em demo/ORIGEM.md. Trabalhar em pedro/integracao e preservar as branches originais. A preparação preservou os fontes originais; o incremento de login/HttpSession/api.js descrito ao final evolui diretamente essa base.
 
@@ -23,13 +27,15 @@ Ela cria .local/ambiente.json com caminhos locais e senhas fictícias aleatória
 |---|---|
 | Sender: MySQL local | Processo isolado em 127.0.0.1:3308, sem serviço; cria os bancos vazios e usuário restrito a eles na primeira inicialização |
 | Sender: front-end | Arquivos estáticos em http://127.0.0.1:4173; sem injeção ou respostas de negócio; apenas index.html e src ficam acessíveis |
-| Sender: Spring Boot | Inicia o MySQL como dependência e executa o wrapper Maven; API local na porta 8080 |
+| Sender: Spring Boot | Execução principal com demo/.env ou variáveis de ambiente; banco compartilhado somente após autorização |
+| Sender: Spring Boot local | Inicia MySQL isolado e API em 127.0.0.1:8080, sem carregar .env |
 | Sender: Mailpit | SMTP 127.0.0.1:1025 e caixa em http://127.0.0.1:8025, sem encaminhamento para fora |
-| Sender: iniciar completo | Inicia front, Mailpit e Spring Boot/MySQL em paralelo, aguardando os marcadores de prontidão das dependências |
+| Sender: iniciar completo | Front + Mailpit + execução principal; exige configuração privada e autorização de conexão |
+| Sender: iniciar local | Front + Mailpit + Spring Boot/MySQL isolados, para testes e demonstrações |
 | Sender: compilar | Gera o JAR, sem executar testes |
 | Sender: testes MySQL | Executa os testes originais no banco sender_testes, com MySQL local como dependência |
 
-As tarefas podem também ser executadas por powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/ambiente.ps1 -Acao Preparar (ou MySQL, Back, Compilar, Testes, Mailpit). O front usa node scripts/servidor-frontend.cjs. O parâmetro ExecutionPolicy vale somente para esse processo; não altera a política da máquina e não contorna bloqueios de Controle de Aplicativo.
+As tarefas podem também ser executadas por powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/ambiente.ps1 -Acao Preparar (ou MySQL, Back, BackLocal, Compilar, Testes, Mailpit). O front usa node scripts/servidor-frontend.cjs. O parâmetro ExecutionPolicy vale somente para esse processo; não altera a política da máquina e não contorna bloqueios de Controle de Aplicativo.
 
 Encerrar as tarefas pelo VS Code (Terminal > Encerrar Tarefa), começando pelo Spring Boot, depois front/Mailpit e por último MySQL. Não encerrar processos MySQL de outras instalações. Reabrir tarefas já ativas não cria outra instância. Uma porta ocupada causa erro; não há uso automático de banco desconhecido.
 
@@ -37,7 +43,7 @@ Encerrar as tarefas pelo VS Code (Terminal > Encerrar Tarefa), começando pelo S
 
 - Instância e diretório próprios em .local/mysql, bind apenas em 127.0.0.1 e porta 3308, sem utilizar os serviços MySQL já existentes ou seus diretórios. MySQL X desativado.
 - Bancos sender_integracao e sender_testes, conta sender_local restrita a esses schemas e senha de administrador independente. Senhas ficam somente no arquivo ignorado, sem argumentos de linha de comando.
-- application.properties utiliza loopback, credenciais obrigatórias por variáveis e driver MySQL explícito. O script fixa a configuração/URL local e injeta as credenciais no processo. Sem Aiven, fallback remoto ou H2 para validar integração. Não executar JAR sem configurar o ambiente local.
+- application.properties usa MYSQL_URL, MYSQL_USER e MYSQL_PASSWORD obrigatórios; a execução principal carrega demo/.env e exige TLS com validação. As tarefas BackLocal/Testes sobrescrevem o destino com loopback e injetam somente credenciais locais. Não há fallback de banco; não usar H2 para validar integração.
 - Hibernate ddl-auto=update gera as tabelas e relacionamentos a partir das entidades/anotações JPA originais. Não é necessário arquivo SQL externo. O SQL do script prepara apenas bancos e permissões, não a estrutura de negócio.
 - Não foram consultados dados/DDL remotos. Versão, collation, índices/constraints e alterações manuais do banco remoto permanecem desconhecidos; não impedem a geração local pelas entidades. Local: MySQL 8.0.46, utf8mb4/utf8mb4_0900_ai_ci. Não afirmar equivalência ao schema remoto.
 - Testes funcionais futuros usam exclusivamente esse back/MySQL e contas fictícias cadastradas pelos fluxos reais. O teste contextLoads confirma o contexto/JPA, não comprova cadastro, sessão, permissões, upload ou envio de e-mail. Não há mocks de negócio ou playgrounds novos.
