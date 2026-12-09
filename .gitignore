@@ -4,3 +4,8 @@
 .env
 .env.*
 !.env.example
+
+# Documentação e regras compartilhadas para continuidade.
+!/AGENTS.md
+!/docs/
+!/docs/**

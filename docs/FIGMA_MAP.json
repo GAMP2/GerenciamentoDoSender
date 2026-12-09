@@ -1,0 +1,3368 @@
+{
+  "arquivo": "Sender---Pedroca",
+  "fileKey": "HqJwzpDYFUSDW4UyOdswxR",
+  "pageId": "2003:74",
+  "pagina": "Sender - Desktop",
+  "data": "2026-12-07",
+  "nota": "Inventário de nós de primeiro nível consultado no Figma; classificação editorial. Não é lista de rotas. FindLove somente visual estático. Confirme nomes e IDs no MCP antes de implementar.",
+  "total": 373,
+  "referencias": [
+    {
+      "id": "2010:138",
+      "nome": "Login • Bem-vindo",
+      "modulo": "Autenticação",
+      "tipo": "tela_base",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2009:301",
+      "nome": "Login • Bem-vindo",
+      "modulo": "Autenticação",
+      "tipo": "loader",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2006:88",
+      "nome": "Cadastro",
+      "modulo": "Autenticação",
+      "tipo": "tela_base",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2006:109",
+      "nome": "Recuperação • Identificação",
+      "modulo": "Autenticação",
+      "tipo": "tela_base",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2006:121",
+      "nome": "Recuperação • Código por e-mail",
+      "modulo": "Autenticação",
+      "tipo": "tela_base",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2006:145",
+      "nome": "Recuperação • Código por SMS",
+      "modulo": "Autenticação",
+      "tipo": "tela_base",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2006:169",
+      "nome": "Recuperação • Nova senha",
+      "modulo": "Autenticação",
+      "tipo": "tela_base",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2006:191",
+      "nome": "Recuperação • Concluída",
+      "modulo": "Autenticação",
+      "tipo": "tela_base",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2009:165",
+      "nome": "Cadastro • Interesses",
+      "modulo": "Autenticação",
+      "tipo": "tela_base",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2009:310",
+      "nome": "Cadastro • Para começar",
+      "modulo": "Autenticação",
+      "tipo": "tela_base",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2009:331",
+      "nome": "Cadastro • Falta pouco",
+      "modulo": "Autenticação",
+      "tipo": "tela_base",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2003:76",
+      "nome": "Perfil • Friendship • Claro",
+      "modulo": "Perfil",
+      "tipo": "tela_base",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2003:155",
+      "nome": "Perfil • Friendship • Escuro",
+      "modulo": "Perfil",
+      "tipo": "tela_base",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2013:278",
+      "nome": "Perfil • Próprio • FindLove • Claro",
+      "modulo": "Perfil",
+      "tipo": "tela_base",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2013:376",
+      "nome": "Perfil • Próprio • FindLove • Escuro",
+      "modulo": "Perfil",
+      "tipo": "tela_base",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2013:474",
+      "nome": "Perfil • Visitante • Friendship • Claro",
+      "modulo": "Perfil",
+      "tipo": "tela_base",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2013:567",
+      "nome": "Perfil • Visitante • Friendship • Escuro",
+      "modulo": "Perfil",
+      "tipo": "tela_base",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2013:660",
+      "nome": "Perfil • Visitante • FindLove • Claro",
+      "modulo": "Perfil",
+      "tipo": "tela_base",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2013:754",
+      "nome": "Perfil • Visitante • FindLove • Escuro",
+      "modulo": "Perfil",
+      "tipo": "tela_base",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2015:392",
+      "nome": "Editar perfil • Claro",
+      "modulo": "Perfil",
+      "tipo": "tela_base",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2015:518",
+      "nome": "Editar perfil • Escuro",
+      "modulo": "Perfil",
+      "tipo": "tela_base",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2087:11063",
+      "nome": "Editar perfil • FindLove • Claro",
+      "modulo": "Perfil",
+      "tipo": "tela_base",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:12910",
+      "nome": "Editar perfil • FindLove • Escuro",
+      "modulo": "Perfil",
+      "tipo": "tela_base",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2054:5279",
+      "nome": "Perfil • Visitante • Friendship • Claro • Solicitação enviada",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2054:5372",
+      "nome": "Perfil • Visitante • Friendship • Claro • Amigos",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2054:5469",
+      "nome": "Perfil • Visitante • Friendship • Escuro • Solicitação enviada",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2054:5562",
+      "nome": "Perfil • Visitante • Friendship • Escuro • Amigos",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2054:5659",
+      "nome": "Perfil • Visitante • FindLove • Claro • Aguardando aceitação",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2054:5753",
+      "nome": "Perfil • Visitante • FindLove • Claro • Interesse correspondido",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2054:5851",
+      "nome": "Perfil • Visitante • FindLove • Escuro • Aguardando aceitação",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2054:5945",
+      "nome": "Perfil • Visitante • FindLove • Escuro • Interesse correspondido",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2062:9945",
+      "nome": "Perfil • Visitante • Friendship • Solicitação recebida • Claro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2062:10043",
+      "nome": "Perfil • Visitante • Friendship • Opções da solicitação enviada • Claro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2062:10137",
+      "nome": "Perfil • Visitante • Friendship • Opções da amizade • Claro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2062:10231",
+      "nome": "Perfil • Visitante • Friendship • Cancelar solicitação • Claro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2062:10332",
+      "nome": "Perfil • Visitante • Friendship • Desfazer amizade • Claro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2062:10433",
+      "nome": "Perfil • Visitante • Friendship • Solicitação recebida • Escuro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2062:10531",
+      "nome": "Perfil • Visitante • Friendship • Opções da solicitação enviada • Escuro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2062:10625",
+      "nome": "Perfil • Visitante • Friendship • Opções da amizade • Escuro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2062:10719",
+      "nome": "Perfil • Visitante • Friendship • Cancelar solicitação • Escuro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2062:10820",
+      "nome": "Perfil • Visitante • Friendship • Desfazer amizade • Escuro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2062:10921",
+      "nome": "Perfil • Visitante • FindLove • Interesse recebido • Claro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2062:11020",
+      "nome": "Perfil • Visitante • FindLove • Opções do interesse enviado • Claro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2062:11115",
+      "nome": "Perfil • Visitante • FindLove • Opções do match • Claro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2062:11210",
+      "nome": "Perfil • Visitante • FindLove • Cancelar interesse • Claro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2062:11312",
+      "nome": "Perfil • Visitante • FindLove • Desfazer match • Claro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2062:11414",
+      "nome": "Perfil • Visitante • FindLove • Interesse recebido • Escuro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2062:11513",
+      "nome": "Perfil • Visitante • FindLove • Opções do interesse enviado • Escuro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2062:11608",
+      "nome": "Perfil • Visitante • FindLove • Opções do match • Escuro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2062:11703",
+      "nome": "Perfil • Visitante • FindLove • Cancelar interesse • Escuro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2062:11805",
+      "nome": "Perfil • Visitante • FindLove • Desfazer match • Escuro",
+      "modulo": "Perfil",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2094:11739",
+      "nome": "Perfil • Visitante • Friendship • Claro • Menu de segurança",
+      "modulo": "Perfil",
+      "tipo": "menu_modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2094:11805",
+      "nome": "Perfil • Visitante • Friendship • Claro • Bloquear perfil",
+      "modulo": "Perfil",
+      "tipo": "menu_modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2094:11876",
+      "nome": "Perfil • Visitante • Friendship • Claro • Denunciar perfil",
+      "modulo": "Perfil",
+      "tipo": "menu_modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2094:11957",
+      "nome": "Perfil • Visitante • Friendship • Escuro • Menu de segurança",
+      "modulo": "Perfil",
+      "tipo": "menu_modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2094:12023",
+      "nome": "Perfil • Visitante • Friendship • Escuro • Bloquear perfil",
+      "modulo": "Perfil",
+      "tipo": "menu_modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2094:12094",
+      "nome": "Perfil • Visitante • Friendship • Escuro • Denunciar perfil",
+      "modulo": "Perfil",
+      "tipo": "menu_modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2094:12175",
+      "nome": "Perfil • Visitante • FindLove • Claro • Menu de segurança",
+      "modulo": "Perfil",
+      "tipo": "menu_modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2094:12241",
+      "nome": "Perfil • Visitante • FindLove • Claro • Bloquear perfil",
+      "modulo": "Perfil",
+      "tipo": "menu_modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2094:12312",
+      "nome": "Perfil • Visitante • FindLove • Claro • Denunciar perfil",
+      "modulo": "Perfil",
+      "tipo": "menu_modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2094:12393",
+      "nome": "Perfil • Visitante • FindLove • Escuro • Menu de segurança",
+      "modulo": "Perfil",
+      "tipo": "menu_modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2094:12459",
+      "nome": "Perfil • Visitante • FindLove • Escuro • Bloquear perfil",
+      "modulo": "Perfil",
+      "tipo": "menu_modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2094:12530",
+      "nome": "Perfil • Visitante • FindLove • Escuro • Denunciar perfil",
+      "modulo": "Perfil",
+      "tipo": "menu_modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2056:5525",
+      "nome": "Editar perfil • Modal • Alterar foto • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:5633",
+      "nome": "Editar perfil • Modal • Alterar banner • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:5740",
+      "nome": "Editar perfil • Modal • Alterar capa • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:5848",
+      "nome": "Editar perfil • Modal • Remover música? • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:5952",
+      "nome": "Editar perfil • Modal • Editar interesses • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:6083",
+      "nome": "Editar perfil • Modal • Gerenciar destaques • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:6208",
+      "nome": "Editar perfil • Modal • Adicionar destaque • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:6320",
+      "nome": "Editar perfil • Modal • Editar destaque • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:6431",
+      "nome": "Editar perfil • Modal • Remover destaque? • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:6535",
+      "nome": "Editar perfil • Modal • Descartar alterações? • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:6906",
+      "nome": "Editar perfil • Modal • Alterar foto • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:7014",
+      "nome": "Editar perfil • Modal • Alterar banner • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:7121",
+      "nome": "Editar perfil • Modal • Alterar capa • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:7229",
+      "nome": "Editar perfil • Modal • Remover música? • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:7333",
+      "nome": "Editar perfil • Modal • Editar interesses • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:7464",
+      "nome": "Editar perfil • Modal • Gerenciar destaques • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:7589",
+      "nome": "Editar perfil • Modal • Adicionar destaque • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:7701",
+      "nome": "Editar perfil • Modal • Editar destaque • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:7812",
+      "nome": "Editar perfil • Modal • Remover destaque? • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:7916",
+      "nome": "Editar perfil • Modal • Descartar alterações? • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2087:11216",
+      "nome": "Editar perfil • FindLove • Modal • Alterar foto • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:11382",
+      "nome": "Editar perfil • FindLove • Modal • Alterar banner • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:11547",
+      "nome": "Editar perfil • FindLove • Modal • Alterar capa • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:11713",
+      "nome": "Editar perfil • FindLove • Modal • Remover música? • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:11875",
+      "nome": "Editar perfil • FindLove • Modal • Editar interesses • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:12064",
+      "nome": "Editar perfil • FindLove • Modal • Gerenciar destaques • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:12247",
+      "nome": "Editar perfil • FindLove • Modal • Adicionar destaque • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:12417",
+      "nome": "Editar perfil • FindLove • Modal • Editar destaque • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:12586",
+      "nome": "Editar perfil • FindLove • Modal • Remover destaque? • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:12748",
+      "nome": "Editar perfil • FindLove • Modal • Descartar alterações? • Claro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:13063",
+      "nome": "Editar perfil • FindLove • Modal • Alterar foto • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:13229",
+      "nome": "Editar perfil • FindLove • Modal • Alterar banner • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:13394",
+      "nome": "Editar perfil • FindLove • Modal • Alterar capa • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:13560",
+      "nome": "Editar perfil • FindLove • Modal • Remover música? • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:13722",
+      "nome": "Editar perfil • FindLove • Modal • Editar interesses • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:13911",
+      "nome": "Editar perfil • FindLove • Modal • Gerenciar destaques • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:14094",
+      "nome": "Editar perfil • FindLove • Modal • Adicionar destaque • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:14264",
+      "nome": "Editar perfil • FindLove • Modal • Editar destaque • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:14433",
+      "nome": "Editar perfil • FindLove • Modal • Remover destaque? • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2087:14595",
+      "nome": "Editar perfil • FindLove • Modal • Descartar alterações? • Escuro",
+      "modulo": "Perfil",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2028:1261",
+      "nome": "Descobrir • Friendship • Estudo visual Claro",
+      "modulo": "Descobrir",
+      "tipo": "tela_base",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2028:1315",
+      "nome": "Descobrir • Friendship • Estudo visual Escuro",
+      "modulo": "Descobrir",
+      "tipo": "tela_base",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2030:1051",
+      "nome": "Descobrir • Friendship • Convite enviado • Claro",
+      "modulo": "Descobrir",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2030:1119",
+      "nome": "Descobrir • Friendship • Aguardando aceitação • Claro",
+      "modulo": "Descobrir",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2030:1179",
+      "nome": "Descobrir • Friendship • Sem novos perfis • Claro",
+      "modulo": "Descobrir",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2030:1236",
+      "nome": "Descobrir • Friendship • Convite enviado • Escuro",
+      "modulo": "Descobrir",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2030:1303",
+      "nome": "Descobrir • Friendship • Aguardando aceitação • Escuro",
+      "modulo": "Descobrir",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2030:1363",
+      "nome": "Descobrir • Friendship • Sem novos perfis • Escuro",
+      "modulo": "Descobrir",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2033:1261",
+      "nome": "Descobrir • FindLove • Normal • Claro",
+      "modulo": "Descobrir",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2033:1351",
+      "nome": "Descobrir • FindLove • Convite enviado • Claro",
+      "modulo": "Descobrir",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2033:1452",
+      "nome": "Descobrir • FindLove • Aguardando aceitação • Claro",
+      "modulo": "Descobrir",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2033:1540",
+      "nome": "Descobrir • FindLove • Sem novos perfis • Claro",
+      "modulo": "Descobrir",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2033:1608",
+      "nome": "Descobrir • FindLove • Normal • Escuro",
+      "modulo": "Descobrir",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2033:1698",
+      "nome": "Descobrir • FindLove • Convite enviado • Escuro",
+      "modulo": "Descobrir",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2033:1799",
+      "nome": "Descobrir • FindLove • Aguardando aceitação • Escuro",
+      "modulo": "Descobrir",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2033:1887",
+      "nome": "Descobrir • FindLove • Sem novos perfis • Escuro",
+      "modulo": "Descobrir",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2017:510",
+      "nome": "Solicitações • Recebidas • Claro",
+      "modulo": "Solicitações",
+      "tipo": "aba",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2017:587",
+      "nome": "Solicitações • Enviadas • Claro",
+      "modulo": "Solicitações",
+      "tipo": "aba",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2017:670",
+      "nome": "Solicitações • Recebidas • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "aba",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2017:747",
+      "nome": "Solicitações • Enviadas • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "aba",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2019:706",
+      "nome": "Solicitações • FindLove • Recebidas • Claro",
+      "modulo": "Solicitações",
+      "tipo": "aba",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2019:783",
+      "nome": "Solicitações • FindLove • Recebidas • Claro • Vazio",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2019:829",
+      "nome": "Solicitações • FindLove • Enviadas • Claro",
+      "modulo": "Solicitações",
+      "tipo": "aba",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2019:890",
+      "nome": "Solicitações • FindLove • Enviadas • Claro • Vazio",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2019:958",
+      "nome": "Solicitações • FindLove • Recebidas • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "aba",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2019:1035",
+      "nome": "Solicitações • FindLove • Recebidas • Escuro • Vazio",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2019:1081",
+      "nome": "Solicitações • FindLove • Enviadas • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "aba",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2019:1142",
+      "nome": "Solicitações • FindLove • Enviadas • Escuro • Vazio",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2058:6137",
+      "nome": "Solicitações • Recebidas • Claro • Vazio",
+      "modulo": "Solicitações",
+      "tipo": "referencia_duplicada_a_conferir",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2058:6221",
+      "nome": "Solicitações • Enviadas • Claro • Vazio",
+      "modulo": "Solicitações",
+      "tipo": "referencia_duplicada_a_conferir",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2058:6289",
+      "nome": "Solicitações • Recebidas • Escuro • Vazio",
+      "modulo": "Solicitações",
+      "tipo": "referencia_duplicada_a_conferir",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2058:6373",
+      "nome": "Solicitações • Enviadas • Escuro • Vazio",
+      "modulo": "Solicitações",
+      "tipo": "referencia_duplicada_a_conferir",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2064:10646",
+      "nome": "Solicitações • Recebidas • Claro • Vazio",
+      "modulo": "Solicitações",
+      "tipo": "referencia_duplicada_a_conferir",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2064:10663",
+      "nome": "Solicitações • Enviadas • Claro • Vazio",
+      "modulo": "Solicitações",
+      "tipo": "referencia_duplicada_a_conferir",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2064:10680",
+      "nome": "Solicitações • Recebidas • Escuro • Vazio",
+      "modulo": "Solicitações",
+      "tipo": "referencia_duplicada_a_conferir",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2064:10697",
+      "nome": "Solicitações • Enviadas • Escuro • Vazio",
+      "modulo": "Solicitações",
+      "tipo": "referencia_duplicada_a_conferir",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2049:2991",
+      "nome": "Solicitações • Friendship • Buscar usuário • Inicial • Claro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2049:3041",
+      "nome": "Solicitações • Friendship • Buscar usuário • Encontrado • Claro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2049:3096",
+      "nome": "Solicitações • Friendship • Buscar usuário • Não encontrado • Claro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2049:3146",
+      "nome": "Solicitações • Friendship • Buscar usuário • Enviado • Claro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2049:3201",
+      "nome": "Solicitações • Friendship • Buscar usuário • Já adicionado • Claro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2068:11012",
+      "nome": "Solicitações • Friendship • Buscar usuário • @ inválido • Claro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2049:3256",
+      "nome": "Solicitações • Friendship • Buscar usuário • Inicial • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2049:3306",
+      "nome": "Solicitações • Friendship • Buscar usuário • Encontrado • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2049:3361",
+      "nome": "Solicitações • Friendship • Buscar usuário • Não encontrado • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2049:3411",
+      "nome": "Solicitações • Friendship • Buscar usuário • Enviado • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2049:3466",
+      "nome": "Solicitações • Friendship • Buscar usuário • Já adicionado • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2068:11066",
+      "nome": "Solicitações • Friendship • Buscar usuário • @ inválido • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2049:3521",
+      "nome": "Solicitações • FindLove • Buscar usuário • Inicial • Claro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2049:3571",
+      "nome": "Solicitações • FindLove • Buscar usuário • Encontrado • Claro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2049:3627",
+      "nome": "Solicitações • FindLove • Buscar usuário • Não encontrado • Claro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2049:3677",
+      "nome": "Solicitações • FindLove • Buscar usuário • Enviado • Claro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2049:3733",
+      "nome": "Solicitações • FindLove • Buscar usuário • Já adicionado • Claro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2068:11120",
+      "nome": "Solicitações • FindLove • Buscar usuário • @ inválido • Claro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2049:3789",
+      "nome": "Solicitações • FindLove • Buscar usuário • Inicial • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2049:3839",
+      "nome": "Solicitações • FindLove • Buscar usuário • Encontrado • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2049:3895",
+      "nome": "Solicitações • FindLove • Buscar usuário • Não encontrado • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2049:3945",
+      "nome": "Solicitações • FindLove • Buscar usuário • Enviado • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2049:4001",
+      "nome": "Solicitações • FindLove • Buscar usuário • Já adicionado • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2068:11174",
+      "nome": "Solicitações • FindLove • Buscar usuário • @ inválido • Escuro",
+      "modulo": "Solicitações",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2041:1509",
+      "nome": "Conversas • Friendship • Lista • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2041:1584",
+      "nome": "Conversas • Friendship • Pesquisa • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2041:1647",
+      "nome": "Conversas • Friendship • Chat aberto • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2041:1754",
+      "nome": "Conversas • Friendship • Digitando • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2041:1865",
+      "nome": "Conversas • Friendship • Lista • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2041:1940",
+      "nome": "Conversas • Friendship • Pesquisa • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2041:2003",
+      "nome": "Conversas • Friendship • Chat aberto • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2041:2110",
+      "nome": "Conversas • Friendship • Digitando • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2041:2247",
+      "nome": "Conversas • FindLove • Lista • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2041:2351",
+      "nome": "Conversas • FindLove • Pesquisa • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2041:2443",
+      "nome": "Conversas • FindLove • Chat aberto • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2041:2579",
+      "nome": "Conversas • FindLove • Digitando • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2041:2715",
+      "nome": "Conversas • FindLove • Lista • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2041:2819",
+      "nome": "Conversas • FindLove • Pesquisa • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2041:2911",
+      "nome": "Conversas • FindLove • Chat aberto • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2041:3047",
+      "nome": "Conversas • FindLove • Digitando • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:6260",
+      "nome": "Conversas • Friendship • Menu da conversa • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:6359",
+      "nome": "Conversas • Friendship • Silenciar notificações • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:6451",
+      "nome": "Conversas • Friendship • Excluir conversa • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:6543",
+      "nome": "Conversas • Friendship • Bloquear usuário • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:6635",
+      "nome": "Conversas • Friendship • Denunciar usuário • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:6737",
+      "nome": "Conversas • Friendship • Prévia de imagem • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:6832",
+      "nome": "Conversas • Friendship • Imagem na conversa • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:6918",
+      "nome": "Conversas • Friendship • Visualizar imagem • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:7007",
+      "nome": "Conversas • Friendship • Menu de mensagem • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:7100",
+      "nome": "Conversas • Friendship • Editar mensagem • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:7194",
+      "nome": "Conversas • Friendship • Excluir mensagem • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:7286",
+      "nome": "Conversas • Friendship • Sem conversas • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:7397",
+      "nome": "Conversas • Friendship • Busca vazia • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:7508",
+      "nome": "Conversas • Friendship • Sem mensagens • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:7593",
+      "nome": "Conversas • Friendship • Falha no envio • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:7679",
+      "nome": "Conversas • Friendship • Não lida • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:7766",
+      "nome": "Conversas • Friendship • Mensagem editada • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:7850",
+      "nome": "Conversas • Friendship • Perfil do contato • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:7975",
+      "nome": "Conversas • Friendship • Menu da conversa • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:8074",
+      "nome": "Conversas • Friendship • Silenciar notificações • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:8166",
+      "nome": "Conversas • Friendship • Excluir conversa • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:8258",
+      "nome": "Conversas • Friendship • Bloquear usuário • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:8350",
+      "nome": "Conversas • Friendship • Denunciar usuário • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:8452",
+      "nome": "Conversas • Friendship • Prévia de imagem • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:8547",
+      "nome": "Conversas • Friendship • Imagem na conversa • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:8633",
+      "nome": "Conversas • Friendship • Visualizar imagem • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:8722",
+      "nome": "Conversas • Friendship • Menu de mensagem • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:8815",
+      "nome": "Conversas • Friendship • Editar mensagem • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:8909",
+      "nome": "Conversas • Friendship • Excluir mensagem • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:9001",
+      "nome": "Conversas • Friendship • Sem conversas • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:9112",
+      "nome": "Conversas • Friendship • Busca vazia • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:9223",
+      "nome": "Conversas • Friendship • Sem mensagens • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:9308",
+      "nome": "Conversas • Friendship • Falha no envio • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:9394",
+      "nome": "Conversas • Friendship • Não lida • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:9481",
+      "nome": "Conversas • Friendship • Mensagem editada • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:9565",
+      "nome": "Conversas • Friendship • Perfil do contato • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:9690",
+      "nome": "Conversas • FindLove • Menu da conversa • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:9789",
+      "nome": "Conversas • FindLove • Silenciar notificações • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:9881",
+      "nome": "Conversas • FindLove • Excluir conversa • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:9973",
+      "nome": "Conversas • FindLove • Bloquear usuário • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:10065",
+      "nome": "Conversas • FindLove • Denunciar usuário • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:10167",
+      "nome": "Conversas • FindLove • Prévia de imagem • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:10262",
+      "nome": "Conversas • FindLove • Imagem na conversa • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:10348",
+      "nome": "Conversas • FindLove • Visualizar imagem • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:10437",
+      "nome": "Conversas • FindLove • Menu de mensagem • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:10530",
+      "nome": "Conversas • FindLove • Editar mensagem • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:10624",
+      "nome": "Conversas • FindLove • Excluir mensagem • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:10716",
+      "nome": "Conversas • FindLove • Sem conversas • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:10827",
+      "nome": "Conversas • FindLove • Busca vazia • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:10938",
+      "nome": "Conversas • FindLove • Sem mensagens • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:11023",
+      "nome": "Conversas • FindLove • Falha no envio • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:11109",
+      "nome": "Conversas • FindLove • Não lida • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:11196",
+      "nome": "Conversas • FindLove • Mensagem editada • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:11280",
+      "nome": "Conversas • FindLove • Perfil do contato • Claro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:11405",
+      "nome": "Conversas • FindLove • Menu da conversa • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:11504",
+      "nome": "Conversas • FindLove • Silenciar notificações • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:11596",
+      "nome": "Conversas • FindLove • Excluir conversa • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:11688",
+      "nome": "Conversas • FindLove • Bloquear usuário • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:11780",
+      "nome": "Conversas • FindLove • Denunciar usuário • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:11882",
+      "nome": "Conversas • FindLove • Prévia de imagem • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:11977",
+      "nome": "Conversas • FindLove • Imagem na conversa • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:12063",
+      "nome": "Conversas • FindLove • Visualizar imagem • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:12152",
+      "nome": "Conversas • FindLove • Menu de mensagem • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:12245",
+      "nome": "Conversas • FindLove • Editar mensagem • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:12339",
+      "nome": "Conversas • FindLove • Excluir mensagem • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:12431",
+      "nome": "Conversas • FindLove • Sem conversas • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:12542",
+      "nome": "Conversas • FindLove • Busca vazia • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:12653",
+      "nome": "Conversas • FindLove • Sem mensagens • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:12738",
+      "nome": "Conversas • FindLove • Falha no envio • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:12824",
+      "nome": "Conversas • FindLove • Não lida • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:12911",
+      "nome": "Conversas • FindLove • Mensagem editada • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:12995",
+      "nome": "Conversas • FindLove • Perfil do contato • Escuro",
+      "modulo": "Conversas",
+      "tipo": "estado",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2045:2321",
+      "nome": "Configurações • Friendship • Conta e segurança • Claro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2045:2397",
+      "nome": "Configurações • Friendship • Privacidade • Claro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2045:2473",
+      "nome": "Configurações • Friendship • Preferências • Claro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2045:2561",
+      "nome": "Configurações • Friendship • Suporte • Claro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2045:2641",
+      "nome": "Configurações • Friendship • Conta e segurança • Escuro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2045:2717",
+      "nome": "Configurações • Friendship • Privacidade • Escuro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2045:2793",
+      "nome": "Configurações • Friendship • Preferências • Escuro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2045:2881",
+      "nome": "Configurações • Friendship • Suporte • Escuro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2045:2991",
+      "nome": "Configurações • FindLove • Conta e segurança • Claro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2045:3067",
+      "nome": "Configurações • FindLove • Privacidade • Claro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2045:3143",
+      "nome": "Configurações • FindLove • Preferências • Claro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2045:3231",
+      "nome": "Configurações • FindLove • Suporte • Claro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2045:3311",
+      "nome": "Configurações • FindLove • Conta e segurança • Escuro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2045:3387",
+      "nome": "Configurações • FindLove • Privacidade • Escuro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2045:3463",
+      "nome": "Configurações • FindLove • Preferências • Escuro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2045:3551",
+      "nome": "Configurações • FindLove • Suporte • Escuro",
+      "modulo": "Configurações",
+      "tipo": "aba",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:3551",
+      "nome": "Configurações • Modal • Friendship • Alterar e-mail • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:3604",
+      "nome": "Configurações • Modal • Friendship • Alterar telefone • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:3657",
+      "nome": "Configurações • Modal • Friendship • Alterar senha • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:3710",
+      "nome": "Configurações • Modal • Friendship • Sair da conta? • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:3751",
+      "nome": "Configurações • Modal • Friendship • Excluir conta? • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:3800",
+      "nome": "Configurações • Modal • Friendship • Usuários bloqueados • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:3851",
+      "nome": "Configurações • Modal • Friendship • Usuários bloqueados • Vazio • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:3891",
+      "nome": "Configurações • Modal • Friendship • Desbloquear usuário? • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:3932",
+      "nome": "Configurações • Modal • Friendship • Verificar código • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:4104",
+      "nome": "Configurações • Modal • Friendship • Alterar e-mail • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:4157",
+      "nome": "Configurações • Modal • Friendship • Alterar telefone • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:4210",
+      "nome": "Configurações • Modal • Friendship • Alterar senha • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:4263",
+      "nome": "Configurações • Modal • Friendship • Sair da conta? • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:4304",
+      "nome": "Configurações • Modal • Friendship • Excluir conta? • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:4353",
+      "nome": "Configurações • Modal • Friendship • Usuários bloqueados • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:4404",
+      "nome": "Configurações • Modal • Friendship • Usuários bloqueados • Vazio • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:4444",
+      "nome": "Configurações • Modal • Friendship • Desbloquear usuário? • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:4485",
+      "nome": "Configurações • Modal • Friendship • Verificar código • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:4660",
+      "nome": "Configurações • Modal • FindLove • Alterar e-mail • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:4713",
+      "nome": "Configurações • Modal • FindLove • Alterar telefone • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:4766",
+      "nome": "Configurações • Modal • FindLove • Alterar senha • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:4819",
+      "nome": "Configurações • Modal • FindLove • Sair da conta? • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:4860",
+      "nome": "Configurações • Modal • FindLove • Excluir conta? • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:4909",
+      "nome": "Configurações • Modal • FindLove • Usuários bloqueados • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:4960",
+      "nome": "Configurações • Modal • FindLove • Usuários bloqueados • Vazio • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:5000",
+      "nome": "Configurações • Modal • FindLove • Desbloquear usuário? • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:5041",
+      "nome": "Configurações • Modal • FindLove • Verificar código • Claro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:5187",
+      "nome": "Configurações • Modal • FindLove • Alterar e-mail • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:5240",
+      "nome": "Configurações • Modal • FindLove • Alterar telefone • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:5293",
+      "nome": "Configurações • Modal • FindLove • Alterar senha • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:5346",
+      "nome": "Configurações • Modal • FindLove • Sair da conta? • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:5387",
+      "nome": "Configurações • Modal • FindLove • Excluir conta? • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:5436",
+      "nome": "Configurações • Modal • FindLove • Usuários bloqueados • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:5487",
+      "nome": "Configurações • Modal • FindLove • Usuários bloqueados • Vazio • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:5527",
+      "nome": "Configurações • Modal • FindLove • Desbloquear usuário? • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:5568",
+      "nome": "Configurações • Modal • FindLove • Verificar código • Escuro",
+      "modulo": "Configurações",
+      "tipo": "modal",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2066:10589",
+      "nome": "gg:smile-none",
+      "modulo": "Recursos",
+      "tipo": "referencia_componente",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2066:10593",
+      "nome": "bi:person-fill",
+      "modulo": "Recursos",
+      "tipo": "referencia_componente",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2106:12099",
+      "nome": "Referência de status de mensagem • Claro",
+      "modulo": "Conversas",
+      "tipo": "referencia_componente",
+      "tema": "Claro",
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2106:12119",
+      "nome": "Referência de status de mensagem • Escuro",
+      "modulo": "Conversas",
+      "tipo": "referencia_componente",
+      "tema": "Escuro",
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2006:75",
+      "nome": "Auth / Campo",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2006:77",
+      "nome": "Auth / Senha",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2006:81",
+      "nome": "Auth / Botão",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2006:83",
+      "nome": "Auth / Dígito",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2006:85",
+      "nome": "Auth / Marca",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2013:144",
+      "nome": "Sender / Navegação / Friendship",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2013:176",
+      "nome": "Sender / Navegação / FindLove — visual",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2017:458",
+      "nome": "Sender / Navegação / Solicitações",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2017:488",
+      "nome": "Solicitações / Recebida / Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2017:500",
+      "nome": "Solicitações / Enviada / Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2017:648",
+      "nome": "Solicitações / Recebida / Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2017:660",
+      "nome": "Solicitações / Enviada / Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2019:652",
+      "nome": "Sender / Navegação / Solicitações FindLove",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2019:684",
+      "nome": "FindLove / Exemplo Recebido / Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2019:696",
+      "nome": "FindLove / Exemplo Enviado / Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2019:936",
+      "nome": "FindLove / Exemplo Recebido / Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2019:948",
+      "nome": "FindLove / Exemplo Enviado / Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2021:993",
+      "nome": "Sender / Navegação / Descobrir Friendship",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2028:1231",
+      "nome": "Sender / Navegação / Friendship gradiente",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2033:1231",
+      "nome": "Sender / Navegação / FindLove gradiente",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2041:1475",
+      "nome": "Sender / Navegação / Conversas Friendship",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2041:1505",
+      "nome": "Sender / Contato / Friendship Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2041:1861",
+      "nome": "Sender / Contato / Friendship Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2041:2217",
+      "nome": "Sender / Navegação / Conversas FindLove",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2045:2287",
+      "nome": "Sender / Navegação / Configurações Friendship",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2045:2317",
+      "nome": "Sender / Configuração / Linha Friendship Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2045:2637",
+      "nome": "Sender / Configuração / Linha Friendship Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2045:2957",
+      "nome": "Sender / Navegação / Configurações FindLove",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": null,
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2045:2987",
+      "nome": "Sender / Configuração / Linha FindLove Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2045:3307",
+      "nome": "Sender / Configuração / Linha FindLove Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:3547",
+      "nome": "Sender / Modal / Campo Friendship Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:3977",
+      "nome": "Sender / Modal / Campo Friendship Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2051:4530",
+      "nome": "Sender / Modal / Campo FindLove Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2051:5086",
+      "nome": "Sender / Modal / Campo FindLove Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2054:5275",
+      "nome": "Sender / Perfil / Ação Friendship Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2054:5465",
+      "nome": "Sender / Perfil / Ação Friendship Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2054:5655",
+      "nome": "Sender / Perfil / Ação FindLove Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2054:5847",
+      "nome": "Sender / Perfil / Ação FindLove Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2056:5519",
+      "nome": "Sender / Edição / Campo Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:5523",
+      "nome": "Sender / Edição / Interesse Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:6639",
+      "nome": "Sender / Edição / Campo Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2056:6643",
+      "nome": "Sender / Edição / Interesse Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": null,
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:6257",
+      "nome": "Sender / Chat / Opção Friendship Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:7942",
+      "nome": "Sender / Chat / Opção Friendship Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2060:9657",
+      "nome": "Sender / Chat / Opção FindLove Claro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2060:11372",
+      "nome": "Sender / Chat / Opção FindLove Escuro",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2077:10764",
+      "nome": "Sender / Descobrir / Friendship / Claro / Música",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2077:10771",
+      "nome": "Sender / Descobrir / Friendship / Claro / Jogos",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2077:10775",
+      "nome": "Sender / Descobrir / Friendship / Claro / Programação",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2077:10777",
+      "nome": "Sender / Descobrir / Friendship / Claro / Filmes",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2077:10781",
+      "nome": "Sender / Descobrir / Friendship / Claro / Fotografia",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2077:10875",
+      "nome": "Sender / Descobrir / Friendship / Escuro / Música",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2077:10882",
+      "nome": "Sender / Descobrir / Friendship / Escuro / Jogos",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2077:10886",
+      "nome": "Sender / Descobrir / Friendship / Escuro / Programação",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2077:10888",
+      "nome": "Sender / Descobrir / Friendship / Escuro / Filmes",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2077:10892",
+      "nome": "Sender / Descobrir / Friendship / Escuro / Fotografia",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "Friendship",
+      "escopo": "referencia_frontend"
+    },
+    {
+      "id": "2077:10986",
+      "nome": "Sender / Descobrir / FindLove / Claro / Música",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2077:10993",
+      "nome": "Sender / Descobrir / FindLove / Claro / Filmes",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2077:10997",
+      "nome": "Sender / Descobrir / FindLove / Claro / Fotografia",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2077:11006",
+      "nome": "Sender / Descobrir / FindLove / Claro / Arte",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2077:11010",
+      "nome": "Sender / Descobrir / FindLove / Claro / Leitura",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Claro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2077:11129",
+      "nome": "Sender / Descobrir / FindLove / Escuro / Música",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2077:11136",
+      "nome": "Sender / Descobrir / FindLove / Escuro / Filmes",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2077:11140",
+      "nome": "Sender / Descobrir / FindLove / Escuro / Fotografia",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2077:11149",
+      "nome": "Sender / Descobrir / FindLove / Escuro / Arte",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    },
+    {
+      "id": "2077:11153",
+      "nome": "Sender / Descobrir / FindLove / Escuro / Leitura",
+      "modulo": "Componentes",
+      "tipo": "componente",
+      "tema": "Escuro",
+      "modo": "FindLove",
+      "escopo": "visual_estatico"
+    }
+  ]
+}

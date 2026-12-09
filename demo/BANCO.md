@@ -5,7 +5,7 @@ O back-end continua com application.properties, sem Spring Profiles ou novas cla
 ## Configurar no VS Code
 
 1. Na pasta demo, copie .env.example para .env e preencha MYSQL_URL, MYSQL_USER e MYSQL_PASSWORD somente no arquivo privado. Use o hostname, porta e banco fornecidos pela responsável; a URL deve ser JDBC, sem usuário/senha ou parâmetros SSL. Não use createDatabaseIfNotExist no banco compartilhado.
-2. Obtenha o certificado CA do projeto pelo console da Aiven, conferindo sua origem com a responsável. Guarde como demo/.local/ca.pem. Crie o truststore local com o JDK, a partir de demo:
+2. Para reproduzir a conexão comprovada em 09/12/2026, defina MYSQL_SSL_MODE=REQUIRED no .env e deixe MYSQL_TRUSTSTORE_URL/PASSWORD vazios. TLS obrigatório, sem validar certificado/hostname; SELECT 1 e Hibernate validate aprovados sem escrita. Para validar certificado, defina MYSQL_SSL_MODE=VERIFY_IDENTITY e obtenha o certificado CA do projeto pelo console da Aiven, conferindo a origem com a responsável. Guarde como demo/.local/ca.pem. Crie o truststore local com o JDK, a partir de demo:
 
    ~~~powershell
    New-Item -ItemType Directory -Force .local
@@ -16,7 +16,7 @@ O back-end continua com application.properties, sem Spring Profiles ou novas cla
 3. Use CHAVE=valor, sem export/aspas. O arquivo é lido como propriedades Java: uma barra invertida literal precisa ser duplicada. O Spring carrega .env do diretório de execução; por isso, inicie o Maven/JAR dentro de demo.
 4. Depois de autorizada a primeira conexão, use a tarefa **Sender: Spring Boot** (ou, dentro de demo, .\mvnw.cmd spring-boot:run; no Linux, ./mvnw spring-boot:run). **Sender: iniciar completo** inicia front e essa execução principal com Resend. Não exige instalar o MySQL local. O JDK precisa estar no JAVA_HOME/PATH.
 
-TLS usa VERIFY_IDENTITY por padrão, valida CA e hostname e não recorre ao truststore do sistema. Não configure useSSL, sslMode, certificados ou senhas na query de MYSQL_URL, pois a URL do Connector/J pode sobrepor propriedades. MYSQL_SSL_MODE é usado internamente pelas tarefas locais; não definir DISABLED/REQUIRED na Aiven. Sem configuração ou certificado válido, a execução deve falhar; não há fallback para MySQL local.
+Sem MYSQL_SSL_MODE explícito, TLS usa VERIFY_IDENTITY por padrão, valida CA e hostname e não recorre ao truststore do sistema. Não configure useSSL, sslMode, certificados ou senhas na query de MYSQL_URL, pois a URL do Connector/J pode sobrepor propriedades. MYSQL_SSL_MODE=REQUIRED foi o modo remoto comprovado. DISABLED somente nas tarefas locais isoladas, nunca na Aiven. Sem configuração ou certificado válido, a execução deve falhar; não há fallback para MySQL local.
 
 Hibernate usa ddl-auto=validate por padrão no banco compartilhado: confere a estrutura existente e falha se houver incompatibilidade, sem criar ou alterar tabelas automaticamente. update é aplicado somente pelas execuções locais e pelo teste Java isolado. show-sql=false evita logs SQL desnecessários. Não há senha root/root no código.
 
@@ -35,6 +35,6 @@ Configure no ambiente do aplicativo os mesmos MYSQL_URL, MYSQL_USER, MYSQL_PASSW
 - **Sender: testes MySQL** / -Acao Testes: usa sender_testes e MYSQL_TEST_USER/MYSQL_TEST_PASSWORD. O teste Java também fixa URL/schema local e desativa importação de .env, mesmo fora da tarefa. Nunca apontar esses nomes para o banco compartilhado.
 - Somente as execuções locais usam ddl-auto=update e SSL desativado. Variáveis substituídas pelas tarefas são restauradas ao terminar. Host/porta/auth/TLS/remetente SMTP são fixados em Mailpit local, mesmo se variáveis Resend estiverem definidas no processo.
 
-.env, .local/, *.p12 e *.jks estão ignorados; somente .env.example pode ser versionado. Conexão à Aiven, envio pelo Resend e implantação no Azure dependem de autorização e verificação próprias.
+.env, .local/, *.p12 e *.jks estão ignorados; somente .env.example pode ser versionado. Aiven validada somente em leitura/schema, sem autorizar testes/escritas no compartilhado. Resend externo e Azure não homologados.
 
 Referências: [configuração externa do Spring Boot](https://docs.spring.io/spring-boot/reference/features/external-config.html), [validação TLS no Connector/J](https://dev.mysql.com/doc/connectors/en/connector-j-server-authentication.html), [CA exigida pela Aiven](https://aiven.io/docs/platform/concepts/tls-ssl-certificates).

@@ -1,8 +1,14 @@
 # Sender no VS Code
 
+## Retomada em outro computador
+
+Leia [docs/CONTINUIDADE.md](docs/CONTINUIDADE.md). Clone pedro/integracao, abra a raiz no VS Code, instale ferramentas/recomendações, prepare MySQL isolado novo e use Sender: iniciar local com Mailpit. .local é gerado na nova máquina; não copiar arquivos privados. Credenciais compartilhadas somente por canal privado com a responsável.
+
+Mailpit/cadastro completo, login, perfil/logout/edição e ações sociais já homologados; bloqueios antigos abaixo são históricos. Próxima prioridade: Conversas básicas com texto/histórico/polling. Resend principal sem envio externo homologado; Aiven validada em leitura/schema com REQUIRED, que não verifica certificado.
+
 ## Configuração atual do banco
 
-Preparação do principal compartilhado e TLS em [demo/BANCO.md](demo/BANCO.md). Execute o Maven dentro de demo para carregar o .env privado; variáveis do Azure têm prioridade. Aiven não foi conectada nesta preparação. Use as tarefas **locais** para testes e demonstrações isolados. Os registros históricos abaixo não substituem esse guia.
+Preparação do principal compartilhado e TLS em [demo/BANCO.md](demo/BANCO.md). Execute o Maven dentro de demo para carregar o .env privado; variáveis do Azure têm prioridade. Aiven posteriormente validada: SELECT 1, TLS REQUIRED e Hibernate validate (09/12/2026), sem escrita; veja BANCO.md. Use as tarefas **locais** para testes e demonstrações isolados. Os registros históricos abaixo não substituem esse guia.
 
 ## Escopo da preparação original
 
