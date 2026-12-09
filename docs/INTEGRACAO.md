@@ -161,3 +161,9 @@ application.properties recebe MYSQL_URL, MYSQL_USER, MYSQL_PASSWORD e carrega de
 ## E-mail conciliado com a Madu
 
 EmailService original centraliza JavaMailSender para recuperação (método preservado) e envio de cadastro (movido de UsuarioService). Resend é o principal; SENDER_MAIL_* externos, sem valores privados no código. Mailpit somente nas execuções/testes locais, que fixam host/porta/auth/TLS/remetente. MySQL compartilhado permanece validate/TLS, local update, sem Spring Profiles. Contratos HTTP de cadastro/verificação preservados e envio/confirmacão real regressados com Mailpit, sem SMTP externo.
+
+## Conversas básicas entre amigos — 09/12/2026
+
+GET /conexoes/ativas/{usuarioId} fornece os contatos e GET /conversas/usuario/{usuarioId} fornece as conversas da sessão. POST /conversas reaproveita ConversaRequest e devolve a mesma conversa ao reabrir a mesma amizade. O ID informado do autor deve coincidir com o da HttpSession. IDs de perfil, conexão, conversa e mensagem têm funções distintas. Consultas e mutações verificam participantes, amizade ativa e bloqueio bilateral. Conversas indisponíveis devolvem 404 e sessão ausente devolve 401.
+
+GET /mensagens/conversa/{conversaId} lê o histórico autorizado. POST /mensagens confirma mensagens de texto de até 4000 caracteres; remetente precisa coincidir com o da sessão. A resposta mantém o ID real e inclui datas com fuso. Consultar histórico não atualiza lidoEm; a rota explícita de leitura permanece protegida e a tela não a chama nesta etapa. api.js centraliza HTTP. A tela consulta periodicamente lista e histórico selecionado, sem reenvio automático ou status de entrega presumido.

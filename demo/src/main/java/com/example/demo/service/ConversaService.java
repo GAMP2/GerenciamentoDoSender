@@ -3,97 +3,110 @@ package com.example.demo.service;
 import com.example.demo.dto.request.ConversaRequest;
 import com.example.demo.dto.response.ConversaResponse;
 import com.example.demo.entity.enums.StatusConexao;
+import com.example.demo.entity.enums.TipoConexao;
 import com.example.demo.mapper.ConversaMapper;
 import com.example.demo.entity.Conexao;
 import com.example.demo.entity.Conversa;
 import com.example.demo.entity.Usuario;
-import com.example.demo.repository.BloqueioRepository;
 import com.example.demo.repository.ConexaoRepository;
 import com.example.demo.repository.ConversaRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
-
-import static java.util.stream.Collectors.toList;
 
 @Service
 public class ConversaService {
 
     private final ConversaRepository conversaRepository;
     private final ConexaoRepository conexaoRepository;
-    private final BloqueioRepository bloqueioRepository;
     private final UsuarioService usuarioService;
     private final ConversaMapper conversaMapper;
+    private final EntityManager entityManager;
 
     public ConversaService(ConversaRepository conversaRepository,
                            ConexaoRepository conexaoRepository,
-                           BloqueioRepository bloqueioRepository,
                            UsuarioService usuarioService,
-                           ConversaMapper conversaMapper) {
+                           ConversaMapper conversaMapper, EntityManager entityManager) {
         this.conversaRepository = conversaRepository;
         this.conexaoRepository = conexaoRepository;
-        this.bloqueioRepository = bloqueioRepository;
         this.usuarioService = usuarioService;
         this.conversaMapper = conversaMapper;
+        this.entityManager = entityManager;
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public ConversaResponse iniciarConversa(ConversaRequest request) {
-        if (request.idUsuario1().equals(request.idUsuario2())) {
-            throw new IllegalArgumentException("Não é possível iniciar uma conversa consigo mesmo.");
+        UUID autor = request.idUsuario1();
+        UUID contato = request.idUsuario2();
+        if (autor.equals(contato)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Escolha outro usuário.");
         }
-
-        Usuario u1 = usuarioService.buscarEntidade(request.idUsuario1());
-        Usuario u2 = usuarioService.buscarEntidade(request.idUsuario2());
-
-        boolean bloqueado = bloqueioRepository.existsByUsuarioBloqueadorAndUsuarioBloqueado(u1, u2)
-                || bloqueioRepository.existsByUsuarioBloqueadorAndUsuarioBloqueado(u2, u1);
-
-        if (bloqueado) {
-            throw new IllegalStateException("Não é possível iniciar conversa devido a um bloqueio ativo.");
-        }
-
-        Conexao conexao = conexaoRepository.buscarEntreUsuarios(u1, u2)
-                .orElseThrow(() -> new RuntimeException("Conexão entre os usuários não encontrada."));
-
-        if (conexao.getStatus() != StatusConexao.ATIVA) {
-            throw new IllegalStateException("Vocês precisam aceitar a conexão antes de iniciar uma conversa.");
-        }
-
+        usuarioService.travarUsuarios(autor, contato);
+        Conexao amizade = conexaoRepository.listarEntreUsuarios(autor, contato, TipoConexao.AMIZADE).stream()
+                .filter(conexao -> conexao.getStatus() == StatusConexao.ATIVA)
+                .findFirst()
+                .orElseThrow(this::conversaIndisponivel);
+        entityManager.refresh(amizade, LockModeType.PESSIMISTIC_WRITE);
+        if (!amizadeDisponivel(amizade, autor)) throw conversaIndisponivel();
+        Conexao conexao = amizade;
         Conversa conversa = conversaRepository.findByConexao(conexao)
                 .orElseGet(() -> conversaRepository.save(new Conversa(conexao)));
-        // Se no seu construtor ela aceitar a conexão, você pode testar passando null: new Conversa(null);
-        // ou setando os campos se ela aceitar usuários: conversa.setUsuario1(u1); conversa.setUsuario2(u2);
-
-        conversa = conversaRepository.save(conversa);
-
         return conversaMapper.toResponse(conversa);
-
     }
 
     @Transactional(readOnly = true)
-    public ConversaResponse buscarPorId(UUID id) {
-        Conversa conversa = conversaRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Conversa não encontrada."));
-        return conversaMapper.toResponse(conversa);
+    public ConversaResponse buscarPorId(UUID id, UUID usuarioId) {
+        return conversaMapper.toResponse(exigirAcesso(id, usuarioId));
     }
+
     @Transactional(readOnly = true)
     public List<ConversaResponse> listarConversasDoUsuario(UUID usuarioId) {
         Usuario usuario = usuarioService.buscarEntidade(usuarioId);
-        return conversaRepository.findByConexaoUsuarioAOrConexaoUsuarioB(usuario, usuario)
-                .stream()
+        return conversaRepository.findByConexaoUsuarioAOrConexaoUsuarioB(usuario, usuario).stream()
+                .filter(conversa -> amizadeDisponivel(conversa.getConexao(), usuarioId))
                 .map(conversaMapper::toResponse)
                 .toList();
-
-    }
-    @org.springframework.transaction.annotation.Transactional
-    public void deletarConversa(UUID id) {
-        if (!conversaRepository.existsById(id)) {
-            throw new IllegalArgumentException("Conversa não encontrada com o ID fornecido");
-        }
-        conversaRepository.deleteById(id);
     }
 
+    Conversa exigirAcesso(UUID id, UUID usuarioId) {
+        Conversa conversa = conversaRepository.findById(id).orElseThrow(this::conversaIndisponivel);
+        if (!amizadeDisponivel(conversa.getConexao(), usuarioId)) throw conversaIndisponivel();
+        return conversa;
+    }
+
+    Conversa exigirAcessoParaEscrita(UUID id, UUID usuarioId) {
+        Conversa conversa = conversaRepository.findById(id).orElseThrow(this::conversaIndisponivel);
+        Conexao conexao = conversa.getConexao();
+        UUID a = conexao.getUsuarioA().getId();
+        UUID b = conexao.getUsuarioB().getId();
+        if (!usuarioId.equals(a) && !usuarioId.equals(b)) throw conversaIndisponivel();
+        usuarioService.travarUsuarios(a, b);
+        entityManager.refresh(conexao, LockModeType.PESSIMISTIC_WRITE);
+        if (!amizadeDisponivel(conexao, usuarioId)) throw conversaIndisponivel();
+        return conversa;
+    }
+
+    private boolean amizadeDisponivel(Conexao conexao, UUID usuarioId) {
+        UUID a = conexao.getUsuarioA().getId();
+        UUID b = conexao.getUsuarioB().getId();
+        return (usuarioId.equals(a) || usuarioId.equals(b))
+                && conexao.getTipo() == TipoConexao.AMIZADE && conexao.getStatus() == StatusConexao.ATIVA
+                && !usuarioService.estaBloqueadoEntreSi(a, b);
+    }
+
+    private ResponseStatusException conversaIndisponivel() {
+        return new ResponseStatusException(HttpStatus.NOT_FOUND, "Esta conversa não está disponível.");
+    }
+
+    @Transactional(isolation = Isolation.READ_COMMITTED)
+    public void deletarConversa(UUID id, UUID usuarioId) {
+        conversaRepository.delete(exigirAcessoParaEscrita(id, usuarioId));
+    }
 }

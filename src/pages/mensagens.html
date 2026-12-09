@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../styles/perfil.css">
     <link rel="stylesheet" href="../styles/conversas.css">
     <script src="../scripts/tema.js"></script>
+    <script src="../scripts/api.js" defer></script>
     <script src="../scripts/conversas.js" defer></script>
 </head>
 <body class="pagina-perfil pagina-conversas" data-modo="friendship">
@@ -51,7 +52,7 @@
                         <div class="rascunho-anexo" id="rascunho-anexo" hidden><button type="button" id="rever-anexo">Imagem selecionada</button><button type="button" id="remover-anexo">Remover imagem</button></div>
                         <form id="formulario-mensagem" class="compositor-conversa">
                             <label class="rotulo-chat" for="texto-mensagem">Mensagem</label>
-                            <div class="campo-compositor"><textarea id="texto-mensagem" name="mensagem" placeholder="Mensagem" rows="1"></textarea><button type="button" id="selecionar-imagem" class="botao-icone" aria-label="Selecionar imagem"><span class="icone-chat icone-camera" aria-hidden="true"></span></button><button type="submit" id="enviar-texto" class="primario" hidden>Enviar</button></div>
+                            <div class="campo-compositor"><textarea id="texto-mensagem" name="mensagem" maxlength="4000" placeholder="Mensagem" rows="1"></textarea><button type="button" id="selecionar-imagem" class="botao-icone" aria-label="Selecionar imagem"><span class="icone-chat icone-camera" aria-hidden="true"></span></button><button type="submit" id="enviar-texto" class="primario" hidden>Enviar</button></div>
                             <input type="file" id="arquivo-conversa" accept="image/jpeg,image/png,image/webp" hidden>
                         </form>
                     </div>
