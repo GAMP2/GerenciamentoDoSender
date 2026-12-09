@@ -13,11 +13,8 @@ import java.util.ArrayList;
 import com.example.demo.dto.request.CadastroTemporario;
 import jakarta.validation.Validator;
 import jakarta.validation.ConstraintViolation;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.mail.MailException;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import java.security.SecureRandom;
@@ -49,10 +46,7 @@ public class UsuarioService {
     private final ConexaoRepository conexaoRepository;
     private final DestaquePerfilRepository destaquePerfilRepository;
     private final Validator validator;
-    private final JavaMailSender mailSender;
-
-    @Value("${sender.mail.remetente:noreply@sender.local}")
-    private String remetente;
+    private final EmailService emailService;
 
     public UsuarioService(UsuarioRepository usuarioRepository,
                           UsuarioMapper usuarioMapper,
@@ -61,7 +55,7 @@ public class UsuarioService {
                           ConexaoRepository conexaoRepository,
                           DestaquePerfilRepository destaquePerfilRepository,
                           Validator validator,
-                          JavaMailSender mailSender) {
+                          EmailService emailService) {
         this.usuarioRepository = usuarioRepository;
         this.usuarioMapper = usuarioMapper;
         this.interesseRepository = interesseRepository;
@@ -69,7 +63,7 @@ public class UsuarioService {
         this.conexaoRepository = conexaoRepository;
         this.destaquePerfilRepository = destaquePerfilRepository;
         this.validator = validator;
-        this.mailSender = mailSender;
+        this.emailService = emailService;
     }
 
     // Cadastrar um usuário novo
@@ -132,13 +126,8 @@ public class UsuarioService {
             throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Aguarde para solicitar outro código.");
         }
         String codigo = String.format("%06d", new SecureRandom().nextInt(1000000));
-        SimpleMailMessage mensagem = new SimpleMailMessage();
-        mensagem.setFrom(remetente);
-        mensagem.setTo(cadastro.getEmail());
-        mensagem.setSubject("Confirme seu e-mail no Sender");
-        mensagem.setText("Seu código de confirmação é " + codigo + ". Ele é válido por 15 minutos.");
         try {
-            mailSender.send(mensagem);
+            emailService.enviarCodigoCadastro(cadastro.getEmail(), codigo);
         } catch (MailException erro) {
             // Nao confirmar envio nem registrar o codigo se o SMTP falhar.
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Não foi possível enviar o e-mail. Tente novamente.");

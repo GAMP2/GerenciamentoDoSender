@@ -30,7 +30,7 @@ Ela cria .local/ambiente.json com caminhos locais e senhas fictícias aleatória
 | Sender: Spring Boot | Execução principal com demo/.env ou variáveis de ambiente; banco compartilhado somente após autorização |
 | Sender: Spring Boot local | Inicia MySQL isolado e API em 127.0.0.1:8080, sem carregar .env |
 | Sender: Mailpit | SMTP 127.0.0.1:1025 e caixa em http://127.0.0.1:8025, sem encaminhamento para fora |
-| Sender: iniciar completo | Front + Mailpit + execução principal; exige configuração privada e autorização de conexão |
+| Sender: iniciar completo | Front + execução principal com Resend; exige configuração privada e autorização de conexão/envio |
 | Sender: iniciar local | Front + Mailpit + Spring Boot/MySQL isolados, para testes e demonstrações |
 | Sender: compilar | Gera o JAR, sem executar testes |
 | Sender: testes MySQL | Executa os testes originais no banco sender_testes, com MySQL local como dependência |
@@ -131,3 +131,7 @@ Descobrir, busca @, solicitações/amizades e bloqueio/desbloqueio conectados ao
 Roteiros reais: node scripts/testar-social.cjs (27 verificações de feed/busca), acrescentar --amizades (74, três contas e permissões/concorrência), ou --bloqueios (87, bloqueios bilaterais/privacidade/concorrência/persistência). Tarefas VS Code equivalentes adicionadas. Exigem Spring/MySQL locais e .local/contas-social.json com contas fictícias reais a/b/c (id, email, senha), cadastradas pelos fluxos reais; nunca versionar credenciais. Não criam mocks, não cadastram usuários por atalho. Os testes restauram interesses/preferências e removem seus bloqueios; histórico de relações fictícias encerradas fica persistido.
 
 O teste de bloqueios configura temporariamente perfil_privado diretamente no MySQL local para preparar a condição, restaurando-a no finally; isso não homologa alteração de privacidade pela interface. Todas as operações sociais são verificadas pelo HTTP real; SQL também confirma encerramento no banco. Compilação limpa corrigiu uma classe inconsistente de target (ConversaRequest), sem alterar fontes de Conversas; em caso semelhante usar Maven clean package -DskipTests antes do Back. Não confundir aviso antigo de H2 duplicado com falha do MySQL.
+
+## Conciliação de e-mail
+
+Resend é o padrão principal da Madu; Mailpit fica restrito a BackLocal/Testes e iniciar local. EmailService original foi preservado e recebeu somente o envio de cadastro antes existente em UsuarioService, evitando dois emissores independentes. Instruções compartilháveis estão em demo/BANCO.md e demo/EXECUCAO.md.

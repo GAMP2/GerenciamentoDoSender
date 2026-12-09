@@ -255,7 +255,6 @@
             "label": "Sender: iniciar completo",
             "dependsOn": [
                 "Sender: front-end",
-                "Sender: Mailpit",
                 "Sender: Spring Boot"
             ],
             "dependsOrder": "parallel",
