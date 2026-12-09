@@ -9,6 +9,9 @@ let geracaoConversas = 0;
 let sequenciaConversas = 0;
 let pedidoListaConversas = 0;
 let operacaoConversas = null;
+let aberturaConversas = null;
+let consultaConversas = null;
+let pollingConversas;
 let tipoModalConversas = '';
 let origemModalConversas;
 const historicosConversas = new Map();
@@ -72,12 +75,18 @@ function carregarListaConversas(dados, contexto) {
         renderizarContatosConversas();
         return false;
     }
+    if (dadosConversas && dadosConversas.usuarioId !== dados.usuarioId) limparDadosConversas();
+    const mudou = estadoListaConversas !== 'pronto' || JSON.stringify(dadosConversas) !== JSON.stringify(dados);
     dadosConversas = dados;
     estadoListaConversas = 'pronto';
+    for (const id of historicosConversas.keys()) {
+        if (!conversaPorId(id)) historicosConversas.delete(id);
+    }
     if (!conversaPorId(conversaSelecionada)) conversaSelecionada = null;
-    renderizarContatosConversas();
-    renderizarConversaAtual();
-    document.getElementById('aviso-conversas').textContent = '';
+    if (mudou) {
+        renderizarContatosConversas();
+        if (conversaSelecionada === null) renderizarConversaAtual();
+    }
     return true;
 }
 
@@ -86,31 +95,52 @@ function renderizarContatosConversas() {
     lista.replaceChildren();
     const estatico = !modoFuncionalConversas();
     const consulta = document.getElementById('pesquisa-contatos').value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
-    const conversas = estatico ? [] : dadosConversas?.conversas.filter(function (conversa) {
-        const contato = contatoDaConversa(conversa.id);
+    const contatos = estatico ? [] : dadosConversas?.contatos.filter(function (contato) {
         return (contato.nome + ' ' + (contato.usuario || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').includes(consulta);
     });
     const estado = document.getElementById('estado-contatos');
-    estado.hidden = Boolean(conversas?.length) && estadoListaConversas === 'pronto';
-    estado.querySelector('h3').textContent = estatico ? 'Nenhuma conversa' : estadoListaConversas === 'carregando' ? 'Carregando conversas…' : estadoListaConversas === 'erro' ? 'Não foi possível carregar as conversas.' : estadoListaConversas === 'desconhecido' ? 'Conversas ainda não carregadas' : !dadosConversas.conversas.length ? 'Nenhuma conversa' : 'Nenhuma conversa encontrada';
-    estado.querySelector('p').textContent = estatico || dadosConversas?.conversas.length === 0 ? 'Suas conversas aparecerão aqui.' : dadosConversas && !conversas.length ? 'Tente outro nome na pesquisa.' : '';
+    estado.hidden = Boolean(contatos?.length) && estadoListaConversas === 'pronto';
+    estado.querySelector('h3').textContent = estatico ? 'Nenhuma conversa' : estadoListaConversas === 'carregando' ? 'Carregando conversas…' : estadoListaConversas === 'erro' ? 'Não foi possível carregar as conversas.' : estadoListaConversas === 'desconhecido' ? 'Conversas ainda não carregadas' : !dadosConversas.contatos.length ? 'Nenhuma conversa' : 'Nenhuma conversa encontrada';
+    estado.querySelector('p').textContent = estatico || dadosConversas?.contatos.length === 0 ? 'Suas conversas aparecerão aqui.' : dadosConversas && !contatos.length ? 'Tente outro nome na pesquisa.' : '';
     document.getElementById('recarregar-contatos').hidden = estatico || (estadoListaConversas !== 'erro' && estadoListaConversas !== 'desconhecido');
     document.getElementById('pesquisa-contatos').disabled = estatico || !dadosConversas;
     document.querySelector('.painel-contatos').setAttribute('aria-busy', String(estadoListaConversas === 'carregando'));
-    conversas?.forEach(function (conversa) {
-        const contato = contatoDaConversa(conversa.id);
-        const botao = botaoConversas('', function () { abrirConversa(conversa.id); }, 'contato-conversa');
-        botao.setAttribute('aria-current', String(conversa.id === conversaSelecionada));
+    contatos?.forEach(function (contato) {
+        const conversa = dadosConversas.conversas.find(function (item) { return item.contatoId === contato.id; });
+        const botao = botaoConversas('', function () {
+            if (conversa) abrirConversa(conversa.id);
+            else abrirConversaComContato(contato);
+        }, 'contato-conversa');
+        botao.setAttribute('aria-current', String(Boolean(conversa && conversa.id === conversaSelecionada)));
         const resumo = elementoConversas('span', 'resumo-contato');
-        resumo.append(elementoConversas('strong', '', contato.nome || 'Contato'), elementoConversas('span', '', conversa.ultimaMensagem || ''));
+        resumo.append(elementoConversas('strong', '', contato.nome || 'Contato'), elementoConversas('span', '', conversa?.ultimaMensagem || contato.usuario || ''));
         botao.append(criarAvatarConversas(contato), resumo);
-        if (conversa.naoLidas > 0) {
+        if (conversa?.naoLidas > 0) {
             const contador = elementoConversas('span', 'nao-lidas-chat', String(conversa.naoLidas));
             contador.setAttribute('aria-label', conversa.naoLidas + ' mensagens não lidas');
             botao.appendChild(contador);
         }
         const item = elementoConversas('li'); item.appendChild(botao); lista.appendChild(item);
     });
+}
+
+async function abrirConversaComContato(contato) {
+    if (!modoFuncionalConversas() || aberturaConversas || !dadosConversas) return;
+    const geracao = geracaoConversas;
+    const usuarioId = dadosConversas.usuarioId;
+    const pedido = api.iniciarConversa(usuarioId, contato);
+    aberturaConversas = pedido;
+    try {
+        const conversa = await pedido;
+        if (!modoFuncionalConversas(geracao) || dadosConversas?.usuarioId !== usuarioId) return;
+        if (!dadosConversas.contatos.some(function (item) { return item.id === contato.id; })) return;
+        if (!conversaPorId(conversa.id)) dadosConversas.conversas.push(conversa);
+        abrirConversa(conversa.id);
+    } catch (erro) {
+        if (modoFuncionalConversas(geracao)) tratarErroConversas(erro);
+    } finally {
+        if (aberturaConversas === pedido) aberturaConversas = null;
+    }
 }
 
 function abrirConversa(id) {
@@ -122,7 +152,7 @@ function abrirConversa(id) {
     historico.digitando = false;
     renderizarContatosConversas();
     renderizarConversaAtual();
-    if (historico.mensagens === null) pedirHistoricoConversas(id);
+    pedirHistoricoConversas(id);
 }
 
 function carregarHistoricoConversas(id, mensagens, contexto) {
@@ -134,12 +164,22 @@ function carregarHistoricoConversas(id, mensagens, contexto) {
         if (conversaSelecionada === id) renderizarMensagensConversas();
         return false;
     }
+    const anteriores = historico.mensagens;
+    const estadoAnterior = historico.estado;
     historico.mensagens = mensagens.filter(function (m) { return !historico.removidas.has(m.id) || (m.revisao || 0) > historico.removidas.get(m.id); }).map(function (m) {
         const anterior = historico.mensagens?.find(function (item) { return item.id === m.id; });
         return anterior && (anterior.revisao || 0) > (m.revisao || 0) ? anterior : m;
     });
     historico.estado = 'pronto';
-    if (conversaSelecionada === id) { renderizarConversaAtual(); historicoConversas.scrollTop = historicoConversas.scrollHeight; }
+    if (conversaSelecionada === id && (estadoAnterior !== 'pronto' || JSON.stringify(anteriores) !== JSON.stringify(historico.mensagens))) {
+        const posicao = historicoConversas.scrollTop;
+        const pertoDoFim = anteriores === null || historicoConversas.scrollHeight - posicao - historicoConversas.clientHeight < 80;
+        const ultima = historico.mensagens.at(-1);
+        const novaId = anteriores?.length && ultima && !anteriores.some(function (item) { return item.id === ultima.id; }) ? ultima.id : undefined;
+        renderizarMensagensConversas(novaId);
+        atualizarCompositorConversas();
+        historicoConversas.scrollTop = pertoDoFim ? historicoConversas.scrollHeight : posicao;
+    }
     return true;
 }
 
@@ -188,8 +228,8 @@ function criarMensagemConversas(mensagem) {
 }
 
 function preencherStatusConversas(elemento, status) {
-    const estados = { pendente: 'Pendente', entregue: 'Entregue', lida: 'Lida', falha: 'Falha no envio' };
-    elemento.textContent = ['entregue', 'lida'].includes(status) ? '✓✓' : status === 'falha' ? '!' : '';
+    const estados = { enviada: 'Enviada', pendente: 'Pendente', entregue: 'Entregue', lida: 'Lida', falha: 'Falha no envio' };
+    elemento.textContent = ['entregue', 'lida'].includes(status) ? '✓✓' : status === 'enviada' ? '✓' : status === 'falha' ? '!' : '';
     elemento.dataset.status = status || 'desconhecido';
     elemento.setAttribute('aria-label', estados[status] || 'Status indisponível');
     elemento.title = estados[status] || 'Status indisponível';
@@ -324,31 +364,76 @@ function coletarRascunhoConversa(id = conversaSelecionada) {
     return { conversaId: id, texto: rascunho.texto, arquivo: rascunho.arquivo };
 }
 
-// Pontos a adaptar após contrato REST/tempo real. Nenhum endpoint ou canal é presumido.
-function solicitarAcaoConversas(acao, dados, arquivos, contexto) {
-    falharAcaoConversas(contexto, 'Não foi possível concluir. Tente novamente.');
+async function solicitarAcaoConversas(acao, dados, arquivos, contexto) {
+    try {
+        if (acao === 'listar') {
+            carregarListaConversas(await api.carregarConversas(), contexto);
+        } else if (acao === 'historico') {
+            carregarHistoricoConversas(dados.conversaId, await api.carregarMensagens(dados.conversaId), contexto);
+        } else if (acao === 'enviar' && !arquivos?.imagem) {
+            const mensagem = await api.enviarMensagem(dados.conversaId, dadosConversas.usuarioId, dados.texto);
+            confirmarAcaoConversas(contexto, { mensagem });
+        } else {
+            falharAcaoConversas(contexto, 'Esta ação ainda não está disponível.');
+        }
+    } catch (erro) {
+        if (!modoFuncionalConversas(contexto.geracao)) return;
+        if (erro.status === 401) {
+            tratarErroConversas(erro);
+            return;
+        }
+        if (contexto.tipo !== 'lista' && [403, 404].includes(erro.status) && contexto.conversaId === conversaSelecionada) {
+            historicosConversas.delete(contexto.conversaId);
+            conversaSelecionada = null;
+            renderizarConversaAtual();
+            atualizarCompositorConversas();
+            pedirListaConversas();
+        }
+        falharAcaoConversas(contexto, acao === 'enviar' && (!erro.status || erro.status >= 500)
+            ? 'O envio não pôde ser confirmado. Confira o histórico antes de tentar de novo.' : erro.message);
+    }
 }
+
+function tratarErroConversas(erro) {
+    if (erro.status === 401) {
+        limparDadosConversas();
+        window.location.replace('../../index.html');
+    } else {
+        avisarConversas(erro.message);
+    }
+}
+
 
 function notificarDigitacaoConversa(idConversa, ativo) {
     // Integração futura: informar mudança de digitação local, sem simular presença remota.
 }
 
-function pedirListaConversas() {
-    if (!modoFuncionalConversas()) return;
-    estadoListaConversas = 'carregando';
+function pedirListaConversas(automatica = false) {
+    if (!modoFuncionalConversas() || consultaConversas || aberturaConversas) return;
+    if (!automatica || !dadosConversas) estadoListaConversas = 'carregando';
     const contexto = { tipo: 'lista', geracao: geracaoConversas, pedido: ++sequenciaConversas };
     pedidoListaConversas = contexto.pedido;
-    renderizarContatosConversas();
-    solicitarAcaoConversas('listar', {}, null, contexto);
+    if (estadoListaConversas === 'carregando') renderizarContatosConversas();
+    const consulta = solicitarAcaoConversas('listar', {}, null, contexto);
+    consultaConversas = consulta;
+    return consulta.finally(function () {
+        if (consultaConversas === consulta) consultaConversas = null;
+    });
 }
 
-function pedirHistoricoConversas(id = conversaSelecionada) {
+function pedirHistoricoConversas(id = conversaSelecionada, automatica = false) {
     if (!modoFuncionalConversas() || !conversaPorId(id)) return;
     const contexto = { tipo: 'historico', conversaId: id, geracao: geracaoConversas, pedido: ++sequenciaConversas };
     const historico = obterHistoricoConversas(id);
-    historico.pedido = contexto.pedido; historico.estado = 'carregando';
-    if (id === conversaSelecionada) { renderizarMensagensConversas(); atualizarCompositorConversas(); }
-    solicitarAcaoConversas('historico', { conversaId: id }, null, contexto);
+    if (historico.consulta || operacaoConversas) return;
+    historico.pedido = contexto.pedido;
+    if (!automatica || historico.mensagens === null) {
+        historico.estado = 'carregando';
+        if (id === conversaSelecionada) { renderizarMensagensConversas(); atualizarCompositorConversas(); }
+    }
+    const consulta = solicitarAcaoConversas('historico', { conversaId: id }, null, contexto);
+    historico.consulta = consulta;
+    return consulta.finally(function () { historico.consulta = null; });
 }
 
 function contextoAcaoConversasAtual(contexto) {
@@ -394,6 +479,7 @@ function iniciarAcaoConversas(acao, complemento = {}) {
         arquivos = { imagem: rascunho.arquivo };
     }
     const contexto = { tipo: 'acao', conversaId: id, geracao: geracaoConversas, pedido: ++sequenciaConversas };
+    if (acao === 'enviar') historico.pedido = contexto.pedido;
     operacaoConversas = { acao, dados, arquivos, contexto };
     atualizarCompositorConversas(); avisarConversas('Aguarde…');
     solicitarAcaoConversas(acao, dados, arquivos, contexto);
@@ -589,7 +675,7 @@ function abrirModalConversa(tipo, mensagem = null) {
 }
 
 function limparDadosConversas() {
-    ++geracaoConversas; operacaoConversas = null;
+    ++geracaoConversas; operacaoConversas = null; consultaConversas = null; aberturaConversas = null;
     rascunhosConversas.forEach(function (rascunho) { if (rascunho.previa) URL.revokeObjectURL(rascunho.previa); ++rascunho.selecao; });
     rascunhosConversas.clear(); historicosConversas.clear(); dadosConversas = null; conversaSelecionada = null; estadoListaConversas = 'desconhecido';
     if (modalConversas.open) fecharModalConversas(false);
@@ -597,10 +683,11 @@ function limparDadosConversas() {
 }
 
 function alternarModoConversas(modo) {
-    if (operacaoConversas) return; // Aguarda confirmação de mutação para não oferecer reenvio incerto.
+    if (modo === document.body.dataset.modo || aberturaConversas || operacaoConversas) return; // Aguarda confirmação de mutação para não oferecer reenvio incerto.
     const anterior = conversaSelecionada;
     if (anterior) notificarDigitacaoConversa(anterior, false);
     ++geracaoConversas;
+    consultaConversas = null;
     rascunhosConversas.forEach(function (rascunho) { ++rascunho.selecao; });
     historicosConversas.clear(); dadosConversas = null; conversaSelecionada = null; estadoListaConversas = 'desconhecido';
     if (modalConversas.open) fecharModalConversas(false);
@@ -614,7 +701,7 @@ function alternarModoConversas(modo) {
 }
 
 document.getElementById('pesquisa-contatos').addEventListener('input', renderizarContatosConversas);
-document.getElementById('recarregar-contatos').addEventListener('click', pedirListaConversas);
+document.getElementById('recarregar-contatos').addEventListener('click', function () { pedirListaConversas(); });
 document.getElementById('recarregar-mensagens').addEventListener('click', function () { pedirHistoricoConversas(); });
 document.getElementById('opcoes-conversa').addEventListener('click', abrirMenuConversa);
 document.getElementById('formulario-mensagem').addEventListener('submit', function (evento) {
@@ -642,5 +729,21 @@ document.addEventListener('click', function (evento) { if (!evento.target.closes
 document.addEventListener('keydown', function (evento) {
     if (evento.key === 'Escape' && !modalConversas.open) { fecharMenusConversas(); document.getElementById('opcoes-conversa').focus(); }
 });
-window.addEventListener('pagehide', function () { temporizadoresConversas.forEach(clearTimeout); limparDadosConversas(); });
+async function atualizarConversasPeriodicamente() {
+    const geracao = geracaoConversas;
+    if (!document.hidden && modoFuncionalConversas() && !operacaoConversas && !aberturaConversas && !modalConversas.open) {
+        await pedirListaConversas(true);
+        if (modoFuncionalConversas(geracao) && !document.hidden) await pedirHistoricoConversas(conversaSelecionada, true);
+    }
+}
+
+window.addEventListener('pageshow', function () {
+    if (modoFuncionalConversas()) pedirListaConversas();
+    pollingConversas = setInterval(atualizarConversasPeriodicamente, 5000);
+});
+window.addEventListener('pagehide', function () {
+    clearInterval(pollingConversas);
+    temporizadoresConversas.forEach(clearTimeout);
+    limparDadosConversas();
+});
 renderizarContatosConversas(); renderizarConversaAtual(); atualizarCompositorConversas();

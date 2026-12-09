@@ -11,7 +11,7 @@ import java.util.UUID;
 @Repository
 public interface MensagemRepository extends JpaRepository<Mensagem, UUID> {
 
-    List<Mensagem> findByConversaOrderByEnviadoEmAsc(Conversa conversa);
+    List<Mensagem> findByConversaOrderByEnviadoEmAscIdAsc(Conversa conversa);
     // Busca todas as mensagens de uma conversa ordenadas por data/hora de envio
 
     List<Mensagem> findByConversaAndLidoEmIsNull(Conversa conversa);

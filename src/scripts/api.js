@@ -1,5 +1,6 @@
-// Ambiente local: manter o mesmo hostname usado para abrir o front-end.
-const enderecoApi = location.protocol + '//' + location.hostname + ':8080';
+// O servidor de desenvolvimento serve o front na porta 4173; no JAR, a API usa a mesma origem.
+const frontLocal = location.port === '4173' && ['127.0.0.1', 'localhost'].includes(location.hostname);
+const enderecoApi = frontLocal ? location.protocol + '//' + location.hostname + ':8080' : '';
 
 async function requisitarApi(caminho, metodo = 'GET', dados) {
     const controle = new AbortController();
@@ -172,7 +173,53 @@ async function desbloquearUsuarioApi(usuarioId, perfilId) {
     notificarRelacoesApi();
 }
 
+async function carregarConversasApi() {
+    const sessao = await consultarSessaoApi();
+    const id = encodeURIComponent(sessao.id);
+    const [amizades, lista] = await Promise.all([
+        requisitarApi('/conexoes/ativas/' + id),
+        requisitarApi('/conversas/usuario/' + id)
+    ]);
+    const contatos = amizades.map(function (amizade) {
+        return { id: amizade.id, perfilId: amizade.perfilId, nome: amizade.nome,
+            usuario: amizade.username ? '@' + amizade.username : '', foto: amizade.avatarUrl };
+    });
+    const conexoes = new Set(contatos.map(function (contato) { return contato.id; }));
+    const conversas = lista.filter(function (conversa) { return conexoes.has(conversa.conexaoId); }).map(function (conversa) {
+        return { id: conversa.id, contatoId: conversa.conexaoId };
+    });
+    return { usuarioId: sessao.id, contatos, conversas };
+}
+
+async function iniciarConversaApi(usuarioId, contato) {
+    const resposta = await requisitarApi('/conversas', 'POST', { idUsuario1: usuarioId, idUsuario2: contato.perfilId });
+    if (!resposta?.id || resposta.conexaoId !== contato.id) throw new Error('Atualize a lista para abrir esta conversa.');
+    return { id: resposta.id, contatoId: resposta.conexaoId };
+}
+
+function adaptarMensagemApi(mensagem) {
+    return { id: mensagem.id, conversaId: mensagem.conversaId, autorId: mensagem.remetenteId,
+        texto: mensagem.conteudoTexto, dataHora: mensagem.enviadoEm, status: mensagem.lidoEm ? 'lida' : 'enviada' };
+}
+
+async function carregarMensagensApi(id) {
+    const mensagens = await requisitarApi('/mensagens/conversa/' + encodeURIComponent(id));
+    return mensagens.map(adaptarMensagemApi);
+}
+
+async function enviarMensagemApi(conversaId, remetenteId, conteudoTexto) {
+    const resposta = await requisitarApi('/mensagens', 'POST', { conversaId, remetenteId, conteudoTexto });
+    if (!resposta?.id || resposta.conversaId !== conversaId || resposta.remetenteId !== remetenteId) {
+        throw new Error('O envio não pôde ser confirmado.');
+    }
+    return adaptarMensagemApi(resposta);
+}
+
 const api = {
+    carregarConversas: carregarConversasApi,
+    iniciarConversa: iniciarConversaApi,
+    carregarMensagens: carregarMensagensApi,
+    enviarMensagem: enviarMensagemApi,
     bloquearUsuario: bloquearUsuarioApi,
     carregarBloqueados: carregarBloqueadosApi,
     desbloquearUsuario: desbloquearUsuarioApi,

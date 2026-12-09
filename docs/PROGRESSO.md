@@ -438,3 +438,19 @@ Causa exata da SSLParamsException anterior reproduzida: o teste havia forçado V
 Incluídos AGENTS.md e documentação existente no versionamento de pedro/integracao, com índice/prompt em CONTINUIDADE.md. Atualizados somente estado vigente, prioridades, execução em outra máquina e instruções TLS; .env.example sem credenciais explicita REQUIRED, modo validado. Preservados scripts portáteis, tarefas VS Code, testes HTTP reais e teste Java já versionados. Nenhum código funcional implementado, teste funcional repetido ou acesso ao banco/SMTP nesta transferência.
 
 Revisão pré-publicação: 462 conteúdos textuais do histórico alcançável e do índice preparados examinados sem ocorrência detectada de segredos ou arquivos privados proibidos. Links locais, JSON e diff --check aprovados; nenhum caminho pessoal absoluto nos arquivos preparados. .env, .local e truststore continuam ignorados. O histórico separado de madu não será enviado. Publicação autorizada exclusivamente para pedro/integracao por push normal; confirmação do hash pela referência remota e relatório final. Não alterar main, magaby, madu ou pedro/frontend.
+
+## Ambiente local e Conversas básicas — 09/12/2026
+
+Preparação feita em pedro/integracao com JDK 25, MySQL 8.0.46 isolado em 127.0.0.1:3308 e Mailpit portátil 1.34.1. Corrigido o caminho do diretório de dados quando a conta do Windows tem acento. A aplicação local e os testes usam a chave RSA pública da instância, gerada pelo MySQL, para autenticar mesmo com o cache de autenticação vazio. A configuração do Aiven permanece em validate/TLS.
+
+A tela existente de Conversas lista amizades ativas, abre uma conversa por conexão de amizade e consulta o histórico persistido. Envio de texto confirmado pela API, com identidade da HttpSession e verificação de amizade, participantes e bloqueios bilaterais. Consulta periódica de cinco segundos na tela visível, sem marcar leitura. A interface diferencia histórico vazio, indisponível e falha, conserva o rascunho em falha e pede conferência do histórico quando a confirmação do envio é incerta. FindLove continua inerte.
+
+Validação local com Spring Boot, MySQL e Mailpit reais. Os dois testes Java passaram após a correção do ambiente. As 59 verificações HTTP com três contas cadastradas por e-mail local cobriram abertura simultânea, autoria, persistência, texto inválido, tentativa de acesso por terceiros e perda bilateral de acesso após bloqueio. No Chrome a 1440 × 900, confirmei lista, histórico vazio, envio pelo compositor, texto semelhante a HTML exibido literalmente, atualização automática a partir de outra sessão e FindLove sem chamadas. A porta 8080 já estava ocupada por outro processo Java; usei 18080 para a API desta verificação e mantive a configuração normal do projeto.
+
+Anexos, edição, silenciamento, denúncia e marcação de leitura pela tela continuam fora deste incremento. A próxima prioridade registrada no guia de transferência é upload real de imagens. Nenhuma conexão com Aiven, envio externo ou publicação nesta etapa.
+
+## Front e API no mesmo JAR — 09/12/2026
+
+O Maven inclui index.html e src/ no diretório estático do JAR. O front empacotado chama a API por caminhos relativos, e o servidor de desenvolvimento em loopback na porta 4173 continua chamando a API na porta 8080. A origem pública atrás do proxy do Azure é configurável por SENDER_WEB_ORIGIN, com as verificações existentes de origem e cabeçalho mantidas.
+
+Verificados o conteúdo do JAR e a execução com Java 25 e MySQL isolado. A página inicial, a página de Conversas, CSS e SVG foram servidos pelo JAR e as requisições à API passaram pelas regras de origem esperadas. Nenhum deploy ou acesso ao Aiven foi executado.
