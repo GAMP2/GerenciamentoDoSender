@@ -224,6 +224,22 @@
             ],
             "dependsOrder": "parallel",
             "problemMatcher": []
+        },
+        {
+            "label": "Sender: testar login real",
+            "type": "process",
+            "command": "node",
+            "args": [
+                "${workspaceFolder}/scripts/testar-login.cjs"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": [
+                "Sender: Spring Boot"
+            ],
+            "problemMatcher": [],
+            "group": "test"
         }
     ]
 }

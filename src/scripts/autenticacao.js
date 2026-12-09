@@ -136,7 +136,22 @@ function coletarDadosAutenticacao() {
     return dados;
 }
 
-function solicitarAcaoAutenticacao(acao, dados, pedido) {
+async function solicitarAcaoAutenticacao(acao, dados, pedido) {
+    if (acao === 'login') {
+        try {
+            const usuario = await api.entrar(dados.email.trim(), dados.senha);
+            const sessao = await api.consultarSessao();
+            if (pedido !== pedidoAutenticacao) return;
+            if (!usuario || !sessao || typeof usuario.id !== 'string' || usuario.id !== sessao.id) {
+                throw new Error('Não foi possível entrar. Tente novamente.');
+            }
+            senha.value = '';
+            location.assign('./src/pages/tela-inicial.html');
+        } catch (erro) {
+            mostrarEstadoAutenticacao('erro', erro.message, pedido);
+        }
+        return;
+    }
     mostrarEstadoAutenticacao('erro', acao === 'login' ? 'Não foi possível entrar. Tente novamente.' : acao === 'reenviar' ? 'Não foi possível reenviar o código. Tente novamente.' : acao === 'suporte' ? 'Não foi possível abrir o suporte. Tente novamente.' : 'Não foi possível continuar. Tente novamente.', pedido);
 }
 

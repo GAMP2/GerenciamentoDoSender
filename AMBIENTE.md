@@ -51,3 +51,17 @@ JDK 25.0.4.1, Node 26.13.1 e Maven Wrapper 3.9.16 verificados. Extensões Java/S
 **Avisos existentes:** pom declara H2 duas vezes e o teste emite aviso de agente da dependência de testes; não impediram build/contexto. Preservados para revisão pontual futura, sem refatoração nesta etapa. Não houve integração funcional, seed, criação de contas da aplicação ou chamada de endpoints de negócio.
 
 Próxima etapa depende de aprovação: api.js e HttpSession, depois cadastro/onboarding e e-mail real via SMTP/JavaMailSender. SMS e Suporte adiados; FindLove estático. Preservar o visual aprovado e deixar uma revisão de polimento para o final.
+
+## Primeiro incremento funcional — login e sessão
+
+Implementados POST /auth/login (LoginRequest: login/senha), GET /auth/sessao e POST /auth/logout. Login e consulta retornam o UsuarioResponse existente, sem senha; logout retorna 204 sem corpo. Falta de sessão/credenciais inválidas retorna 401, campos vazios 400 e origem/envio indevido 403.
+
+AuthController guarda apenas o UUID do usuário na HttpSession; login válido troca a sessão e invalida o cookie anterior. Consulta/logout utilizam exclusivamente essa identidade e verificam a conta no repository. Cookie JSESSIONID: HttpOnly, SameSite=Lax, Path=/, sem domínio compartilhado, timeout de inatividade de 30 minutos. Secure=false somente para o HTTP local. Respostas /auth não ficam em cache.
+
+CORS com credenciais aceita somente http://127.0.0.1:4173 e http://localhost:4173. Usar o mesmo hostname no front e API; não alternar localhost/127 durante uma sessão. POST /auth exige X-Sender-Request: 1; cabeçalho não é identidade nem substitui a sessão. A lista de origens e o preflight impedem formulários e scripts de outras origens de enviarem essas operações com cookies. Clientes HTTP autorizados podem usar o cabeçalho sem Origin; não há JWT ou novas dependências.
+
+api.js centraliza fetch, credentials: include, JSON/FormData, resposta vazia e erros HTTP/rede/timeout. O login usa o formulário existente e consulta a sessão antes de avançar. Não usa localStorage para autenticar. Demais páginas ainda não foram ligadas a api.js: o perfil após login mostra seu erro real de leitura; logout na API está pronto, mas a integração do modal de Configurações fica para o módulo correspondente. As rotas antigas de outros módulos ainda precisam receber autorização nas próximas etapas; este incremento não comprova proteção global do back-end. Cadastro/onboarding/recuperação não foram integrados.
+
+**Testes reais:** tarefa Sender: testar login real (ou node scripts/testar-login.cjs, com MySQL/Spring ativos). Cada execução cadastra duas novas contas fictícias pelo POST /usuarios original, preservando seu contrato; as contas persistem no banco local. O script não limpa dados nem faz seed SQL. Dados de acesso ficam apenas em .local/contas-login.json ignorado. Não há mocks ou respostas inventadas.
+
+Resultado em 09/12/2026: 57 verificações HTTP aprovadas, incluindo login por e-mail/username, credenciais inválidas, sessão/logout anônimos, campos vazios, CORS/preflight, bloqueio de POST sem cabeçalho, cookie, 204, troca de conta, invalidação do cookie antigo e isolamento entre duas contas/sessões. No navegador, formulário inválido mostrou erro recuperável; login válido e consulta da sessão confirmados em 127.0.0.1 e login válido em localhost. Esses testes usaram Spring Boot/MySQL reais e não dependem de contextLoads. Build e sintaxe JS aprovados.
