@@ -2,8 +2,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/SENAI-Projeto%202%C2%BA%20Semestre%202026-81001F?style=for-the-badge" alt="SENAI 2026" />
-    <img src="https://img.shields.io/badge/Friendship-00BBB0-00BBB0?style=for-the-badge" alt="Friendship" />
-    <img src="https://img.shields.io/badge/FindLove-E22271-E22271?style=for-the-badge" alt="FindLove" />
+    
   </p>
 
   <h1>Sender</h1>
